@@ -1,0 +1,522 @@
+﻿@model HModule.Controllers.UsersController.UserCreateViewModel
+@{
+    ViewData["Title"] = "Create User";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+            --primary-50: #eff6ff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --red-50: #fef2f2;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --green-50: #f0fdf4;
+            --green-500: #22c55e;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-container {
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+            .header-icon svg {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+
+        .header-text h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin: 0;
+            letter-spacing: -0.025em;
+        }
+
+        .header-text p {
+            font-size: 1rem;
+            color: var(--gray-600);
+            margin: 0.25rem 0 0 0;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .user-form {
+            padding: 2rem;
+        }
+
+        .validation-summary {
+            background: var(--red-50);
+            border: 1px solid var(--red-200);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--red-600);
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .form-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .form-section {
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+
+            .section-header h3 {
+                font-size: 1.125rem;
+                font-weight: 600;
+                color: var(--gray-800);
+                margin: 0 0 0.5rem 0;
+            }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-600), transparent);
+            border-radius: 1px;
+            width: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+            .form-group.full-width {
+                grid-column: 1 / -1;
+            }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .required {
+            color: var(--red-500);
+            font-size: 0.75rem;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            background: white;
+            transition: all 0.2s ease;
+            color: var(--gray-900);
+        }
+
+            .form-input:focus,
+            .form-select:focus {
+                outline: none;
+                border-color: var(--primary-600);
+                box-shadow: 0 0 0 3px var(--primary-50);
+            }
+
+            .form-input::placeholder {
+                color: var(--gray-400);
+            }
+
+        .validation-message {
+            color: var(--red-600);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+            .btn svg {
+                width: 1rem;
+                height: 1rem;
+            }
+
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-700);
+                box-shadow: var(--shadow-md);
+                transform: translateY(-1px);
+            }
+
+        .btn-secondary {
+            background: white;
+            color: var(--gray-600);
+            border: 1px solid var(--gray-300);
+        }
+
+            .btn-secondary:hover {
+                background: var(--gray-50);
+                color: var(--gray-700);
+                border-color: var(--gray-400);
+            }
+
+        #spouseField {
+            display: none;
+        }
+
+        @@media (max-width: 768px) {
+            .page-container {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.75rem;
+            }
+
+            .user-form {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .page-container {
+                padding: 0.5rem;
+            }
+
+            .user-form {
+                padding: 1rem;
+            }
+
+            .form-sections {
+                gap: 1.5rem;
+            }
+
+            .form-grid {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-content" style="zoom: 80%;">
+        <div class="page-container">
+            <div class="content-wrapper">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+                            </svg>
+                        </div>
+                        <div class="header-text">
+                            <h1>Create New User</h1>
+                            <p>Add a new team member to your organization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="form-card">
+                    <form asp-action="Create" method="post" class="user-form">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                        <!-- Form Sections -->
+                        <div class="form-sections">
+                            <!-- Personal Information -->
+                            <div class="form-section">
+                                <div class="section-header">
+                                    <h3>Personal Information</h3>
+                                    <div class="section-divider"></div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label asp-for="EmployeeId" class="form-label">
+                                            Employee ID
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input asp-for="EmployeeId" class="form-input" placeholder="Enter employee ID" />
+                                        <span asp-validation-for="EmployeeId" class="validation-message"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="Name" class="form-label">
+                                            Full Name
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input asp-for="Name" class="form-input" placeholder="Enter full name" />
+                                        <span asp-validation-for="Name" class="validation-message"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="Email" class="form-label">
+                                            Email Address
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input asp-for="Email" type="email" class="form-input" placeholder="Enter email address" />
+                                        <span asp-validation-for="Email" class="validation-message"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="Gender" class="form-label">Gender</label>
+                                        <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select">
+                                            <option value="">Select Gender</option>
+                                        </select>
+                                        <span asp-validation-for="Gender" class="validation-message"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Professional Information -->
+                            <div class="form-section">
+                                <div class="section-header">
+                                    <h3>Professional Information</h3>
+                                    <div class="section-divider"></div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label asp-for="Department" class="form-label">Department</label>
+                                        <input asp-for="Department" class="form-input" placeholder="Enter department" />
+                                        <span asp-validation-for="Department" class="validation-message"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label asp-for="Designation" class="form-label">Designation</label>
+                                        <select asp-for="Designation" asp-items="@Model.DesignationOptions" class="form-select">
+                                            <option value="">Select Designation</option>
+                                        </select>
+                                        <span asp-validation-for="Designation" class="validation-message"></span>
+                                    </div>
+
+                                    <div class="form-group full-width">
+                                        <label asp-for="Role" class="form-label">System Role</label>
+                                        <select asp-for="Role" asp-items="@Model.RoleOptions" class="form-select">
+                                            <option value="">Select Role</option>
+                                        </select>
+                                        <span asp-validation-for="Role" class="validation-message"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Family Information -->
+                            <div class="form-section">
+                                <div class="section-header">
+                                    <h3>Family Information</h3>
+                                    <div class="section-divider"></div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label asp-for="IsMarried" class="form-label">Marital Status</label>
+                                        <select asp-for="IsMarried" class="form-select" id="IsMarried">
+                                            <option value="">Select Status</option>
+                                            <option value="true">Married</option>
+                                            <option value="false">Single</option>
+                                        </select>
+                                        <span asp-validation-for="IsMarried" class="validation-message"></span>
+                                    </div>
+
+                                    <div class="form-group" id="spouseField">
+                                        <label asp-for="SpouseEmployeeId" class="form-label">Spouse Employee ID</label>
+                                        <input asp-for="SpouseEmployeeId" class="form-input" placeholder="Enter spouse employee ID" id="SpouseEmployeeId" />
+                                        <span asp-validation-for="SpouseEmployeeId" class="validation-message"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                                </svg>
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                                </svg>
+                                Create User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Show validation summary if errors exist
+                const validationErrors = document.querySelectorAll('.validation-message');
+                const validationSummary = document.querySelector('.validation-summary');
+
+                if (validationErrors.length > 0) {
+                    let hasErrors = false;
+                    validationErrors.forEach(error => {
+                        if (error.textContent.trim() !== '') {
+                            hasErrors = true;
+                        }
+                    });
+                    if (hasErrors && validationSummary) {
+                        validationSummary.style.display = 'block';
+                    }
+                }
+
+                // Toggle spouse ID field based on marital status
+                const maritalStatus = document.querySelector('#IsMarried');
+                const spouseField = document.querySelector('#spouseField');
+
+                function toggleSpouseField() {
+                    if (maritalStatus && spouseField) {
+                        if (maritalStatus.value === 'true') {
+                            spouseField.style.display = 'flex';
+                        } else {
+                            spouseField.style.display = 'none';
+                            // Clear spouse field when hidden
+                            const spouseInput = document.querySelector('#SpouseEmployeeId');
+                            if (spouseInput) {
+                                spouseInput.value = '';
+                            }
+                        }
+                    }
+                }
+
+                if (maritalStatus) {
+                    maritalStatus.addEventListener('change', toggleSpouseField);
+                    toggleSpouseField(); // Initialize
+                }
+            });
+        </script>
+    }
+</body>
+</html>

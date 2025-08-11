@@ -1,0 +1,24 @@
+﻿@model IEnumerable<User>
+
+@{
+    ViewData["Title"] = "Missed Status Updates";
+}
+
+<h1>Missed Status Updates</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EmployeeId</td>
+                <td>@item.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

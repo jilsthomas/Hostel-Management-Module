@@ -1,0 +1,314 @@
+﻿@model IEnumerable<HModule.Controllers.FamilyHostelReportViewModel>
+@{
+    ViewData["Title"] = "Family Hostel Monthly Report";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.10.5/cdn.min.js" defer></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            500: '#64748b',
+                            600: '#475569',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .report-page * {
+            color: black !important;
+        }
+
+        .card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            }
+
+        .status-badge {
+            padding: 0.375rem 0.875rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background-color: #d1fae5;
+            color: #065f46 !important;
+        }
+
+        .badge-inactive {
+            background-color: #f3f4f6;
+            color: #4b5563 !important;
+        }
+
+        .input-focus {
+            transition: all 0.2s ease;
+        }
+
+            .input-focus:focus {
+                outline: none;
+                ring: 2px;
+                ring-color: #3b82f6;
+                border-color: transparent;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        th, td {
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background-color: #eff6ff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #64748b;
+            }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <div class="page-content" style="zoom: 80%;">
+        <div class="report-page">
+            <!-- Header Section -->
+            <header class="bg-white shadow-sm sticky top-0 z-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="p-2 bg-primary-500 rounded-lg">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m0 0v-2m0 0H7m2 0h2m4 2v-2m0 0v-2m0 0h-2m2 0h2M5 7V5a2 2 0 012-2h10a2 2 0 012 2v2M5 7h14M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-semibold">Family Hostel Monthly Report</h1>
+                                <p class="text-sm">Comprehensive overview of accommodation assignments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Section -->
+            <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 100)">
+                <!-- Summary Statistics -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="card bg-gray-50 p-4 rounded-md">
+                            <h3 class="text-sm font-medium">Total Assignments</h3>
+                            <p class="text-2xl font-semibold">@Model.Count()</p>
+                        </div>
+                        <div class="card bg-gray-50 p-4 rounded-md">
+                            <h3 class="text-sm font-medium">Active Assignments</h3>
+                            <p class="text-2xl font-semibold">@Model.Count(m => m.IsActive)</p>
+                        </div>
+                        <div class="card bg-gray-50 p-4 rounded-md">
+                            <h3 class="text-sm font-medium">Total Rent</h3>
+                            <p class="text-2xl font-semibold">@Model.Sum(m => m.RentAmount).ToString("C")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold mb-4">Filter Options</h3>
+                    <form asp-action="Index" method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label for="month" class="block text-sm font-medium mb-1">Month</label>
+                            <select id="month" name="month" class="input-focus w-full px-3 py-2 border border-gray-300 rounded-md bg-white">
+                                <option value="">All Months</option>
+                                @foreach (var m in ViewBag.Months)
+                                {
+                                    <option value="@m.Value" selected="@(m.Value == ViewBag.Month?.ToString())">@m.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div>
+                            <label for="year" class="block text-sm font-medium mb-1">Year</label>
+                            <select id="year" name="year" class="input-focus w-full px-3 py-2 border border-gray-300 rounded-md bg-white">
+                                <option value="">All Years</option>
+                                @foreach (var y in ViewBag.Years)
+                                {
+                                    <option value="@y.Value" selected="@(y.Value == ViewBag.Year?.ToString())">@y.Text</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700 transition-colors">Apply Filters</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Report Table Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+                        <div class="mb-4 sm:mb-0">
+                            @{
+                                int monthNumber = 1; // Default value to avoid unassigned variable error
+                                bool isMonthValid = ViewBag.Month != null && int.TryParse(ViewBag.Month?.ToString(), out monthNumber);
+                            }
+                            @if (ViewBag.Month != null && ViewBag.Year != null && isMonthValid)
+                            {
+                                <h3 class="text-lg font-semibold">Report for @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(monthNumber) @ViewBag.Year</h3>
+                            }
+                            else
+                            {
+                                <h3 class="text-lg font-semibold">All Assignment History</h3>
+                            }
+                            <p class="text-sm">Generated on @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+                        </div>
+                        <a asp-action="ExportExcel" asp-route-year="@ViewBag.Year" asp-route-month="@ViewBag.Month" class="inline-flex items-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-md hover:bg-primary-700 transition-colors">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Export to Excel
+                        </a>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-50 text-xs uppercase">
+                                <tr>
+                                    <th class="py-3 px-4 text-left">ID</th>
+                                    <th class="py-3 px-4 text-left">Employee</th>
+                                    <th class="py-3 px-4 text-left">Spouse</th>
+                                    <th class="py-3 px-4 text-left">Hostel</th>
+                                    <th class="py-3 px-4 text-left">Location</th>
+                                    <th class="py-3 px-4 text-left">Period</th>
+                                    <th class="py-3 px-4 text-right">Rent</th>
+                                    <th class="py-3 px-4 text-right">Slab</th>
+                                    <th class="py-3 px-4 text-right">Contribution</th>
+                                    <th class="py-3 px-4 text-left">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                @if (!Model.Any())
+                                {
+                                    <tr>
+                                        <td colspan="10" class="py-8 px-4 text-center">
+                                            <div class="flex flex-col items-center">
+                                                <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                </svg>
+                                                <h4 class="text-base font-medium">No assignments found</h4>
+                                                <p class="text-sm">Try adjusting the filters to view available data.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        <tr class="transition-colors duration-200" :class="{ 'opacity-0 translate-y-2': !loaded, 'opacity-100 translate-y-0': loaded }" x-transition:enter="transition ease-out duration-300">
+                                            <td class="py-3 px-4 font-medium">@item.AssignmentId</td>
+                                            <td class="py-3 px-4">
+                                                <div class="font-medium">@item.EmployeeName</div>
+                                                <div class="text-xs">ID: @item.EmployeeId</div>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                @if (!string.IsNullOrEmpty(item.SpouseName))
+                                                {
+                                                    <div class="font-medium">@item.SpouseName</div>
+                                                    <div class="text-xs">ID: @item.SpouseEmployeeId</div>
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
+                                                }
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                                    </svg>
+                                                    @item.HostelName
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4">@item.Location</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                    </svg>
+                                                    <div>
+                                                        <div>@item.StartDate.ToString("dd-MMM-yyyy")</div>
+                                                        @if (item.EndDate.HasValue)
+                                                        {
+                                                            <div class="text-xs">to @item.EndDate.Value.ToString("dd-MMM-yyyy")</div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 text-right font-medium">@item.RentAmount.ToString("C")</td>
+                                            <td class="py-3 px-4 text-right font-medium">@item.SlabAmount.ToString("C")</td>
+                                            <td class="py-3 px-4 text-right font-medium">@item.EmployeeContribution.ToString("C")</td>
+                                            <td class="py-3 px-4">
+                                                <span class="status-badge @(item.IsActive ? "badge-active" : "badge-inactive")">
+                                                    @(item.IsActive ? "Active" : "Inactive")
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer Section -->
+                <footer class="mt-8 text-center text-sm">
+                    <p>© @DateTime.Now.Year - Family Hostel Management System</p>
+                    <p class="mt-1">Generated by HModule v1.0</p>
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

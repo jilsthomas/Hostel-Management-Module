@@ -1,0 +1,361 @@
+﻿@model HModule.Controllers.UsersController.UserEditViewModel
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6', // Bright blue for primary actions
+                        'primary-dark': '#1e40af', // Darker blue for contrasts
+                        accent: '#10b981', // Green for secondary accents
+                        neutral: '#111827', // Dark gray for text
+                        'neutral-light': '#6b7280', // Light gray for secondary text
+                        background: '#f3f4f6', // Subtle gray background
+                        card: '#ffffff', // White for cards
+                        border: '#d1d5db', // Light border
+                        error: '#ef4444' // Red for errors
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .header {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .profile-section {
+            background: var(--card);
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .profile-picture {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--card);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-placeholder {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--card);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--neutral);
+            margin-bottom: 0.25rem;
+            display: block;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.375rem 0.75rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background-color: var(--card);
+            font-size: 0.75rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control:disabled {
+            background-color: #f3f4f6;
+            color: var(--neutral-light);
+            cursor: not-allowed;
+        }
+
+        .btn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--neutral-light);
+        }
+
+        .btn-outline:hover {
+            background-color: #f3f4f6;
+            border-color: var(--neutral-light);
+        }
+
+        .validation-summary {
+            background-color: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 4px;
+            padding: 0.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--error);
+            font-size: 0.75rem;
+        }
+
+        .field-validation-error {
+            color: var(--error);
+            font-size: 0.625rem;
+            margin-top: 0.125rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--neutral);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .section-title i {
+            margin-right: 0.375rem;
+            color: var(--primary);
+            font-size: 0.75rem;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 0.75rem 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @@media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="container">
+        <div class="mb-2">
+            <h2 class="text-base font-semibold text-neutral">Edit User</h2>
+            <p class="text-xs text-neutral-light">Update user information</p>
+        </div>
+
+        <div class="card">
+            <div class="p-4">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Validation Summary -->
+                    <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Profile Section -->
+                        <div class="sm:col-span-1">
+                            <div class="profile-section">
+                                @if (Model.ProfilePicture != null && Model.ProfilePicture.Length > 0)
+                                {
+                                    <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.ProfilePicture)" alt="Profile Picture" class="profile-picture mx-auto mb-2" />
+                                }
+                                else
+                                {
+                                    <div class="profile-placeholder mx-auto mb-2">
+                                        <i class="fas fa-user text-sm text-neutral-light"></i>
+                                    </div>
+                                }
+                                <h3 class="font-medium text-xs text-neutral">@Model.Name</h3>
+                                <p class="text-xs text-neutral-light mt-0.5">@Model.Department</p>
+                                <p class="text-xs text-neutral-light mt-0.5">ID: @Model.EmployeeId</p>
+                            </div>
+                        </div>
+
+                        <!-- Form Section -->
+                        <div class="sm:col-span-2">
+                            <!-- Personal Information -->
+                            <div class="mb-3">
+                                <div class="section-title">
+                                    <i class="fas fa-user"></i>
+                                    <span>Personal Information</span>
+                                </div>
+                                <div class="form-grid">
+                                    <div>
+                                        <label asp-for="EmployeeId" class="form-label">Employee ID</label>
+                                        <input asp-for="EmployeeId" class="form-control" disabled />
+                                        <input type="hidden" asp-for="EmployeeId" />
+                                        <span asp-validation-for="EmployeeId" class="field-validation-error"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="Name" class="form-label">Full Name</label>
+                                        <input asp-for="Name" class="form-control" placeholder="Full name" />
+                                        <span asp-validation-for="Name" class="field-validation-error"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="Email" class="form-label">Email</label>
+                                        <input asp-for="Email" type="email" class="form-control" placeholder="Email address" />
+                                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="Gender" class="form-label">Gender</label>
+                                        <select asp-for="Gender" class="form-control" asp-items="Html.GetEnumSelectList<Gender>()">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="Gender" class="field-validation-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-divider"></div>
+
+                            <!-- Professional Information -->
+                            <div class="mb-3">
+                                <div class="section-title">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>Professional Information</span>
+                                </div>
+                                <div class="form-grid">
+                                    <div>
+                                        <label asp-for="Department" class="form-label">Department</label>
+                                        <input asp-for="Department" class="form-control" placeholder="Department" />
+                                        <span asp-validation-for="Department" class="field-validation-error"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="Designation" class="form-label">Designation</label>
+                                        <select asp-for="Designation" class="form-control" asp-items="@Model.DesignationOptions">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="Designation" class="field-validation-error"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="Role" class="form-label">Role</label>
+                                        <select asp-for="Role" class="form-control" asp-items="@Model.RoleOptions">
+                                            <option value="">Select</option>
+                                        </select>
+                                        <span asp-validation-for="Role" class="field-validation-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-divider"></div>
+
+                            <!-- Additional Information -->
+                            <div class="mb-3">
+                                <div class="section-title">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>Additional Information</span>
+                                </div>
+                                <div class="form-grid">
+                                    <div>
+                                        <label asp-for="IsMarried" class="form-label">Marital Status</label>
+                                        <select asp-for="IsMarried" class="form-control">
+                                            <option value="">Select</option>
+                                            <option value="true">Married</option>
+                                            <option value="false">Single</option>
+                                        </select>
+                                        <span asp-validation-for="IsMarried" class="field-validation-error"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="SpouseEmployeeId" class="form-label">Spouse ID</label>
+                                        <input asp-for="SpouseEmployeeId" class="form-control" placeholder="Spouse ID (if applicable)" />
+                                        <span asp-validation-for="SpouseEmployeeId" class="field-validation-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex justify-end gap-2 mt-3 pt-3 border-t border-border">
+                        <a asp-action="Index" class="btn btn-outline">
+                            <i class="fas fa-times text-xs"></i>
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save text-xs"></i>
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>

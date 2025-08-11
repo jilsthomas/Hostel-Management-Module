@@ -1,0 +1,394 @@
+﻿@model IEnumerable<HModule.Models.FamilyMonthlyStatusViewModel>
+@{
+    ViewData["Title"] = "Family Monthly Status";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            }
+
+        .table th {
+            font-weight: 600;
+            color: #1e293b;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            background-color: #f8fafc;
+        }
+
+        .table td {
+            color: #334155;
+            font-size: 0.875rem;
+            vertical-align: middle;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .badge-active {
+            background-color: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        .badge-vacated {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+        }
+
+        .badge-processed {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #93c5fd;
+        }
+
+        .input-focus:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        @@keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .action-btn {
+            transition: all 0.2s ease;
+            opacity: 0.9;
+        }
+
+            .action-btn:hover {
+                opacity: 1;
+                transform: translateY(-1px);
+            }
+
+        /* Modern SweetAlert2 Styling */
+        .swal2-popup {
+            border-radius: 1rem !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+            border: 1px solid #e2e8f0 !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+
+        .swal2-title {
+            font-size: 1.5rem !important;
+            font-weight: 600 !important;
+            color: #1e293b !important;
+            margin-bottom: 0.75rem !important;
+        }
+
+        .swal2-html-container {
+            font-size: 0.95rem !important;
+            line-height: 1.6 !important;
+            color: #475569 !important;
+            margin: 0 !important;
+        }
+
+        .swal2-icon.swal2-question {
+            border-color: #3b82f6 !important;
+            color: #3b82f6 !important;
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%) !important;
+        }
+
+        .swal2-confirm {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+            border: none !important;
+            border-radius: 0.5rem !important;
+            padding: 0.75rem 1.5rem !important;
+            font-weight: 500 !important;
+            font-size: 0.875rem !important;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3) !important;
+            transition: all 0.2s ease !important;
+        }
+
+            .swal2-confirm:hover {
+                transform: translateY(-1px) !important;
+                box-shadow: 0 6px 10px -1px rgba(59, 130, 246, 0.4) !important;
+            }
+
+        .swal2-cancel {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #64748b !important;
+            border-radius: 0.5rem !important;
+            padding: 0.75rem 1.5rem !important;
+            font-weight: 500 !important;
+            font-size: 0.875rem !important;
+            transition: all 0.2s ease !important;
+        }
+
+            .swal2-cancel:hover {
+                background: #f1f5f9 !important;
+                border-color: #cbd5e1 !important;
+                transform: translateY(-1px) !important;
+            }
+
+        .swal2-actions {
+            gap: 0.75rem !important;
+            margin-top: 1.5rem !important;
+        }
+
+        .swal2-backdrop-show {
+            background: rgba(15, 23, 42, 0.4) !important;
+            backdrop-filter: blur(4px) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <div class="page-content" style="zoom: 80%;">
+        <div class="container mx-auto px-4 py-8 max-w-7xl">
+            <div class="flex flex-col space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-semibold text-gray-900 flex items-center gap-2">
+                            <i class="fas fa-home text-blue-500"></i>
+                            Family Monthly Status
+                        </h1>
+                        <p class="text-sm text-gray-500 mt-1">View and manage monthly status updates for family hostels</p>
+                    </div>
+                    @if (!User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Create" class="inline-flex items-center px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors shadow-sm">
+                            <i class="fas fa-plus mr-2"></i>
+                            Submit New Status
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="flex gap-2">
+                            <a asp-action="Overdue" class="inline-flex items-center px-4 py-2 bg-amber-500 text-white text-sm font-medium rounded-lg hover:bg-amber-600 transition-colors shadow-sm">
+                                <i class="fas fa-clock mr-2"></i>
+                                View Overdue
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <!-- Filters (Admin Only) -->
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="card animate-slide-in">
+                        <div class="p-5">
+                            <form method="get" asp-action="Index">
+                                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                    <div class="md:col-span-2">
+                                        <label for="searchString" class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <i class="fas fa-search text-gray-400"></i>
+                                            </div>
+                                            <input type="text" name="searchString" value="@ViewBag.CurrentFilter" placeholder="Search by name, ID, or hostel"
+                                                   class="input-focus w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-200" />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="familyHostel" class="block text-sm font-medium text-gray-700 mb-1">Family Hostel</label>
+                                        <select name="familyHostel" class="input-focus w-full py-2 px-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-200">
+                                            <option value="">All Hostels</option>
+                                            @foreach (var hostel in ViewBag.FamilyHostels ?? new List<string>())
+                                            {
+                                                <option value="@hostel" selected="@(ViewBag.FamilyHostel == hostel)">@hostel</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="monthYear" class="block text-sm font-medium text-gray-700 mb-1">Month-Year</label>
+                                        <select name="monthYear" class="input-focus w-full py-2 px-3 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-200">
+                                            <option value="">All Months</option>
+                                            @foreach (var my in ViewBag.MonthYears ?? new List<string>())
+                                            {
+                                                <option value="@my" selected="@(ViewBag.MonthYear == my)">@my</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex justify-end gap-2">
+                                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors shadow-sm">
+                                        <i class="fas fa-filter mr-2"></i>
+                                        Apply Filters
+                                    </button>
+                                    <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors shadow-sm">
+                                        <i class="fas fa-times mr-2"></i>
+                                        Clear
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                }
+
+                <!-- Status List -->
+                <div class="card animate-slide-in">
+                    <div class="overflow-x-auto rounded-lg">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-6 py-3 text-left">Employee</th>
+                                    <th class="px-6 py-3 text-left">Hostel</th>
+                                    <th class="px-6 py-3 text-left">Month-Year</th>
+                                    <th class="px-6 py-3 text-left">Status</th>
+                                    <th class="px-6 py-3 text-left">Updated</th>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <th class="px-6 py-3 text-left">Actions</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 bg-white">
+                                @if (!Model.Any())
+                                {
+                                    <tr>
+                                        <td colspan="@(User.IsInRole("Admin") ? 6 : 5)" class="px-6 py-4 text-center text-gray-500">
+                                            <div class="flex flex-col items-center justify-center py-8">
+                                                <i class="fas fa-inbox text-3xl text-gray-300 mb-2"></i>
+                                                <p class="text-gray-500">No status records found</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var status in Model)
+                                    {
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="font-medium text-gray-900">@status.EmployeeName</div>
+                                                <div class="text-sm text-gray-500">@status.EmployeeId</div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <div class="text-gray-900">@status.FamilyHostelName</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-gray-900">@status.MonthYear</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                @if (!status.IsAssignmentActive && status.Status == "Vacated")
+                                                {
+                                                    <span class="badge badge-processed">
+                                                        <i class="fas fa-check-circle mr-1"></i>
+                                                        Processed
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge @(status.Status == "Active" ? "badge-active" : "badge-vacated")">
+                                                        <i class="@(status.Status == "Active" ? "fas fa-home" : "fas fa-sign-out-alt") mr-1"></i>
+                                                        @status.Status
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm text-gray-500">@status.UpdatedDate.ToString("dd MMM yyyy")</div>
+                                            </td>
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                                    @if (status.Status == "Vacated" && status.IsAssignmentActive)
+                                                    {
+                                                        <button onclick="confirmVacate(@status.StatusId, '@status.EmployeeName', '@status.MonthYear')"
+                                                                class="action-btn text-blue-500 hover:text-blue-700">
+                                                            <i class="fas fa-check-circle mr-1"></i> Process
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-gray-400">-</span>
+                                                    }
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <script>
+            function confirmVacate(statusId, employeeName, monthYear) {
+                Swal.fire({
+                    title: 'Confirm Processing',
+                    html: `<div style="text-align: left; padding: 0.5rem 0;">
+                                           <p style="margin-bottom: 1rem; color: #475569;">Are you sure you want to mark the family hostel assignment as inactive for:</p>
+                                           <div style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #3b82f6; margin-bottom: 1rem;">
+                                               <div style="font-weight: 600; color: #1e293b; margin-bottom: 0.25rem;">👤 ${employeeName}</div>
+                                               <div style="color: #64748b; font-size: 0.875rem;">📅 ${monthYear}</div>
+                                           </div>
+                                           <p style="color: #64748b; font-size: 0.875rem; margin: 0;">This will set the assignment to inactive and record the end date.</p>
+                                       </div>`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3b82f6',
+                    cancelButtonColor: '#64748b',
+                    confirmButtonText: '✓ Yes, process it',
+                    cancelButtonText: '✕ Cancel',
+                    reverseButtons: true,
+                    buttonsStyling: false,
+                    customClass: {
+                        popup: 'swal2-modern-popup',
+                        confirmButton: 'swal2-confirm',
+                        cancelButton: 'swal2-cancel'
+                    },
+                    showClass: {
+                        popup: 'animate__animated animate__fadeInUp animate__faster'
+                    },
+                    hideClass: {
+                        popup: 'animate__animated animate__fadeOutDown animate__faster'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = `/FamilyMonthlyStatus/Update/${statusId}`;
+                    }
+                });
+            }
+        </script>
+    }
+</body>
+</html>

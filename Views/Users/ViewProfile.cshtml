@@ -1,0 +1,952 @@
+﻿@model HModule.Controllers.UsersController.UserProfileViewModel
+@using Microsoft.AspNetCore.Identity
+@using HModule.Models
+@using Microsoft.EntityFrameworkCore
+@inject UserManager<User> UserManager
+@inject HModule.ApplicationDbContext DbContext
+
+@{
+    ViewData["Title"] = $"{Model.Name} | Employee Profile";
+    // Fetch spouse name if SpouseEmployeeId is provided
+    string? spouseName = null;
+    if (!string.IsNullOrEmpty(Model.SpouseEmployeeId))
+    {
+        var spouse = await UserManager.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.EmployeeId == Model.SpouseEmployeeId && !u.IsDeleted);
+        spouseName = spouse?.Name;
+    }
+
+    // Fetch current family hostel assignment
+    var familyHostelAssignment = await DbContext.FamilyHostelAssignments
+        .Include(a => a.Hostel)
+        .FirstOrDefaultAsync(a => a.UserId == Model.Id && a.IsActive && !a.IsDeleted);
+
+    // Fetch current regular hostel assignment
+    var regularHostelAssignment = await DbContext.HMAssignments
+        .Include(a => a.Hostel)
+        .FirstOrDefaultAsync(a => a.EmployeeId == Model.Id && a.IsActive && !a.IsDeleted);
+
+    // Fetch past family hostel assignments
+    var pastFamilyAssignments = await DbContext.FamilyHostelAssignments
+        .Include(a => a.Hostel)
+        .Where(a => a.UserId == Model.Id && !a.IsActive && !a.IsDeleted && a.EndDate != null)
+        .ToListAsync();
+
+    // Fetch past regular hostel assignments
+    var pastRegularAssignments = await DbContext.HMAssignments
+        .Include(a => a.Hostel)
+        .Where(a => a.EmployeeId == Model.Id && !a.IsActive && !a.IsDeleted && a.EndDate != null)
+        .ToListAsync();
+
+    // Helper method to calculate duration
+    string CalculateDuration(DateTime start, DateTime? end)
+    {
+        if (!end.HasValue) return "N/A";
+        var span = end.Value - start;
+        int years = (int)(span.Days / 365.25);
+        int months = (int)((span.Days % 365.25) / 30.42);
+        int days = (int)(span.Days % 30.42);
+        var parts = new List<string>();
+        if (years > 0) parts.Add($"{years} year{(years > 1 ? "s" : "")}");
+        if (months > 0) parts.Add($"{months} month{(months > 1 ? "s" : "")}");
+        if (days > 0 || (years == 0 && months == 0)) parts.Add($"{days} day{(days != 1 ? "s" : "")}");
+        return string.Join(", ", parts);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #f8fafc;
+            --border: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-wrapper {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .profile-sidebar {
+            position: sticky;
+            top: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .profile-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="white" opacity="0.1"/><circle cx="80" cy="40" r="0.5" fill="white" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+                opacity: 0.1;
+            }
+
+        .profile-pic-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .profile-pic, .profile-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-pic {
+            object-fit: cover;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-icon {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+            .profile-pic:hover, .profile-icon:hover {
+                transform: scale(1.05);
+                border-color: rgba(255, 255, 255, 0.4);
+            }
+
+        .profile-info h1 {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.025em;
+        }
+
+        .profile-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-actions {
+            padding: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: white;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+            .btn-action:hover {
+                background: var(--primary);
+                color: white;
+                border-color: var(--primary);
+                transform: translateY(-1px);
+                box-shadow: var(--shadow-md);
+            }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+            .info-section:hover {
+                box-shadow: var(--shadow-md);
+            }
+
+        .section-header {
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-content {
+            padding: 20px 24px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+            .status-badge.active {
+                background: #dcfce7;
+                color: #166534;
+            }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .table th {
+                background: #f8fafc;
+                padding: 12px 16px;
+                text-align: left;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .table td {
+                padding: 12px 16px;
+                font-size: 14px;
+                color: var(--text-primary);
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+            .table tbody tr:hover {
+                background: #f8fafc;
+            }
+
+        .type-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #f3f4f6;
+            color: #374151;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+            .type-badge.family {
+                background: #fef3c7;
+                color: #92400e;
+            }
+
+            .type-badge.regular {
+                background: #e0e7ff;
+                color: #3730a3;
+            }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 48px;
+            height: 48px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+            transition: all 0.2s ease;
+            z-index: 100;
+        }
+
+            .back-btn:hover {
+                background: var(--primary);
+                color: white;
+                border-color: var(--primary);
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-lg);
+            }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            padding: 20px;
+        }
+
+            .image-modal.active {
+                display: flex;
+            }
+
+        .modal-content {
+            position: relative;
+            max-width: 80vh;
+            max-height: 80vh;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 1001;
+        }
+
+            .close-modal:hover {
+                background: rgba(0, 0, 0, 0.9);
+                transform: scale(1.1);
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+            .empty-state i {
+                font-size: 48px;
+                margin-bottom: 16px;
+                opacity: 0.5;
+            }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @@media (max-width: 1024px) {
+            .profile-wrapper {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .profile-sidebar {
+                position: static;
+            }
+
+            .main-container {
+                padding: 16px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .profile-actions {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                justify-content: center;
+            }
+
+            .profile-pic, .profile-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .section-content {
+                padding: 16px 20px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            .table {
+                min-width: 600px;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .main-container {
+                padding: 12px;
+            }
+
+            .profile-header {
+                padding: 24px 16px;
+            }
+
+            .section-content {
+                padding: 16px;
+            }
+
+            .modal-content {
+                max-width: 95vw;
+                max-height: 95vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="@Url.Action("Index", "Users")" class="back-btn" title="Back to Users">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <div class="page-content" style="zoom: 80%;">
+        <div class="main-container">
+            @if (TempData["Error"] != null)
+            {
+                <div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    @TempData["Error"]
+                </div>
+            }
+
+            <div class="profile-wrapper">
+                <!-- Profile Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-pic-wrapper">
+                                @if (Model.ProfilePicture != null)
+                                {
+                                    <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.ProfilePicture)"
+                                         alt="@Model.Name"
+                                         class="profile-pic"
+                                         onclick="openImageModal(this.src)" />
+                                }
+                                else
+                                {
+                                    <div class="profile-icon" onclick="this.style.transform='scale(1.1)'">
+                                        @if (Model.Gender == HModule.Models.Gender.Female)
+                                        {
+                                            <i class="fas fa-user-circle"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-user-tie"></i>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                            <div class="profile-info">
+                                <h1>@Model.Name</h1>
+                                <div class="profile-badges">
+                                    <div class="badge">
+                                        <i class="fas fa-id-badge"></i>
+                                        @Model.EmployeeId
+                                    </div>
+                                    <div class="badge">
+                                        <i class="fas fa-@(Model.IsFamilyEmployee ? "home" : "building")"></i>
+                                        @(Model.IsFamilyEmployee ? "Family Employee" : "Regular Employee")
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <a href="@Url.Action("Edit", "Users", new { id = Model.Id })" class="btn-action">
+                                <i class="fas fa-edit"></i>
+                                Edit Profile
+                            </a>
+                            <a href="@Url.Action("ManageRoles", "Users", new { id = Model.Id })" class="btn-action">
+                                <i class="fas fa-user-shield"></i>
+                                Manage Roles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="content-area">
+                    <!-- Basic Information -->
+                    <div class="info-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-user"></i>
+                                Basic Information
+                            </h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Full Name</span>
+                                    <span class="info-value">@Model.Name</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Employee ID</span>
+                                    <span class="info-value">@Model.EmployeeId</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Email Address</span>
+                                    <span class="info-value">@Model.Email</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Gender</span>
+                                    <span class="info-value">@Model.Gender</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Information -->
+                    <div class="info-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-briefcase"></i>
+                                Professional Information
+                            </h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Department</span>
+                                    <span class="info-value">@(Model.Department ?? "Not specified")</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Designation</span>
+                                    <span class="info-value">@(Model.Designation ?? "Not specified")</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Employment Type</span>
+                                    <span class="info-value">@(Model.IsFamilyEmployee ? "Family Employee" : "Regular Employee")</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Account Status</span>
+                                    <span class="status-badge active">
+                                        <i class="fas fa-check-circle"></i>
+                                        Active
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="info-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-heart"></i>
+                                Personal Information
+                            </h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Marital Status</span>
+                                    <span class="info-value">
+                                        @(Model.IsMarried.HasValue ? (Model.IsMarried.Value ? "Married" : "Single") : "Not Specified")
+                                    </span>
+                                </div>
+                                @if (!string.IsNullOrEmpty(Model.SpouseEmployeeId))
+                                {
+                                    <div class="info-item">
+                                        <span class="info-label">Spouse Employee ID</span>
+                                        <span class="info-value">@Model.SpouseEmployeeId</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Spouse Name</span>
+                                        <span class="info-value">@(spouseName ?? "Not found")</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hostel Information -->
+                    <div class="info-section">
+                        <div class="section-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-building"></i>
+                                Hostel Information
+                            </h3>
+                        </div>
+                        <div class="section-content">
+                            <!-- Current Assignments -->
+                            <h4 class="section-title" style="font-size: 14px; margin-bottom: 16px;">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Current Hostel Assignments
+                            </h4>
+
+                            @if (familyHostelAssignment == null && regularHostelAssignment == null)
+                            {
+                                <div class="empty-state">
+                                    <i class="fas fa-home"></i>
+                                    <p>No active hostel assignments</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="info-grid">
+                                    @if (familyHostelAssignment != null)
+                                    {
+                                        <div class="info-item">
+                                            <span class="info-label">Family Hostel</span>
+                                            <span class="info-value">@familyHostelAssignment.Hostel.Name</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Start Date</span>
+                                            <span class="info-value">@familyHostelAssignment.StartDate.ToString("dd MMM yyyy")</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Status</span>
+                                            <span class="status-badge @(familyHostelAssignment.IsActive ? "active" : "")">
+                                                <i class="fas fa-@(familyHostelAssignment.IsActive ? "check-circle" : "pause-circle")"></i>
+                                                @(familyHostelAssignment.IsActive ? "Active" : "Inactive")
+                                            </span>
+                                        </div>
+                                    }
+                                    @if (regularHostelAssignment != null)
+                                    {
+                                        <div class="info-item">
+                                            <span class="info-label">Regular Hostel</span>
+                                            <span class="info-value">@regularHostelAssignment.Hostel.Name</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Start Date</span>
+                                            <span class="info-value">@regularHostelAssignment.StartDate.ToString("dd MMM yyyy")</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="info-label">Status</span>
+                                            <span class="status-badge @(regularHostelAssignment.IsActive ? "active" : "")">
+                                                <i class="fas fa-@(regularHostelAssignment.IsActive ? "check-circle" : "pause-circle")"></i>
+                                                @(regularHostelAssignment.IsActive ? "Active" : "Inactive")
+                                            </span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+
+                            <!-- Past Assignments -->
+                            <h4 class="section-title" style="font-size: 14px; margin: 32px 0 16px 0;">
+                                <i class="fas fa-history"></i>
+                                Past Hostel Assignments
+                            </h4>
+
+                            @if (!pastFamilyAssignments.Any() && !pastRegularAssignments.Any())
+                            {
+                                <div class="empty-state">
+                                    <i class="fas fa-clock"></i>
+                                    <p>No past hostel assignments</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Hostel Name</th>
+                                                <th>Type</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>Duration</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var assignment in pastFamilyAssignments)
+                                            {
+                                                <tr>
+                                                    <td>@assignment.Hostel.Name</td>
+                                                    <td><span class="type-badge family">Family</span></td>
+                                                    <td>@assignment.StartDate.ToString("dd MMM yyyy")</td>
+                                                    <td>@assignment.EndDate?.ToString("dd MMM yyyy")</td>
+                                                    <td>@CalculateDuration(assignment.StartDate, assignment.EndDate)</td>
+                                                </tr>
+                                            }
+                                            @foreach (var assignment in pastRegularAssignments)
+                                            {
+                                                <tr>
+                                                    <td>@assignment.Hostel.Name</td>
+                                                    <td><span class="type-badge regular">Regular</span></td>
+                                                    <td>@assignment.StartDate.ToString("dd MMM yyyy")</td>
+                                                    <td>@assignment.EndDate?.ToString("dd MMM yyyy")</td>
+                                                    <td>@CalculateDuration(assignment.StartDate, assignment.EndDate)</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <button class="close-modal" onclick="closeImageModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img id="modalImage" class="modal-image" src="" alt="Profile Image">
+        </div>
+    </div>
+
+    <script>
+        // Open image modal with proper sizing
+        function openImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+
+            if (modalImage && imageSrc) {
+                modalImage.src = imageSrc;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                // Ensure proper image sizing
+                modalImage.onload = function () {
+                    const windowWidth = window.innerWidth;
+                    const windowHeight = window.innerHeight;
+                    const maxWidth = windowWidth * 0.8;
+                    const maxHeight = windowHeight * 0.8;
+
+                    // Calculate optimal size while maintaining aspect ratio
+                    const imageAspect = this.naturalWidth / this.naturalHeight;
+                    const maxAspect = maxWidth / maxHeight;
+
+                    if (imageAspect > maxAspect) {
+                        // Image is wider, limit by width
+                        this.style.maxWidth = maxWidth + 'px';
+                        this.style.maxHeight = 'auto';
+                    } else {
+                        // Image is taller, limit by height
+                        this.style.maxHeight = maxHeight + 'px';
+                        this.style.maxWidth = 'auto';
+                    }
+                };
+            }
+        }
+
+        // Close image modal
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all info sections for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.info-section');
+            sections.forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(section);
+            });
+        });
+
+        // Add click effect to profile icon when no image
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileIcon = document.querySelector('.profile-icon');
+            if (profileIcon) {
+                profileIcon.addEventListener('click', function () {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

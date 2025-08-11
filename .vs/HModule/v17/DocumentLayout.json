@@ -1,0 +1,2451 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\employeedashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\employeedashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\admindashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\admindashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\designationchangerequest\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\designationchangerequest\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyemployeedashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyemployeedashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\admindashboard\\adminchangepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\admindashboard\\adminchangepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostelreports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostelreports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\familyhostelreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\familyhostelreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\familymonthlystatuscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\familymonthlystatuscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\employeedashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\employeedashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\employeedashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\employeedashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\maintenancerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\maintenancerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\account\\adminchangepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\account\\adminchangepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\notificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\maintenancerequestscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\maintenancerequestscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\designationchangerequest\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\designationchangerequest\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\maintenancerequests\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\maintenancerequests\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\designationchangerequest\\myrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\designationchangerequest\\myrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostelassignments\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostelassignments\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostelassignments\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostelassignments\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostelassignments\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostelassignments\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\maintenancerequests\\action.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\maintenancerequests\\action.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostelassignments\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostelassignments\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\users\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\users\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\users\\viewprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\users\\viewprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\users\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\users\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familymonthlystatus\\overdue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familymonthlystatus\\overdue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familymonthlystatus\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familymonthlystatus\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familymonthlystatus\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familymonthlystatus\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostelassignments\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostelassignments\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostels\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostels\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\inactive.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\inactive.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\maintenancerequests\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\maintenancerequests\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\monthlystatus\\overdue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\monthlystatus\\overdue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\monthlystatus\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\monthlystatus\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostelassignments\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostelassignments\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostelassignments\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostelassignments\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\notifications\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\notifications\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\profile\\viewprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\profile\\viewprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familyemployeedashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familyemployeedashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\familyemployeedashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\familyemployeedashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\testcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\monthlystatuscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\monthlystatuscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\monthlystatus\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\monthlystatus\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostels\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostels\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\admindashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\admindashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostelassignments\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostelassignments\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\users\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\users\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\designationchangerequestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\designationchangerequestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\admindashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\admindashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\reports\\hosteloccupancy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\reports\\hosteloccupancy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\familyhostelassignmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\familyhostelassignmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familyhostelassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familyhostelassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\hostelassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\hostelassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\hostelassignmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\hostelassignmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\reports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\reports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostels\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostels\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostels\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostels\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familynotifications\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familynotifications\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\familynotificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\familynotificationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\familyhostelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\familyhostelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familymonthlystatus\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familymonthlystatus\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familynotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familynotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\designationchangerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\designationchangerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\promotiondemotionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\promotiondemotionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\designation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\designation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familyhostel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familyhostel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\hostelchangerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\hostelchangerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\hostelcontracthistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\hostelcontracthistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\hosteloccupancyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\hosteloccupancyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\renewcontractviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\renewcontractviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familymonthlystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familymonthlystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\profile\\editprofilepicture.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\profile\\editprofilepicture.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\hostelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\hostelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familymonthlystatusviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familymonthlystatusviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\renewcontract.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\renewcontract.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\webauthncredential.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\webauthncredential.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\helpers\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:helpers\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\account\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250520085445_adddesignationchangerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250520085445_adddesignationchangerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\adminchangepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\adminchangepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\changepasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\reportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\monthlystatus\\missedupdates.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\monthlystatus\\missedupdates.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\users\\manageroles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\users\\manageroles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\monthlystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\monthlystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\reports\\assignmenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\reports\\assignmenthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\familymodule\\familymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\familymodule\\familymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\contracthistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\contracthistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\familyhostels\\contracthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\familyhostels\\contracthistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\viewmodels\\createuserviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:viewmodels\\createuserviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\gender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\gender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\hostel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\hostel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514041730_AddUserDesignationAndFamilyHostelFeatures.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514040951_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514033918_AddDesignationAndMaritalStatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514032852_AddDesignationAndMaritalStatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\hmodule.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:hmodule.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512181157_AddFamilyHostelAssignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512115056_AddFamilyHostelAndContractHistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512102647_AddSpouseEmployeeIdToHMUsers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512084425_AddProfilePictureToHMUsers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostels\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostels\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\monthlystatus\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\monthlystatus\\update.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostelassignments\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostelassignments\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\hostelassignments\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\hostelassignments\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\hostelchangerequestscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\hostelchangerequestscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\bed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\bed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250511184058_AddFamilyHostelTables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\dotnet\\sdk\\8.0.204\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.Sdk.DefaultItems.Shared.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250412061447_InitialCreate2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250412041337_UpdateHostelModel2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\155559\\.nuget\\packages\\epplus\\8.0.1\\readme.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250410110424_FinalFix1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250410103141_FinalFix.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250410094606_AddHMAssignmentsTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250410092737_CreateHMEmployeesTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250410072701_InitialCreateWithRenamedTables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\contactlyapp\\API\\HModule\\Migrations\\20250410072033_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250522104531_updatefamilymonthlystatusforeignkey.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250522104531_updatefamilymonthlystatusforeignkey.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250522045906_addfamilynotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250522045906_addfamilynotifications.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250521111003_adddesignationchangerequestaction1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250521111003_adddesignationchangerequestaction1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250521064522_adddesignationchangerequestaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250521064522_adddesignationchangerequestaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250515072557_makecontractdocumentnullable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250515072557_makecontractdocumentnullable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250515070253_removefmtables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250515070253_removefmtables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250515061808_addfamilyhostelenhancements.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250515061808_addfamilyhostelenhancements.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250514053642_users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250514053642_users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\migrations\\20250514043039_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:migrations\\20250514043039_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\controllers\\errorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:controllers\\errorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|d:\\completed\\hostel module phase3(style-changes)\\hmodule\\views\\shared\\error404.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9C96E7F5-268C-4692-B489-AD51C508420A}|HModule.csproj|solutionrelative:views\\shared\\error404.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\EmployeeDashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\EmployeeDashboard\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\EmployeeDashboard\\Index.cshtml",
+              "RelativeToolTip": "Views\\EmployeeDashboard\\Index.cshtml",
+              "ViewState": "AQIAAI0AAAAAAAAAAAAAAKAAAAAvAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-18T17:08:43.476Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelReports\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostelReports\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelReports\\Index.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostelReports\\Index.cshtml",
+              "ViewState": "AQIAAN8AAAAAAAAAAAAAAPMAAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-13T06:56:09.931Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\AdminDashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\AdminDashboard\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\AdminDashboard\\Index.cshtml",
+              "RelativeToolTip": "Views\\AdminDashboard\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAAA1AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-18T17:07:29.861Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyEmployeeDashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyEmployeeDashboard\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyEmployeeDashboard\\Index.cshtml",
+              "RelativeToolTip": "Views\\FamilyEmployeeDashboard\\Index.cshtml",
+              "ViewState": "AQIAAAUAAAAAAAAAAAAAAHUCAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-24T04:53:45.996Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAAfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-16T05:40:32.088Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-04-10T07:13:26.155Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAAFYAAAAAAAAAAAAiwO8AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T07:13:40.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FamilyHostelReportsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyHostelReportsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FamilyHostelReportsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyHostelReportsController.cs",
+              "RelativeToolTip": "Controllers\\FamilyHostelReportsController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAANEAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-13T06:54:11.145Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\DesignationChangeRequest\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\DesignationChangeRequest\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\DesignationChangeRequest\\Index.cshtml",
+              "RelativeToolTip": "Views\\DesignationChangeRequest\\Index.cshtml",
+              "ViewState": "AQIAAMACAAAAAAAAAAAYwOUCAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-20T07:28:36.015Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AdminChangePassword.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\AdminDashboard\\AdminChangePassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\AdminDashboard\\AdminChangePassword.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\AdminDashboard\\AdminChangePassword.cshtml",
+              "RelativeToolTip": "Views\\AdminDashboard\\AdminChangePassword.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-24T11:54:51.036Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FamilyMonthlyStatusController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyMonthlyStatusController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FamilyMonthlyStatusController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyMonthlyStatusController.cs",
+              "RelativeToolTip": "Controllers\\FamilyMonthlyStatusController.cs",
+              "ViewState": "AQIAAN8AAAAAAAAAAAAuwBABAAAgAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T10:47:27.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "EmployeeDashboardController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\EmployeeDashboardController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EmployeeDashboardController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\EmployeeDashboardController.cs",
+              "RelativeToolTip": "Controllers\\EmployeeDashboardController.cs",
+              "ViewState": "AQIAAJAAAAAAAAAAAAAYwLUAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-18T17:05:53.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AQIAAOwAAAAAAAAAAAAYwPgAAAAtAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-24T11:54:28.321Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Notification.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Notification.cs",
+              "RelativeDocumentMoniker": "Models\\Notification.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Notification.cs",
+              "RelativeToolTip": "Models\\Notification.cs",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAIwBgAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:40:46.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MaintenanceRequest.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\MaintenanceRequest.cs",
+              "RelativeDocumentMoniker": "Models\\MaintenanceRequest.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\MaintenanceRequest.cs",
+              "RelativeToolTip": "Models\\MaintenanceRequest.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAAA2AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:40:13.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AdminChangePassword.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\AdminChangePassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\AdminChangePassword.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\AdminChangePassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\AdminChangePassword.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAIoBAAA0AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-24T14:00:20.047Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EmployeeDashboardViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\EmployeeDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\EmployeeDashboardViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\EmployeeDashboardViewModel.cs",
+              "RelativeToolTip": "Models\\EmployeeDashboardViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-18T17:03:52.518Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 151,
+              "Title": "ErrorController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\ErrorController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ErrorController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\ErrorController.cs",
+              "RelativeToolTip": "Controllers\\ErrorController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-27T09:14:35.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "NotificationsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\NotificationsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\NotificationsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\NotificationsController.cs",
+              "RelativeToolTip": "Controllers\\NotificationsController.cs",
+              "ViewState": "AQIAACkAAAAAAAAAAAAuwEYAAAAmAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:51:18.121Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "MaintenanceRequestsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\MaintenanceRequestsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MaintenanceRequestsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\MaintenanceRequestsController.cs",
+              "RelativeToolTip": "Controllers\\MaintenanceRequestsController.cs",
+              "ViewState": "AQIAAMAAAAAAAAAAAAAYwNsAAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:56:58.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\DesignationChangeRequest\\create.cshtml",
+              "RelativeDocumentMoniker": "Views\\DesignationChangeRequest\\create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\DesignationChangeRequest\\create.cshtml",
+              "RelativeToolTip": "Views\\DesignationChangeRequest\\create.cshtml",
+              "ViewState": "AQIAAKUBAAAAAAAAAAAAALkBAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-20T07:27:54.081Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MaintenanceRequests\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\MaintenanceRequests\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MaintenanceRequests\\Create.cshtml",
+              "RelativeToolTip": "Views\\MaintenanceRequests\\Create.cshtml",
+              "ViewState": "AQIAAPUCAAAAAAAAAAAYwAwDAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T09:00:21.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "MyRequests.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\DesignationChangeRequest\\MyRequests.cshtml",
+              "RelativeDocumentMoniker": "Views\\DesignationChangeRequest\\MyRequests.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\DesignationChangeRequest\\MyRequests.cshtml",
+              "RelativeToolTip": "Views\\DesignationChangeRequest\\MyRequests.cshtml",
+              "ViewState": "AQIAAOQAAAAAAAAAAAAYwAkBAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-10T09:01:48.153Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostelAssignments\\Details.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Details.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostelAssignments\\Details.cshtml",
+              "ViewState": "AQIAAGoBAAAAAAAAAAAYwI8BAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-10T06:21:54.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostelAssignments\\Edit.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Edit.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostelAssignments\\Edit.cshtml",
+              "ViewState": "AQIAAO0AAAAAAAAAAAAYwBIBAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T18:17:02.934Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostelAssignments\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Create.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostelAssignments\\Create.cshtml",
+              "ViewState": "AQIAAA4BAAAAAAAAAAAYwDMBAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T18:16:10.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Action.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MaintenanceRequests\\Action.cshtml",
+              "RelativeDocumentMoniker": "Views\\MaintenanceRequests\\Action.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MaintenanceRequests\\Action.cshtml",
+              "RelativeToolTip": "Views\\MaintenanceRequests\\Action.cshtml",
+              "ViewState": "AQIAACoBAAAAAAAAAAAYwE8BAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-18T11:07:44.434Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\HostelAssignments\\Edit.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Edit.cshtml",
+              "RelativeToolTip": "Views\\HostelAssignments\\Edit.cshtml",
+              "ViewState": "AQIAABUBAAAAAAAAAAAYwCwBAAAPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T10:30:20.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyMonthlyStatus\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\Index.cshtml",
+              "RelativeToolTip": "Views\\FamilyMonthlyStatus\\Index.cshtml",
+              "ViewState": "AQIAAGQBAAAAAAAAAAAYwIkBAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-22T10:48:50.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\create.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyMonthlyStatus\\create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\create.cshtml",
+              "RelativeToolTip": "Views\\FamilyMonthlyStatus\\create.cshtml",
+              "ViewState": "AQIAAFMAAAAAAAAAAAAAAHoAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-22T10:49:27.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Overdue.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\Overdue.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyMonthlyStatus\\Overdue.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\Overdue.cshtml",
+              "RelativeToolTip": "Views\\FamilyMonthlyStatus\\Overdue.cshtml",
+              "ViewState": "AQIAABMBAAAAAAAAAAAYwDgBAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-22T10:50:55.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\Create.cshtml",
+              "RelativeToolTip": "Views\\Users\\Create.cshtml",
+              "ViewState": "AQIAAOQBAAAAAAAAAAAYwAkCAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T09:56:50.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ViewProfile.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\ViewProfile.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\ViewProfile.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\ViewProfile.cshtml",
+              "RelativeToolTip": "Views\\Users\\ViewProfile.cshtml",
+              "ViewState": "AQIAAJIDAAAAAAAAAAAYwLcDAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-23T09:17:15.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\Index.cshtml",
+              "RelativeToolTip": "Views\\Users\\Index.cshtml",
+              "ViewState": "AQIAAJsBAAAAAAAAAAAYwMABAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T09:59:59.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Index.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\Index.cshtml",
+              "ViewState": "AQIAAKQBAAAAAAAAAAAYwMkBAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T10:51:15.811Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostelAssignments\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostelAssignments\\Index.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostelAssignments\\Index.cshtml",
+              "ViewState": "AQIAAK0BAAAAAAAAAAAYwNIBAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T18:15:22.471Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostels\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Index.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostels\\Index.cshtml",
+              "ViewState": "AQIAANwCAAAAAAAAAAAYwAEDAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T12:01:46.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Inactive.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Inactive.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\Inactive.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Inactive.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\Inactive.cshtml",
+              "ViewState": "AQIAACsBAAAAAAAAAAAYwFABAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-25T10:21:23.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MaintenanceRequests\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\MaintenanceRequests\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MaintenanceRequests\\Index.cshtml",
+              "RelativeToolTip": "Views\\MaintenanceRequests\\Index.cshtml",
+              "ViewState": "AQIAAPcCAAAAAAAAAAAYwBwDAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T09:01:02.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Overdue.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Overdue.cshtml",
+              "RelativeDocumentMoniker": "Views\\MonthlyStatus\\Overdue.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Overdue.cshtml",
+              "RelativeToolTip": "Views\\MonthlyStatus\\Overdue.cshtml",
+              "ViewState": "AQIAAKwBAAAAAAAAAAAYwNEBAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-15T11:58:08.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\MonthlyStatus\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Index.cshtml",
+              "RelativeToolTip": "Views\\MonthlyStatus\\Index.cshtml",
+              "ViewState": "AQIAAK8BAAAAAAAAAAAYwNQBAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-15T11:56:22.797Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\HostelAssignments\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Index.cshtml",
+              "RelativeToolTip": "Views\\HostelAssignments\\Index.cshtml",
+              "ViewState": "AQIAAM4AAAAAAAAAAAAYwOkAAABSAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T10:29:09.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "History.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\History.cshtml",
+              "RelativeDocumentMoniker": "Views\\HostelAssignments\\History.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\History.cshtml",
+              "RelativeToolTip": "Views\\HostelAssignments\\History.cshtml",
+              "ViewState": "AQIAAMsAAAAAAAAAAAAYwPAAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-24T04:34:33.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-16T09:31:09.757Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ViewProfile.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Profile\\ViewProfile.cshtml",
+              "RelativeDocumentMoniker": "Views\\Profile\\ViewProfile.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Profile\\ViewProfile.cshtml",
+              "RelativeToolTip": "Views\\Profile\\ViewProfile.cshtml",
+              "ViewState": "AQIAAK0AAAAAAAAAAAAAAMUAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-23T09:28:20.081Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AQIAAAIDAAAAAAAAAAAYwBYDAAAOAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T06:36:04.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Notifications\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Notifications\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Notifications\\Index.cshtml",
+              "RelativeToolTip": "Views\\Notifications\\Index.cshtml",
+              "ViewState": "AQIAAH8EAAAAAAAAAAAAAJgEAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T06:52:15.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Profile\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Profile\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Profile\\Index.cshtml",
+              "RelativeToolTip": "Views\\Profile\\Index.cshtml",
+              "ViewState": "AQIAAK4CAAAAAAAAAAAYwNMCAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-16T06:37:31.557Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "FamilyEmployeeDashboardViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyEmployeeDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyEmployeeDashboardViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyEmployeeDashboardViewModel.cs",
+              "RelativeToolTip": "Models\\FamilyEmployeeDashboardViewModel.cs",
+              "ViewState": "AQIAABMAAAAAAAAAAAA4wB0AAAAvAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-24T04:47:47.19Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "FamilyEmployeeDashboardController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyEmployeeDashboardController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FamilyEmployeeDashboardController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyEmployeeDashboardController.cs",
+              "RelativeToolTip": "Controllers\\FamilyEmployeeDashboardController.cs",
+              "ViewState": "AQIAAHkAAAAAAAAAAAAUwJ0AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-24T04:49:28.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "ProfileController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\ProfileController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProfileController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\ProfileController.cs",
+              "RelativeToolTip": "Controllers\\ProfileController.cs",
+              "ViewState": "AQIAAF8AAAAAAAAAAAAgwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-16T06:36:32.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "TestController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\TestController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TestController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\TestController.cs",
+              "RelativeToolTip": "Controllers\\TestController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:32:16.285Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 152,
+              "Title": "Error404.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\Error404.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error404.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\Error404.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error404.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAALQAAAAfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-27T06:58:52.98Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAA0AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-23T12:18:13.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "MonthlyStatusController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\MonthlyStatusController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MonthlyStatusController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\MonthlyStatusController.cs",
+              "RelativeToolTip": "Controllers\\MonthlyStatusController.cs",
+              "ViewState": "AQIAABcBAAAAAAAAAAAAAC8BAABaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:46:16.931Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\MonthlyStatus\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Create.cshtml",
+              "RelativeToolTip": "Views\\MonthlyStatus\\Create.cshtml",
+              "ViewState": "AQIAAHUAAAAAAAAAAAAAAJwAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-15T11:57:29.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAPIAAABfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T07:11:23.264Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostels\\Details.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Details.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostels\\Details.cshtml",
+              "ViewState": "AQIAAP0BAAAAAAAAAAAAAA0CAAATAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-10T07:07:36.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AQIAAAUAAAAAAAAAAAAAwNwAAABFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:34:52.743Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "AdminDashboardController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\AdminDashboardController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminDashboardController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\AdminDashboardController.cs",
+              "RelativeToolTip": "Controllers\\AdminDashboardController.cs",
+              "ViewState": "AQIAAGAAAAAAAAAAAAAqwMgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-18T17:05:02.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\Edit.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Users\\Edit.cshtml",
+              "ViewState": "AQIAAMkAAAAAAAAAAAAAANIAAAAEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-25T03:51:00.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\HostelAssignments\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Create.cshtml",
+              "RelativeToolTip": "Views\\HostelAssignments\\Create.cshtml",
+              "ViewState": "AQIAAD8AAAAAAAAAAAAAAAQAAAAPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T10:14:54.248Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "DesignationChangeRequestController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\DesignationChangeRequestController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DesignationChangeRequestController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\DesignationChangeRequestController.cs",
+              "RelativeToolTip": "Controllers\\DesignationChangeRequestController.cs",
+              "ViewState": "AQIAAHkAAAAAAAAAAAAwwJcAAABQAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T07:26:16.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Create.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\Create.cshtml",
+              "ViewState": "AQIAAFQAAAAAAAAAAAAAAGYAAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T10:25:31.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "AdminDashboardViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\AdminDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\AdminDashboardViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\AdminDashboardViewModel.cs",
+              "RelativeToolTip": "Models\\AdminDashboardViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-18T17:03:06.816Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "HostelOccupancy.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Reports\\HostelOccupancy.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\HostelOccupancy.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Reports\\HostelOccupancy.cshtml",
+              "RelativeToolTip": "Views\\Reports\\HostelOccupancy.cshtml",
+              "ViewState": "AQIAAOYBAAAAAAAAAAAAAPABAAAYAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-15T09:27:47.664Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "FamilyHostelAssignmentsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyHostelAssignmentsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FamilyHostelAssignmentsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyHostelAssignmentsController.cs",
+              "RelativeToolTip": "Controllers\\FamilyHostelAssignmentsController.cs",
+              "ViewState": "AQIAAJABAAAAAAAAAAAqwOYBAAAfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T18:13:58.622Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "FamilyHostelAssignment.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyHostelAssignment.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyHostelAssignment.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyHostelAssignment.cs",
+              "RelativeToolTip": "Models\\FamilyHostelAssignment.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB4AAAA8AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T17:30:37.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "HostelAssignment.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelAssignment.cs",
+              "RelativeDocumentMoniker": "Models\\HostelAssignment.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelAssignment.cs",
+              "RelativeToolTip": "Models\\HostelAssignment.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABIAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:41:12.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:45:20.874Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "HostelAssignmentsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HostelAssignmentsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HostelAssignmentsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HostelAssignmentsController.cs",
+              "RelativeToolTip": "Controllers\\HostelAssignmentsController.cs",
+              "ViewState": "AQIAAP8BAAAAAAAAAAAAAA4CAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:55:13.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Reports\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Reports\\Index.cshtml",
+              "RelativeToolTip": "Views\\Reports\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACkAAAAZAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T09:04:40.928Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostels\\Edit.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Edit.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostels\\Edit.cshtml",
+              "ViewState": "AQIAAGICAAAAAAAAAAAAAGwCAAAYAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T12:03:17.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostels\\Create.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\Create.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostels\\Create.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T12:02:40.51Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\Edit.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Edit.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\Edit.cshtml",
+              "ViewState": "AQIAANEAAAAAAAAAAAAAANwAAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T10:50:18.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyNotifications\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyNotifications\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyNotifications\\Index.cshtml",
+              "RelativeToolTip": "Views\\FamilyNotifications\\Index.cshtml",
+              "ViewState": "AQIAAPQAAAAAAAAAAAAAAPwAAABNAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-22T05:26:07.953Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "FamilyNotificationsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyNotificationsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FamilyNotificationsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyNotificationsController.cs",
+              "RelativeToolTip": "Controllers\\FamilyNotificationsController.cs",
+              "ViewState": "AQIAAC8AAAAAAAAAAAAAAFYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T05:12:06.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "FamilyHostelsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyHostelsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FamilyHostelsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\FamilyHostelsController.cs",
+              "RelativeToolTip": "Controllers\\FamilyHostelsController.cs",
+              "ViewState": "AQIAAE4AAAAAAAAAAAAAAGkAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T12:00:37.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "Update.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\Update.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyMonthlyStatus\\Update.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyMonthlyStatus\\Update.cshtml",
+              "RelativeToolTip": "Views\\FamilyMonthlyStatus\\Update.cshtml",
+              "ViewState": "AQIAAGQAAAAAAAAAAAAAAIsAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-22T10:50:09.266Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "FamilyNotification.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyNotification.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyNotification.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyNotification.cs",
+              "RelativeToolTip": "Models\\FamilyNotification.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABcAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T04:55:38.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "Controllers\\UsersController.cs",
+              "ViewState": "AQIAAIUCAAAAAAAAAAA7wI4CAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:30:24.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "DesignationChangeRequest.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\DesignationChangeRequest.cs",
+              "RelativeDocumentMoniker": "Models\\DesignationChangeRequest.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\DesignationChangeRequest.cs",
+              "RelativeToolTip": "Models\\DesignationChangeRequest.cs",
+              "ViewState": "AQIAAAUAAAAAAAAAAAAowBsAAAAxAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T07:24:40.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "PromotionDemotionRequest.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\PromotionDemotionRequest.cs",
+              "RelativeDocumentMoniker": "Models\\PromotionDemotionRequest.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\PromotionDemotionRequest.cs",
+              "RelativeToolTip": "Models\\PromotionDemotionRequest.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACMAAABAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-15T05:50:59.996Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "Designation.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Designation.cs",
+              "RelativeDocumentMoniker": "Models\\Designation.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Designation.cs",
+              "RelativeToolTip": "Models\\Designation.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-13T18:22:15.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "FamilyHostel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyHostel.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyHostel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyHostel.cs",
+              "RelativeToolTip": "Models\\FamilyHostel.cs",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAswB0AAAA1AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T11:26:33.039Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "HostelChangeRequest.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelChangeRequest.cs",
+              "RelativeDocumentMoniker": "Models\\HostelChangeRequest.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelChangeRequest.cs",
+              "RelativeToolTip": "Models\\HostelChangeRequest.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:39:29.25Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "HostelContractHistory.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelContractHistory.cs",
+              "RelativeDocumentMoniker": "Models\\HostelContractHistory.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelContractHistory.cs",
+              "RelativeToolTip": "Models\\HostelContractHistory.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-25T10:09:44.08Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "HostelOccupancyViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelOccupancyViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\HostelOccupancyViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\HostelOccupancyViewModel.cs",
+              "RelativeToolTip": "Models\\HostelOccupancyViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAA+AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-15T03:20:45.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "RenewContractViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\RenewContractViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\RenewContractViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\RenewContractViewModel.cs",
+              "RelativeToolTip": "Models\\RenewContractViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAAtAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-25T19:30:17.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Models\\User.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\User.cs",
+              "RelativeToolTip": "Models\\User.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAACMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:18:52.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\Details.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Details.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\Details.cshtml",
+              "ViewState": "AQIAABICAAAAAAAAAAAAAC4CAABDAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T10:50:59.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "FamilyMonthlyStatus.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyMonthlyStatus.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyMonthlyStatus.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyMonthlyStatus.cs",
+              "RelativeToolTip": "Models\\FamilyMonthlyStatus.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAswB8AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-15T05:50:08.561Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "EditProfilePicture.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Profile\\EditProfilePicture.cshtml",
+              "RelativeDocumentMoniker": "Views\\Profile\\EditProfilePicture.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Profile\\EditProfilePicture.cshtml",
+              "RelativeToolTip": "Views\\Profile\\EditProfilePicture.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAJEAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-23T06:55:07.523Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "HostelsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HostelsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HostelsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HostelsController.cs",
+              "RelativeToolTip": "Controllers\\HostelsController.cs",
+              "ViewState": "AQIAAIIBAAAAAAAAAAAAAKMBAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:34:38.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "FamilyMonthlyStatusViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyMonthlyStatusViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyMonthlyStatusViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyMonthlyStatusViewModel.cs",
+              "RelativeToolTip": "Models\\FamilyMonthlyStatusViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA8AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T05:32:24.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 93,
+              "Title": "RenewContract.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\RenewContract.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\RenewContract.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\RenewContract.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\RenewContract.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAADcAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-25T19:33:32.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 95,
+              "Title": "SessionExtensions.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Helpers\\SessionExtensions.cs",
+              "RelativeDocumentMoniker": "Helpers\\SessionExtensions.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Helpers\\SessionExtensions.cs",
+              "RelativeToolTip": "Helpers\\SessionExtensions.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABIAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-29T09:07:24.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 94,
+              "Title": "WebAuthnCredential.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\WebAuthnCredential.cs",
+              "RelativeDocumentMoniker": "Models\\WebAuthnCredential.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\WebAuthnCredential.cs",
+              "RelativeToolTip": "Models\\WebAuthnCredential.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-29T09:21:06.05Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 96,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ChangePassword.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Account\\ChangePassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\ChangePassword.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T06:36:39.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 97,
+              "Title": "20250520085445_AddDesignationChangeRequest.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250520085445_AddDesignationChangeRequest.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250520085445_AddDesignationChangeRequest.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250520085445_AddDesignationChangeRequest.cs",
+              "RelativeToolTip": "Migrations\\20250520085445_AddDesignationChangeRequest.cs",
+              "ViewState": "AQIAABMAAAAAAAAAAAAQwAoAAAAaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-20T08:54:46.048Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 98,
+              "Title": "AdminChangePasswordViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\AdminChangePasswordViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\AdminChangePasswordViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\AdminChangePasswordViewModel.cs",
+              "RelativeToolTip": "Models\\AdminChangePasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-28T09:42:10.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 99,
+              "Title": "ChangePasswordViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\ChangePasswordViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ChangePasswordViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\ChangePasswordViewModel.cs",
+              "RelativeToolTip": "Models\\ChangePasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-24T16:20:30.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 100,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BaseController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "Controllers\\BaseController.cs",
+              "ViewState": "AQIAAAQAAAAAAAAAAAAmwBQAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-16T10:07:30.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 101,
+              "Title": "ReportsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\ReportsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReportsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\ReportsController.cs",
+              "RelativeToolTip": "Controllers\\ReportsController.cs",
+              "ViewState": "AQIAADcAAAAAAAAAAADwv1MAAAAtAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T09:02:11.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 102,
+              "Title": "MissedUpdates.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\MissedUpdates.cshtml",
+              "RelativeDocumentMoniker": "Views\\MonthlyStatus\\MissedUpdates.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\MissedUpdates.cshtml",
+              "RelativeToolTip": "Views\\MonthlyStatus\\MissedUpdates.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA8AAAAkAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T06:48:58.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 103,
+              "Title": "ManageRoles.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\ManageRoles.cshtml",
+              "RelativeDocumentMoniker": "Views\\Users\\ManageRoles.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Users\\ManageRoles.cshtml",
+              "RelativeToolTip": "Views\\Users\\ManageRoles.cshtml",
+              "ViewState": "AQIAACAAAAAAAAAAAAAAADYAAAAYAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T09:46:01.713Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 142,
+              "Title": "20250522104531_UpdateFamilyMonthlyStatusForeignKey.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250522104531_UpdateFamilyMonthlyStatusForeignKey.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250522104531_UpdateFamilyMonthlyStatusForeignKey.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250522104531_UpdateFamilyMonthlyStatusForeignKey.cs",
+              "RelativeToolTip": "Migrations\\20250522104531_UpdateFamilyMonthlyStatusForeignKey.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T10:45:31.938Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 104,
+              "Title": "MonthlyStatus.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\MonthlyStatus.cs",
+              "RelativeDocumentMoniker": "Models\\MonthlyStatus.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\MonthlyStatus.cs",
+              "RelativeToolTip": "Models\\MonthlyStatus.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAswBcAAABBAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:38:54.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 105,
+              "Title": "AssignmentHistory.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Reports\\AssignmentHistory.cshtml",
+              "RelativeDocumentMoniker": "Views\\Reports\\AssignmentHistory.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Reports\\AssignmentHistory.cshtml",
+              "RelativeToolTip": "Views\\Reports\\AssignmentHistory.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAiAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-23T11:38:33.569Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 143,
+              "Title": "20250522045906_AddFamilyNotifications.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250522045906_AddFamilyNotifications.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250522045906_AddFamilyNotifications.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250522045906_AddFamilyNotifications.cs",
+              "RelativeToolTip": "Migrations\\20250522045906_AddFamilyNotifications.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T04:59:07.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 144,
+              "Title": "20250521111003_AddDesignationChangeRequestaction1.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250521111003_AddDesignationChangeRequestaction1.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250521111003_AddDesignationChangeRequestaction1.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250521111003_AddDesignationChangeRequestaction1.cs",
+              "RelativeToolTip": "Migrations\\20250521111003_AddDesignationChangeRequestaction1.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T11:10:03.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 145,
+              "Title": "20250521064522_AddDesignationChangeRequestaction.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250521064522_AddDesignationChangeRequestaction.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250521064522_AddDesignationChangeRequestaction.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250521064522_AddDesignationChangeRequestaction.cs",
+              "RelativeToolTip": "Migrations\\20250521064522_AddDesignationChangeRequestaction.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAYAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-21T06:45:22.891Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 106,
+              "Title": "FamilyModels.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyModule\\FamilyModels.cs",
+              "RelativeDocumentMoniker": "Models\\FamilyModule\\FamilyModels.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\FamilyModule\\FamilyModels.cs",
+              "RelativeToolTip": "Models\\FamilyModule\\FamilyModels.cs",
+              "ViewState": "AQIAAHgAAAAAAAAAAAAcwIEAAAArAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-11T18:25:29.769Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 146,
+              "Title": "20250515072557_MakeContractDocumentNullable.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250515072557_MakeContractDocumentNullable.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250515072557_MakeContractDocumentNullable.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250515072557_MakeContractDocumentNullable.cs",
+              "RelativeToolTip": "Migrations\\20250515072557_MakeContractDocumentNullable.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAdAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-15T07:25:58.033Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 147,
+              "Title": "20250515070253_RemoveFMTables.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250515070253_RemoveFMTables.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250515070253_RemoveFMTables.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250515070253_RemoveFMTables.cs",
+              "RelativeToolTip": "Migrations\\20250515070253_RemoveFMTables.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-15T07:02:53.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 148,
+              "Title": "20250515061808_AddFamilyHostelEnhancements.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250515061808_AddFamilyHostelEnhancements.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250515061808_AddFamilyHostelEnhancements.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250515061808_AddFamilyHostelEnhancements.cs",
+              "RelativeToolTip": "Migrations\\20250515061808_AddFamilyHostelEnhancements.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-15T06:18:09.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 107,
+              "Title": "ContractHistory.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\ContractHistory.cs",
+              "RelativeDocumentMoniker": "Models\\ContractHistory.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\ContractHistory.cs",
+              "RelativeToolTip": "Models\\ContractHistory.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T11:45:28.406Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 108,
+              "Title": "ContractHistory.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\ContractHistory.cshtml",
+              "RelativeDocumentMoniker": "Views\\FamilyHostels\\ContractHistory.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\FamilyHostels\\ContractHistory.cshtml",
+              "RelativeToolTip": "Views\\FamilyHostels\\ContractHistory.cshtml",
+              "ViewState": "AQIAAEQAAAAAAAAAAAAkwGYAAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T12:04:21.607Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 109,
+              "Title": "CreateUserViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\ViewModels\\CreateUserViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\CreateUserViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\ViewModels\\CreateUserViewModel.cs",
+              "RelativeToolTip": "ViewModels\\CreateUserViewModel.cs",
+              "ViewState": "AQIAACIAAAAAAAAAAAAiwDUAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T04:42:31.453Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 110,
+              "Title": "Gender.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Gender.cs",
+              "RelativeDocumentMoniker": "Models\\Gender.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Gender.cs",
+              "RelativeToolTip": "Models\\Gender.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-21T04:50:22.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 111,
+              "Title": "Hostel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Hostel.cs",
+              "RelativeDocumentMoniker": "Models\\Hostel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Hostel.cs",
+              "RelativeToolTip": "Models\\Hostel.cs",
+              "ViewState": "AQIAABQAAAAAAAAAAAAIwC0AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T07:08:00.12Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 149,
+              "Title": "20250514053642_users.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250514053642_users.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250514053642_users.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250514053642_users.cs",
+              "RelativeToolTip": "Migrations\\20250514053642_users.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T05:36:42.636Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 150,
+              "Title": "20250514043039_InitialCreate.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250514043039_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20250514043039_InitialCreate.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Migrations\\20250514043039_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20250514043039_InitialCreate.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T04:30:40.496Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 112,
+              "Title": "20250514041730_AddUserDesignationAndFamilyHostelFeatures.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514041730_AddUserDesignationAndFamilyHostelFeatures.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514041730_AddUserDesignationAndFamilyHostelFeatures.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514041730_AddUserDesignationAndFamilyHostelFeatures.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514041730_AddUserDesignationAndFamilyHostelFeatures.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T04:17:30.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 113,
+              "Title": "20250514040951_InitialCreate.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514040951_InitialCreate.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514040951_InitialCreate.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514040951_InitialCreate.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514040951_InitialCreate.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABQAAABnAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T04:09:52.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 114,
+              "Title": "20250514033918_AddDesignationAndMaritalStatus.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514033918_AddDesignationAndMaritalStatus.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514033918_AddDesignationAndMaritalStatus.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514033918_AddDesignationAndMaritalStatus.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514033918_AddDesignationAndMaritalStatus.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T03:39:18.595Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 115,
+              "Title": "20250514032852_AddDesignationAndMaritalStatus.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514032852_AddDesignationAndMaritalStatus.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514032852_AddDesignationAndMaritalStatus.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514032852_AddDesignationAndMaritalStatus.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250514032852_AddDesignationAndMaritalStatus.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-14T03:28:52.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 116,
+              "Title": "HModule.csproj",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\HModule.csproj",
+              "RelativeDocumentMoniker": "HModule.csproj",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\HModule.csproj",
+              "RelativeToolTip": "HModule.csproj",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAAAB0AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-04-11T09:13:46.233Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 117,
+              "Title": "20250512181157_AddFamilyHostelAssignment.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512181157_AddFamilyHostelAssignment.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512181157_AddFamilyHostelAssignment.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512181157_AddFamilyHostelAssignment.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512181157_AddFamilyHostelAssignment.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T18:11:57.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 118,
+              "Title": "20250512115056_AddFamilyHostelAndContractHistory.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512115056_AddFamilyHostelAndContractHistory.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512115056_AddFamilyHostelAndContractHistory.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512115056_AddFamilyHostelAndContractHistory.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512115056_AddFamilyHostelAndContractHistory.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T11:50:56.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 119,
+              "Title": "20250512102647_AddSpouseEmployeeIdToHMUsers.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512102647_AddSpouseEmployeeIdToHMUsers.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512102647_AddSpouseEmployeeIdToHMUsers.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512102647_AddSpouseEmployeeIdToHMUsers.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512102647_AddSpouseEmployeeIdToHMUsers.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T10:26:48.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 120,
+              "Title": "20250512084425_AddProfilePictureToHMUsers.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512084425_AddProfilePictureToHMUsers.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512084425_AddProfilePictureToHMUsers.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512084425_AddProfilePictureToHMUsers.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250512084425_AddProfilePictureToHMUsers.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T08:44:26.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 121,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Hostels\\Delete.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Hostels\\Delete.cshtml",
+              "RelativeToolTip": "Views\\Hostels\\Delete.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAUAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T10:50:40.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 122,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
+              "ViewState": "AQIAADkAAAAAAAAAAAAIwFQAAAAHAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-23T12:26:52.845Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 123,
+              "Title": "Update.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Update.cshtml",
+              "RelativeDocumentMoniker": "Views\\MonthlyStatus\\Update.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\MonthlyStatus\\Update.cshtml",
+              "RelativeToolTip": "Views\\MonthlyStatus\\Update.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-11T06:48:10.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 124,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\HostelAssignments\\Details.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Details.cshtml",
+              "RelativeToolTip": "Views\\HostelAssignments\\Details.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAmAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T10:29:47.842Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 125,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\HostelAssignments\\Delete.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\HostelAssignments\\Delete.cshtml",
+              "RelativeToolTip": "Views\\HostelAssignments\\Delete.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAmAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-10T10:28:09.831Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 126,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAxAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-16T05:42:29.668Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 127,
+              "Title": "HostelChangeRequestsController.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HostelChangeRequestsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HostelChangeRequestsController.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Controllers\\HostelChangeRequestsController.cs",
+              "RelativeToolTip": "Controllers\\HostelChangeRequestsController.cs",
+              "ViewState": "AQIAAJEAAAAAAAAAAAAkwJkAAAA0AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-11T06:53:00.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 128,
+              "Title": "Bed.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Bed.cs",
+              "RelativeDocumentMoniker": "Models\\Bed.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\Bed.cs",
+              "RelativeToolTip": "Models\\Bed.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T07:08:32.301Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 129,
+              "Title": "20250511184058_AddFamilyHostelTables.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250511184058_AddFamilyHostelTables.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250511184058_AddFamilyHostelTables.cs",
+              "ToolTip": "D:\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250511184058_AddFamilyHostelTables.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\family_hmmodule\\HModule\\Migrations\\20250511184058_AddFamilyHostelTables.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-11T18:40:58.937Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 130,
+              "Title": "Microsoft.NET.Sdk.DefaultItems.Shared.targets",
+              "DocumentMoniker": "C:\\Program Files\\dotnet\\sdk\\8.0.204\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.Sdk.DefaultItems.Shared.targets",
+              "ToolTip": "C:\\Program Files\\dotnet\\sdk\\8.0.204\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.NET.Sdk.DefaultItems.Shared.targets",
+              "ViewState": "AQIAAOQAAAAAAAAAAAAAAPYAAAAgAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-04-30T04:37:50.373Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 131,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAIAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-16T10:09:44.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 132,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\COMPLETED\\hostel module phase3(style-changes)\\HModule\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "Models\\ErrorViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-23T12:26:24.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 133,
+              "Title": "20250412061447_InitialCreate2.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250412061447_InitialCreate2.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250412061447_InitialCreate2.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250412061447_InitialCreate2.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250412061447_InitialCreate2.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-12T06:14:47.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 134,
+              "Title": "20250412041337_UpdateHostelModel2.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250412041337_UpdateHostelModel2.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250412041337_UpdateHostelModel2.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250412041337_UpdateHostelModel2.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250412041337_UpdateHostelModel2.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-12T04:13:38.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 135,
+              "Title": "readme.txt",
+              "DocumentMoniker": "C:\\Users\\155559\\.nuget\\packages\\epplus\\8.0.1\\readme.txt",
+              "ToolTip": "C:\\Users\\155559\\.nuget\\packages\\epplus\\8.0.1\\readme.txt",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-04-11T09:01:36.241Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 137,
+              "Title": "20250410103141_FinalFix.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410103141_FinalFix.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410103141_FinalFix.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410103141_FinalFix.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410103141_FinalFix.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T10:31:41.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 136,
+              "Title": "20250410110424_FinalFix1.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410110424_FinalFix1.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410110424_FinalFix1.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410110424_FinalFix1.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410110424_FinalFix1.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T11:04:24.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 138,
+              "Title": "20250410094606_AddHMAssignmentsTable.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410094606_AddHMAssignmentsTable.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410094606_AddHMAssignmentsTable.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410094606_AddHMAssignmentsTable.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410094606_AddHMAssignmentsTable.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:46:06.947Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 139,
+              "Title": "20250410092737_CreateHMEmployeesTable.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410092737_CreateHMEmployeesTable.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410092737_CreateHMEmployeesTable.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410092737_CreateHMEmployeesTable.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410092737_CreateHMEmployeesTable.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAA7AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T09:27:37.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 140,
+              "Title": "20250410072701_InitialCreateWithRenamedTables.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410072701_InitialCreateWithRenamedTables.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410072701_InitialCreateWithRenamedTables.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410072701_InitialCreateWithRenamedTables.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410072701_InitialCreateWithRenamedTables.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAUAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T07:27:01.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 141,
+              "Title": "20250410072033_InitialCreate.cs",
+              "DocumentMoniker": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410072033_InitialCreate.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410072033_InitialCreate.cs",
+              "ToolTip": "D:\\contactlyapp\\API\\HModule\\Migrations\\20250410072033_InitialCreate.cs",
+              "RelativeToolTip": "..\\..\\..\\contactlyapp\\API\\HModule\\Migrations\\20250410072033_InitialCreate.cs",
+              "ViewState": "AQIAADcAAAAAAAAAAAAQwAgAAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-10T07:20:33.474Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

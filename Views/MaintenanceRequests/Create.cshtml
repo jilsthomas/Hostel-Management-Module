@@ -1,0 +1,795 @@
+﻿@using HModule.Models
+@model HModule.Models.MaintenanceRequest
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Submit Maintenance Request";
+    ViewData["HasSidebar"] = true;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="maintenance-container">
+    <!-- Loading Skeleton -->
+    <div class="loading-skeleton">
+        <div class="skeleton-card">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-field"></div>
+            <div class="skeleton-grid"></div>
+            <div class="skeleton-textarea"></div>
+            <div class="skeleton-priority"></div>
+            <div class="skeleton-buttons"></div>
+        </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="form-content" style="display: none;">
+        <div class="maintenance-card">
+            <!-- Header -->
+            <div class="maintenance-card-header">
+                <div class="header-content">
+                    <i class="fas fa-tools header-icon"></i>
+                    <div>
+                        <h1 class="header-title">Maintenance Request</h1>
+                        <p class="header-subtitle">Report an issue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-message" style="display: none;">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2 class="success-title">Submitted!</h2>
+                <p class="success-text">We'll address it soon.</p>
+                <a asp-controller="EmployeeDashboard" asp-action="Index" class="success-link">
+                    <i class="fas fa-arrow-left"></i> Dashboard
+                </a>
+            </div>
+
+            <!-- Form -->
+            <div id="request-form" class="card-body">
+                <form asp-action="Create" method="post" id="maintenanceForm" class="form-grid">
+                    <input type="hidden" asp-for="HostelId" value="@ViewBag.HostelId" />
+                    <input type="hidden" asp-for="EmployeeId" value="@User.FindFirstValue(ClaimTypes.NameIdentifier)" />
+
+                    <!-- Hostel Info -->
+                    <div class="form-group">
+                        <div class="hostel-info-card">
+                            <div class="hostel-info-content">
+                                <i class="fas fa-building hostel-icon"></i>
+                                <div>
+                                    <label class="form-label">Hostel</label>
+                                    <input class="form-input" value="@ViewBag.HostelName" readonly />
+                                    <span asp-validation-for="HostelId" class="error-text"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Issue Type -->
+                    <div class="form-group">
+                        <label asp-for="IssueType" class="form-label">
+                            <i class="fas fa-exclamation-circle"></i> Issue Type
+                        </label>
+                        <div class="issue-options-grid">
+                            <label class="issue-option">
+                                <input type="radio" name="IssueType" value="Plumbing" required />
+                                <div class="issue-option-content">
+                                    <i class="fas fa-faucet issue-icon"></i>
+                                    <span>Plumbing</span>
+                                </div>
+                            </label>
+                            <label class="issue-option">
+                                <input type="radio" name="IssueType" value="Electrical" />
+                                <div class="issue-option-content">
+                                    <i class="fas fa-bolt issue-icon"></i>
+                                    <span>Electrical</span>
+                                </div>
+                            </label>
+                            <label class="issue-option">
+                                <input type="radio" name="IssueType" value="Furniture" />
+                                <div class="issue-option-content">
+                                    <i class="fas fa-chair issue-icon"></i>
+                                    <span>Furniture</span>
+                                </div>
+                            </label>
+                            <label class="issue-option">
+                                <input type="radio" name="IssueType" value="Security" />
+                                <div class="issue-option-content">
+                                    <i class="fas fa-lock issue-icon"></i>
+                                    <span>Security</span>
+                                </div>
+                            </label>
+                            <label class="issue-option">
+                                <input type="radio" name="IssueType" value="Cleaning" />
+                                <div class="issue-option-content">
+                                    <i class="fas fa-broom issue-icon"></i>
+                                    <span>Cleaning</span>
+                                </div>
+                            </label>
+                            <label class="issue-option">
+                                <input type="radio" name="IssueType" value="Other" />
+                                <div class="issue-option-content">
+                                    <i class="fas fa-question-circle issue-icon"></i>
+                                    <span>Other</span>
+                                </div>
+                            </label>
+                        </div>
+                        <span asp-validation-for="IssueType" class="error-text"></span>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group description-container">
+                        <div class="description-textarea-container">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-align-left"></i> Description
+                            </label>
+                            <div class="description-textarea">
+                                <textarea asp-for="Description" id="description-textarea" class="form-textarea" rows="3" placeholder="Describe issue..." required maxlength="500"></textarea>
+                                <div class="char-counter"><span id="char-count">0</span>/500</div>
+                            </div>
+                            <span asp-validation-for="Description" class="error-text"></span>
+                        </div>
+                        <div class="description-tips">
+                            <h4 class="tips-title"><i class="fas fa-lightbulb"></i> Tips</h4>
+                            <ul class="tips-list">
+                                <li><i class="fas fa-check"></i> Specify location</li>
+                                <li><i class="fas fa-check"></i> Note urgency</li>
+                                <li><i class="fas fa-check"></i> Describe symptoms</li>
+                            </ul>
+                            <div class="response-time">
+                                <i class="fas fa-clock"></i> Issues addressed in 24-48 hours.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Priority -->
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-flag"></i> Priority</label>
+                        <div class="priority-options">
+                            <label class="priority-option" data-priority="low">
+                                <input type="radio" name="Priority" value="Low" checked />
+                                <div class="priority-circle"><i class="fas fa-angle-down"></i></div>
+                                <span>Low</span>
+                            </label>
+                            <label class="priority-option" data-priority="medium">
+                                <input type="radio" name="Priority" value="Medium" />
+                                <div class="priority-circle"><i class="fas fa-minus"></i></div>
+                                <span>Medium</span>
+                            </label>
+                            <label class="priority-option" data-priority="high">
+                                <input type="radio" name="Priority" value="High" />
+                                <div class="priority-circle"><i class="fas fa-exclamation"></i></div>
+                                <span>High</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="form-actions">
+                        <a asp-controller="EmployeeDashboard" asp-action="Index" class="btn btn-secondary"><i class="fas fa-times"></i> Cancel</a>
+                        <button type="submit" id="submit-btn" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit</button>
+                    </div>
+
+                    <!-- Validation Errors -->
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div class="error-content">
+                                <h3>Errors</h3>
+                                <ul>
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <li>@error.ErrorMessage</li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-teal: #14b8a6;
+            --header-blue: #3b82f6;
+            --header-dark: #2563eb;
+            --gray-bg: #f3f4f6;
+            --gray-text: #6b7280;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+
+        .maintenance-container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 0.75rem 0.5rem;
+            min-height: calc(100vh - 100px);
+        }
+
+        /* Card */
+        .maintenance-card {
+            background: var(--white);
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .maintenance-card-header {
+            background: linear-gradient(90deg, var(--header-blue), var(--header-dark));
+            padding: 0.75rem;
+            color: var(--white);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-icon {
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem;
+            border-radius: 50%;
+        }
+
+        .header-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .header-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 0.75rem;
+        }
+
+        /* Form */
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+            .form-input:focus, .form-textarea:focus {
+                border-color: var(--primary-teal);
+                box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.1);
+                outline: none;
+            }
+
+            .form-input[readonly] {
+                background: #f9fafb;
+                color: var(--primary-blue);
+                font-weight: 500;
+            }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .char-counter {
+            position: absolute;
+            bottom: 0.3rem;
+            right: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--gray-text);
+            background: var(--white);
+            padding: 0.15rem 0.3rem;
+            border-radius: 6px;
+        }
+
+        /* Hostel Info */
+        .hostel-info-card {
+            background: #f0f9ff;
+            border-radius: 3px;
+            padding: 0.5rem;
+            border: 1px solid #e0f2fe;
+        }
+
+        .hostel-info-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hostel-icon {
+            font-size: 1rem;
+            color: var(--primary-teal);
+        }
+
+        /* Issue Type */
+        .issue-options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.4rem;
+            margin-top: 0.3rem;
+        }
+
+        .issue-option {
+            cursor: pointer;
+        }
+
+            .issue-option input {
+                position: absolute;
+                opacity: 0;
+            }
+
+        .issue-option-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 3px;
+            min-height: 70px;
+            transition: all 0.2s ease;
+        }
+
+        .issue-option input:checked + .issue-option-content {
+            border-color: var(--primary-teal);
+            background: #ecfdf5;
+        }
+
+        .issue-option:hover .issue-option-content {
+            border-color: var(--primary-teal);
+            transform: scale(1.05);
+        }
+
+        .issue-icon {
+            font-size: 1.25rem;
+            color: var(--gray-text);
+            margin-bottom: 0.3rem;
+        }
+
+        .issue-option input:checked + .issue-option-content .issue-icon {
+            color: var(--primary-blue);
+        }
+
+        .issue-option span {
+            font-size: 0.8rem;
+            color: var(--primary-blue);
+        }
+
+        /* Description */
+        .description-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .description-textarea-container {
+            position: relative;
+        }
+
+        .description-tips {
+            background: #f0f9ff;
+            border-radius: 3px;
+            padding: 0.5rem;
+            border-left: 2px solid var(--primary-teal);
+        }
+
+        .tips-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            font-size: 0.75rem;
+            color: var(--gray-text);
+        }
+
+            .tips-list li {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.3rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .tips-list i {
+                color: var(--primary-teal);
+                margin-top: 0.1rem;
+            }
+
+        .response-time {
+            font-size: 0.75rem;
+            color: var(--gray-text);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Priority */
+        .priority-options {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 0.3rem;
+        }
+
+        .priority-option {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+            .priority-option input {
+                position: absolute;
+                opacity: 0;
+            }
+
+        .priority-circle {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .priority-option input:checked + .priority-circle {
+            border-color: currentColor;
+        }
+
+        .priority-option[data-priority="low"] input:checked + .priority-circle {
+            background: #ecfdf5;
+            color: var(--success);
+        }
+
+        .priority-option[data-priority="medium"] input:checked + .priority-circle {
+            background: #fffbeb;
+            color: var(--warning);
+        }
+
+        .priority-option[data-priority="high"] input:checked + .priority-circle {
+            background: #fef2f2;
+            color: var(--error);
+        }
+
+        .priority-option span {
+            font-size: 0.8rem;
+            color: var(--primary-blue);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background: #3b82f6;
+            }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gray-text);
+            border: 1px solid #e5e7eb;
+        }
+
+            .btn-secondary:hover {
+                background: #f9fafb;
+            }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.4rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .success-icon {
+            font-size: 2rem;
+            color: var(--primary-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .success-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .success-text {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .success-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+            .success-link:hover {
+                color: #3b82f6;
+                text-decoration: underline;
+            }
+
+        /* Error Message */
+        .error-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.4rem;
+            padding: 0.5rem;
+            background: #fef2f2;
+            border-radius: 3px;
+            margin-top: 0.5rem;
+        }
+
+            .error-message i {
+                font-size: 0.9rem;
+                color: var(--error);
+                margin-top: 0.15rem;
+            }
+
+        .error-content h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--error);
+            margin-bottom: 0.3rem;
+        }
+
+        .error-content ul {
+            list-style: disc;
+            padding-left: 1rem;
+            font-size: 0.75rem;
+            color: var(--error);
+        }
+
+        .error-text {
+            font-size: 0.7rem;
+            color: var(--error);
+            margin-top: 0.15rem;
+        }
+
+        /* Skeleton */
+        .loading-skeleton {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .skeleton-card {
+            background: var(--white);
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .skeleton-header {
+            height: 2.5rem;
+            background: #e5e7eb;
+            border-radius: 4px 4px 0 0;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-field {
+            height: 2rem;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin: 0.75rem;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.4rem;
+            margin: 0 0.75rem 0.75rem;
+        }
+
+            .skeleton-grid div {
+                height: 70px;
+                background: #e5e7eb;
+                border-radius: 3px;
+                animation: shimmer 1.5s infinite;
+            }
+
+        .skeleton-textarea {
+            height: 60px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin: 0 0.75rem 0.75rem;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-priority {
+            height: 1.5rem;
+            width: 35%;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin: 0 0.75rem 0.75rem;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-buttons {
+            height: 1.8rem;
+            width: 25%;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin: 0 0.75rem 0.75rem;
+            margin-left: auto;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @@keyframes shimmer {
+            0% {
+                background-position: -468px 0;
+            }
+
+            100% {
+                background-position: 468px 0;
+            }
+        }
+
+        .skeleton-header, .skeleton-field, .skeleton-grid div, .skeleton-textarea, .skeleton-priority, .skeleton-buttons {
+            background: linear-gradient(to right, #e5e7eb 8%, #d1d5db 18%, #e5e7eb 33%);
+            background-size: 800px 104px;
+        }
+
+        /* Responsive */
+        @@media (min-width: 768px) {
+            .maintenance-container {
+                padding: 1rem 0.75rem;
+            }
+        }
+
+        @@media (max-width: 1024px) {
+            body.has-sidebar .content-wrapper {
+                margin-left: 0;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .issue-options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .maintenance-container {
+                padding: 0.5rem 0.3rem;
+            }
+
+            .card-body, .maintenance-card-header {
+                padding: 0.5rem;
+            }
+
+            .header-title {
+                font-size: 0.9rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .priority-options {
+                flex-wrap: wrap;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .issue-options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-label {
+                font-size: 0.8rem;
+            }
+
+            .form-input, .form-textarea {
+                font-size: 0.75rem;
+            }
+
+            .btn {
+                padding: 0.25rem 0.6rem;
+                font-size: 0.75rem;
+            }
+
+            .issue-option-content {
+                padding: 0.4rem;
+            }
+
+            .issue-icon {
+                font-size: 1rem;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Skeleton loading
+            setTimeout(() => {
+                const skeleton = document.querySelector('.loading-skeleton');
+                const content = document.querySelector('.form-content');
+                skeleton.style.display = 'none';
+                content.style.display = 'block';
+                content.style.animation = 'fadeInUp 0.3s ease-out';
+            }, 300);
+
+            // Character counter
+            const textarea = document.querySelector('#description-textarea');
+            const charCount = document.querySelector('#char-count');
+            if (textarea && charCount) {
+                textarea.addEventListener('input', () => {
+                    charCount.textContent = textarea.value.length;
+                });
+            }
+
+            // Form submission
+            const form = document.querySelector('#maintenanceForm');
+            const submitBtn = document.querySelector('#submit-btn');
+            if (form && submitBtn) {
+                form.addEventListener('submit', (e) => {
+                    if (form.checkValidity()) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    }
+                });
+            }
+        });
+    </script>
+}

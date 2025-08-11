@@ -1,0 +1,1519 @@
+﻿@model HModule.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard">
+    <!-- Header Section -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1 class="welcome-message">
+                <span class="greeting">Good @(DateTime.Now.Hour < 12 ? "Morning" : DateTime.Now.Hour < 18 ? "Afternoon" : "Evening"),</span>
+                <span class="admin-name">@Model.AdminName</span>
+            </h1>
+            <p class="header-subtitle">Hostel Management Dashboard</p>
+        </div>
+        <div class="header-actions">
+            <div class="theme-toggle" aria-label="Toggle Theme" onclick="toggleTheme()">
+                <i class="fas fa-moon theme-icon"></i>
+            </div>
+            <div class="logo-container">
+                <img src="@Url.Content("~/logo.png")" alt="Hostel Management Logo" class="dashboard-logo" />
+            </div>
+        </div>
+    </header>
+
+    <!-- Key Metrics -->
+    <section class="metrics-grid loading-skeleton">
+        <div class="metric-card">
+            <div class="metric-icon">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="metric-info">
+                <h3 class="metric-value" id="hostels-counter">@Model.TotalHostels</h3>
+                <p class="metric-label">Total Hostels</p>
+            </div>
+            <div class="metric-trend up">
+                <i class="fas fa-arrow-up"></i> 12% from last month
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="metric-info">
+                <h3 class="metric-value" id="employees-counter">@Model.TotalEmployees</h3>
+                <p class="metric-label">Total Employees</p>
+            </div>
+            <div class="metric-trend up">
+                <i class="fas fa-arrow-up"></i> 5% from last month
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            <div class="metric-info">
+                <h3 class="metric-value" id="maintenance-counter">@Model.PendingMaintenanceRequests</h3>
+                <p class="metric-label">Pending Maintenance</p>
+            </div>
+            <div class="metric-trend down">
+                <i class="fas fa-arrow-down"></i> 8% from last week
+            </div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-icon">
+                <i class="fas fa-bed"></i>
+            </div>
+            <div class="metric-info">
+                <h3 class="metric-value" id="vacancies-counter">@Model.TotalVacancies</h3>
+                <p class="metric-label">Available Beds</p>
+            </div>
+            <div class="metric-trend up">
+                <i class="fas fa-arrow-up"></i> 15% from last month
+            </div>
+        </div>
+    </section>
+
+    <!-- Maintenance Status and Quick Links -->
+    <div class="content-row">
+        <div class="content-card maintenance-status-container loading-skeleton">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>Maintenance Status</h2>
+                </div>
+                <div class="chart-body">
+                    <canvas id="maintenanceStatusChart"></canvas>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #F59E0B, #FBBF24);"></span>Pending</span>
+                        <span class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #3B82F6, #60A5FA);"></span>In Progress</span>
+                        <span class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #10B981, #34D399);"></span>Completed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="quick-actions loading-skeleton">
+            <div class="actions-grid">
+                <a asp-controller="Users" asp-action="Index" class="action-btn">
+                    <div class="action-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span>Manage Users</span>
+                </a>
+                <a asp-controller="Hostels" asp-action="Index" class="action-btn">
+                    <div class="action-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <span>Hostels</span>
+                </a>
+                <a asp-controller="MaintenanceRequests" asp-action="Index" class="action-btn">
+                    <div class="action-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <span>Maintenance</span>
+                </a>
+                <a asp-controller="Reports" asp-action="HostelOccupancy" class="action-btn">
+                    <div class="action-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="content-row">
+        <div class="content-card charts-container loading-skeleton">
+            <div class="chart-grid">
+                <!-- Occupancy Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Hostel Occupancy</h2>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #6557FF, #8B5CF6);"></span>Occupied</span>
+                            <span class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #10B981, #34D399);"></span>Available</span>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="occupancyChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Contracts Expiration Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2>Contracts Expiring</h2>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="contractsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Data Tables Section -->
+    <div class="content-row">
+        <!-- Recent Maintenance Requests -->
+        <div class="content-card maintenance-requests loading-skeleton">
+            <div class="card-header">
+                <h2>
+                    <i class="fas fa-clipboard-list card-icon"></i>
+                    Recent Maintenance Requests
+                </h2>
+                <a asp-controller="MaintenanceRequests" asp-action="Index" class="view-all">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="card-body">
+                @if (!Model.RecentMaintenanceRequests.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-check"></i>
+                        <p>No active maintenance requests</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="request-list">
+                        @foreach (var request in Model.RecentMaintenanceRequests)
+                        {
+                            <div class="request-item">
+                                <div class="request-info">
+                                    <span class="request-id">#@request.MaintenanceId</span>
+                                    <span class="request-type">@request.IssueType</span>
+                                    <span class="request-hostel">@(request.Hostel?.Name ?? "N/A")</span>
+                                </div>
+                                <div class="request-meta">
+                                    <span class="request-date">@request.RequestDate.ToString("MMM dd")</span>
+                                    <span class="request-status @request.ResolutionStatus.ToLower().Replace(" ", "-")">
+                                        @request.ResolutionStatus
+                                    </span>
+                                    <a asp-controller="MaintenanceRequests" asp-action="Action" asp-route-id="@request.MaintenanceId" class="request-action">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Expiring Contracts -->
+        <div class="content-card expiring-contracts loading-skeleton">
+            <div class="card-header">
+                <h2>
+                    <i class="fas fa-calendar-times card-icon"></i>
+                    Contracts Expiring Soon
+                </h2>
+                <span class="card-subtitle">This month</span>
+            </div>
+            <div class="card-body">
+                @if (!Model.ExpiringContracts.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-check"></i>
+                        <p>No contracts expiring this month</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="contract-list">
+                        @foreach (var hostel in Model.ExpiringContracts)
+                        {
+                            <div class="contract-item">
+                                <div class="contract-info">
+                                    <div class="contract-name">@hostel.Name</div>
+                                    <div class="contract-location">@(hostel.Location ?? "N/A")</div>
+                                </div>
+                                <div class="contract-meta">
+                                    <div class="days-left">
+                                        <span class="days">@((hostel.ContractEndDate - DateTime.Now).GetValueOrDefault().Days)</span>
+                                        <span class="days-label">days left</span>
+                                    </div>
+                                    <a asp-controller="Hostels" asp-action="RenewContract" asp-route-id="@hostel.HostelId" class="btn btn-renew">
+                                        <i class="fas fa-sync me-1"></i>Renew
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dependencies -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    /* Theme Variables */
+    [data-theme="dark"] {
+        --primary: #7C3AED;
+        --primary-light: rgba(124, 58, 237, 0.2);
+        --secondary: #EC4899;
+        --success: #10B981;
+        --warning: #F59E0B;
+        --danger: #EF4444;
+        --info: #3B82F6;
+        --dark: #1F2937;
+        --dark-gray: #6B7280;
+        --medium-gray: #D1D5DB;
+        --light-gray: #1E293B;
+        --white: #FFFFFF;
+        --darker-bg: #0B121F;
+        --card-bg: #1E293B;
+        --chart-bg: rgba(30, 41, 59, 0.8);
+        --text-color: #F3F4F6;
+        --background-gradient: linear-gradient(135deg, #0B121F 0%, #1E293B 100%);
+        --border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    [data-theme="light"] {
+        --primary: #6D28D9;
+        --primary-light: rgba(109, 40, 217, 0.2);
+        --secondary: #DB2777;
+        --success: #059669;
+        --warning: #D97706;
+        --danger: #DC2626;
+        --info: #2563EB;
+        --dark: #111827;
+        --dark-gray: #4B5563;
+        --medium-gray: #6B7280;
+        --light-gray: #E5E7EB;
+        --white: #F9FAFB;
+        --darker-bg: #FFFFFF;
+        --card-bg: #FFFFFF;
+        --chart-bg: rgba(243, 244, 246, 0.8);
+        --text-color: #1F2937;
+        --background-gradient: linear-gradient(135deg, #F9FAFB 0%, #E5E7EB 100%);
+        --border-color: rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    html, body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background-gradient);
+        color: var(--text-color);
+        line-height: 1.5;
+        min-height: 100vh;
+        padding: 0;
+    }
+
+    .admin-dashboard {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: var(--space-xl);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+        transform: scale(0.8); /* Added */
+        transform-origin: top left; /* Added */
+        width: 125%; /* Added */
+    }
+
+    /* Variables */
+    :root {
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 6px 12px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.15);
+        --shadow-xl: 0 20px 30px rgba(0, 0, 0, 0.2);
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-full: 9999px;
+        --space-xs: 6px;
+        --space-sm: 12px;
+        --space-md: 20px;
+        --space-lg: 28px;
+        --space-xl: 40px;
+        --transition-fast: 0.2s ease;
+        --transition-normal: 0.4s ease;
+        --transition-slow: 0.6s ease;
+    }
+
+    /* Header */
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        padding: var(--space-md);
+        background: var(--card-bg);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-color);
+    }
+
+    .welcome-message {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .greeting {
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--medium-gray);
+        margin-bottom: var(--space-xs);
+    }
+
+    .admin-name {
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .header-subtitle {
+        font-size: 14px;
+        color: var(--medium-gray);
+        margin-top: var(--space-sm);
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--chart-bg);
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-sm);
+        color: var(--text-color);
+        cursor: pointer;
+        transition: var(--transition-fast);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .theme-toggle::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: var(--transition-normal);
+    }
+
+    .theme-toggle:hover::before {
+        left: 100%;
+    }
+
+    .theme-toggle:hover {
+        color: var(--primary);
+        box-shadow: var(--shadow-md);
+        transform: scale(1.05);
+    }
+
+    .theme-icon {
+        font-size: 20px;
+    }
+
+    .dashboard-logo {
+        max-width: 160px;
+        height: auto;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-md);
+        align-items: stretch;
+    }
+
+    .metric-card {
+        background: var(--card-bg);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(12px);
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .metric-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: var(--transition-slow);
+    }
+
+    .metric-card:hover::before {
+        left: 100%;
+    }
+
+    .metric-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--primary-light);
+    }
+
+    .metric-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        color: var(--white);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .metric-info {
+        flex: 1;
+    }
+
+    .metric-value {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: var(--space-xs);
+        color: var(--text-color);
+    }
+
+    .metric-label {
+        font-size: 14px;
+        color: var(--medium-gray);
+    }
+
+    .metric-trend {
+        font-size: 12px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        margin-top: var(--space-sm);
+    }
+
+    .metric-trend i {
+        font-size: 10px;
+    }
+
+    .up {
+        color: var(--success);
+    }
+
+    .down {
+        color: var(--danger);
+    }
+
+    /* Content Row */
+    .content-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .content-card {
+        background: var(--card-bg);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(12px);
+        align-self: stretch;
+    }
+
+    .content-card:hover {
+        box-shadow: var(--shadow-xl);
+    }
+
+    .maintenance-status-container {
+        grid-column: span 1;
+    }
+
+    .quick-actions {
+        grid-column: span 1;
+    }
+
+    .charts-container {
+        grid-column: span 2;
+    }
+
+    .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+        align-items: stretch;
+    }
+
+    .chart-card {
+        background: var(--chart-bg);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        height: 320px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        border: 1px solid var(--border-color);
+    }
+
+    .maintenance-status-container .chart-card {
+        height: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--card-bg), var(--chart-bg));
+        padding: var(--space-sm);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .maintenance-status-container .chart-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .chart-header {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, var(--card-bg), var(--chart-bg));
+    }
+
+    .chart-header h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-color);
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .chart-legend {
+        display: flex;
+        gap: var(--space-sm);
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: var(--space-xs) 0;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        font-size: 12px;
+        color: var(--medium-gray);
+        font-weight: 500;
+    }
+
+    .legend-color {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: var(--radius-full);
+    }
+
+    .chart-body {
+        padding: var(--space-md);
+        flex: 1;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: var(--chart-bg);
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .maintenance-status-container .chart-body {
+        padding: var(--space-xs);
+        max-height: 240px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+    }
+
+    .chart-body canvas {
+        max-width: 100%;
+        max-height: 160px;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    .maintenance-status-container .chart-body canvas {
+        max-width: 160px;
+        max-height: 160px;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+        background: var(--card-bg);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(12px);
+    }
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-sm);
+        align-items: stretch;
+    }
+
+    .action-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-md);
+        border-radius: var(--radius-md);
+        background: var(--chart-bg);
+        text-decoration: none;
+        color: var(--text-color);
+        transition: var(--transition-normal);
+        height: 120px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .action-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: var(--transition-normal);
+    }
+
+    .action-btn:hover::before {
+        left: 100%;
+    }
+
+    .action-btn:hover {
+        background: var(--primary-light);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .action-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: var(--space-sm);
+        font-size: 18px;
+        color: var(--white);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn span {
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        color: var(--text-color);
+    }
+
+    /* Maintenance Requests and Expiring Contracts */
+    .content-card.maintenance-requests,
+    .content-card.expiring-contracts {
+        grid-column: span 1;
+        min-width: 0;
+    }
+
+    .card-header {
+        padding: var(--space-md);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, var(--card-bg), var(--chart-bg));
+    }
+
+    .card-header h2 {
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        color: var(--text-color);
+    }
+
+    .card-icon {
+        color: var(--primary);
+    }
+
+    .view-all {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        transition: var(--transition-fast);
+    }
+
+    .view-all:hover {
+        color: var(--info);
+    }
+
+    .card-subtitle {
+        font-size: 14px;
+        color: var(--medium-gray);
+    }
+
+    .card-body {
+        padding: var(--space-md);
+    }
+
+    .request-list, .contract-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+
+    .request-item, .contract-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-sm);
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        background: var(--chart-bg);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .request-item::before, .contract-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        transition: var(--transition-normal);
+    }
+
+    .request-item:hover::before, .contract-item::before {
+        left: 100%;
+    }
+
+    .request-item:hover, .contract-item:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+    }
+
+    .request-info, .contract-info {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        flex: 1;
+        overflow: hidden;
+    }
+
+    .request-id, .contract-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-color);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 120px;
+    }
+
+    .request-type, .contract-location {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-color);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 160px;
+    }
+
+    .request-hostel {
+        font-size: 14px;
+        color: var(--medium-gray);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 120px;
+    }
+
+    .request-meta, .contract-meta {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+
+    .request-date {
+        font-size: 14px;
+        color: var(--medium-gray);
+    }
+
+    .request-status {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: var(--radius-full);
+        color: var(--text-color);
+    }
+
+    .pending {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 191, 36, 0.2));
+        color: var(--warning);
+    }
+
+    .in-progress {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(96, 165, 250, 0.2));
+        color: var(--info);
+    }
+
+    .completed {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2));
+        color: var(--success);
+    }
+
+    .request-action {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--chart-bg);
+        color: var(--text-color);
+        transition: var(--transition-fast);
+    }
+
+    .request-action:hover {
+        background: var(--primary);
+        color: var(--white);
+    }
+
+    .days-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 70px;
+    }
+
+    .days {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--danger);
+    }
+
+    .days-label {
+        font-size: 10px;
+        color: var(--medium-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-renew {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2));
+        color: var(--success);
+        border: none;
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition-fast);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-renew:hover {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(52, 211, 153, 0.4));
+        transform: scale(1.05);
+    }
+
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-lg);
+        text-align: center;
+        height: 100%;
+    }
+
+    .empty-state i {
+        font-size: 40px;
+        color: var(--medium-gray);
+        margin-bottom: var(--space-md);
+    }
+
+    .empty-state p {
+        font-size: 14px;
+        color: var(--medium-gray);
+    }
+
+    .chartjs-tooltip {
+        background: var(--card-bg) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: var(--radius-sm) !important;
+        padding: var(--space-sm) !important;
+        backdrop-filter: blur(12px) !important;
+        color: var(--text-color) !important;
+        box-shadow: var(--shadow-lg) !important;
+        z-index: 1000 !important;
+        font-size: 12px !important;
+    }
+
+    .chartjs-tooltip-key {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 6px;
+        border-radius: 50%;
+    }
+
+    /* Loading Skeleton Animation */
+    .loading-skeleton {
+        position: relative;
+        overflow: hidden;
+        background: var(--card-bg);
+        color: transparent;
+        user-select: none;
+    }
+
+    .loading-skeleton::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        animation: shimmer 1.8s infinite;
+    }
+
+    .loading-skeleton .metric-value,
+    .loading-skeleton .metric-label,
+    .loading-skeleton .metric-trend,
+    .loading-skeleton .chart-header h2,
+    .loading-skeleton .legend-item,
+    .loading-skeleton .card-header h2,
+    .loading-skeleton .view-all,
+    .loading-skeleton .card-subtitle,
+    .loading-skeleton .request-item,
+    .loading-skeleton .contract-item,
+    .loading-skeleton .action-btn span {
+        background: var(--light-gray);
+        color: transparent;
+        border-radius: var(--radius-sm);
+    }
+
+    .loading-skeleton canvas {
+        opacity: 0;
+    }
+
+    @@keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 1200px) {
+        .metrics-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .content-row {
+            grid-template-columns: 1fr;
+        }
+        .maintenance-status-container, .quick-actions, .charts-container {
+            grid-column: span 1;
+        }
+        .chart-grid {
+            grid-template-columns: 1fr;
+        }
+        .metric-card {
+            max-width: none;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .metrics-grid {
+            grid-template-columns: 1fr;
+        }
+        .actions-grid {
+            grid-template-columns: 1fr;
+        }
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .header-actions {
+            width: 100%;
+            justify-content: space-between;
+            margin-top: var(--space-md);
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .request-info, .contract-info {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-xs);
+        }
+        .request-meta, .contract-meta {
+            flex-direction: column;
+            align-items: flex-end;
+            gap: var(--space-xs);
+        }
+        .maintenance-status-container .chart-body canvas {
+            max-width: 140px;
+            max-height: 140px;
+        }
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            const themeIcon = document.querySelector('.theme-icon');
+            themeIcon.className = `fas fa-${newTheme === 'dark' ? 'moon' : 'sun'} theme-icon`;
+        }
+
+        // Apply saved theme
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const themeIcon = document.querySelector('.theme-icon');
+            themeIcon.className = `fas fa-${savedTheme === 'dark' ? 'moon' : 'sun'} theme-icon`;
+
+            // Initialize charts
+            initOccupancyChart();
+            initMaintenanceStatusChart();
+            initContractsChart();
+
+            // Counter animation
+            function animateCounter(counter, target) {
+                const speed = 200;
+                const increment = target / speed;
+                let count = 0;
+                const updateCount = () => {
+                    count += increment;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            }
+
+            // Initialize counters
+            const counters = document.querySelectorAll('.metric-value');
+            counters.forEach(counter => {
+                const target = +counter.innerText;
+                counter.innerText = '0';
+                animateCounter(counter, target);
+            });
+
+            // Remove loading skeleton after data is loaded
+            Promise.all([fetch('/api/Dashboard/MaintenanceStatus')]).then(() => {
+                document.querySelectorAll('.loading-skeleton').forEach(el => {
+                    el.classList.remove('loading-skeleton');
+                });
+            }).catch(error => {
+                console.error('Error loading data:', error);
+                document.querySelectorAll('.loading-skeleton').forEach(el => {
+                    el.classList.remove('loading-skeleton');
+                });
+            });
+        });
+
+        function initOccupancyChart() {
+            const ctx = document.getElementById('occupancyChart').getContext('2d');
+            const hostelNames = @Html.Raw(Json.Serialize(Model.HostelOccupancies.Select(h => h.Name)));
+            const occupancyRates = @Html.Raw(Json.Serialize(Model.HostelOccupancies.Select(h => h.OccupancyRate)));
+            const availableRates = occupancyRates.map(rate => 100 - rate);
+
+            // Create gradient for bars
+            const gradientOccupied = ctx.createLinearGradient(0, 0, 0, 300);
+            gradientOccupied.addColorStop(0, '#7C3AED');
+            gradientOccupied.addColorStop(1, '#A78BFA');
+
+            const gradientAvailable = ctx.createLinearGradient(0, 0, 0, 300);
+            gradientAvailable.addColorStop(0, '#10B981');
+            gradientAvailable.addColorStop(1, '#34D399');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: hostelNames,
+                    datasets: [
+                        {
+                            label: 'Occupied',
+                            data: occupancyRates,
+                            backgroundColor: gradientOccupied,
+                            borderColor: 'rgba(124, 58, 237, 1)',
+                            borderWidth: 2,
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            barThickness: 'flex',
+                            maxBarThickness: 40,
+                        },
+                        {
+                            label: 'Available',
+                            data: availableRates,
+                            backgroundColor: gradientAvailable,
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 2,
+                            borderRadius: 8,
+                            borderSkipped: false,
+                            barThickness: 'flex',
+                            maxBarThickness: 40,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'var(--card-bg)',
+                            titleColor: 'var(--text-color)',
+                            bodyColor: 'var(--text-color)',
+                            borderColor: 'var(--border-color)',
+                            borderWidth: 1,
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            boxPadding: 6,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { 
+                                color: 'var(--border-color)',
+                                drawBorder: false,
+                                lineWidth: 1
+                            },
+                            ticks: {
+                                color: 'var(--text-color)',
+                                font: { size: 12 },
+                                callback: function(value) { return value + '%'; }
+                            }
+                        },
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { 
+                                color: 'var(--text-color)',
+                                font: { size: 12 },
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart',
+                        delay: (context) => context.dataIndex * 100
+                    }
+                }
+            });
+        }
+
+        function initMaintenanceStatusChart() {
+            const ctx = document.getElementById('maintenanceStatusChart').getContext('2d');
+            let chartInstance = null;
+
+            fetch('/api/Dashboard/MaintenanceStatus')
+                .then(response => response.json())
+                .then(data => {
+                    const maintenanceData = {
+                        pending: data.pending || 0,
+                        inProgress: data.inProgress || 0,
+                        completed: data.completed || 0
+                    };
+
+                    const total = maintenanceData.pending + maintenanceData.inProgress + maintenanceData.completed;
+                    const values = [
+                        maintenanceData.pending,
+                        maintenanceData.inProgress,
+                        maintenanceData.completed
+                    ];
+
+                    const gradientPending = ctx.createLinearGradient(0, 0, 0, 160);
+                    gradientPending.addColorStop(0, '#F59E0B');
+                    gradientPending.addColorStop(1, '#FBBF24');
+
+                    const gradientInProgress = ctx.createLinearGradient(0, 0, 0, 160);
+                    gradientInProgress.addColorStop(0, '#3B82F6');
+                    gradientInProgress.addColorStop(1, '#60A5FA');
+
+                    const gradientCompleted = ctx.createLinearGradient(0, 0, 0, 160);
+                    gradientCompleted.addColorStop(0, '#10B981');
+                    gradientCompleted.addColorStop(1, '#34D399');
+
+                    const needlePlugin = {
+                        id: 'needle',
+                        afterDraw(chart) {
+                            const { ctx, chartArea, tooltip } = chart;
+                            const { width, height, top, left } = chartArea;
+                            const centerX = width / 2 + left;
+                            const centerY = height + top;
+                            const radius = Math.min(width, height) / 2 * 0.85;
+                            const needleLength = radius * 0.9;
+
+                            const totalValue = values.reduce((a, b) => a + b, 0);
+                            let angle = -Math.PI; // Default
+
+                            if (tooltip && tooltip._active && tooltip._active.length) {
+                                const activeIndex = tooltip._active[0].index;
+                                const sumBefore = values.slice(0, activeIndex).reduce((a, b) => a + b, 0);
+                                const currentValue = values[activeIndex];
+                                const midpoint = sumBefore + currentValue / 2;
+                                angle = -Math.PI + (midpoint / totalValue) * Math.PI;
+                            }
+
+                            ctx.save();
+                            ctx.translate(centerX, centerY);
+                            ctx.rotate(angle);
+
+                            const needleGradient = ctx.createLinearGradient(0, -needleLength, 0, 0);
+                            needleGradient.addColorStop(0, '#FF6B6B');
+                            needleGradient.addColorStop(1, '#FFB6B6');
+
+                            ctx.beginPath();
+                            ctx.rect(-1.5, -needleLength, 3, needleLength - 10);
+                            ctx.fillStyle = needleGradient;
+                            ctx.fill();
+                            ctx.lineWidth = 0.8;
+                            ctx.strokeStyle = '#444';
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(0, 0, 6, 0, 2 * Math.PI);
+                            const baseGradient = ctx.createRadialGradient(0, 0, 2, 0, 0, 6);
+                            baseGradient.addColorStop(0, '#ffffff');
+                            baseGradient.addColorStop(1, '#999999');
+                            ctx.fillStyle = baseGradient;
+                            ctx.fill();
+                            ctx.stroke();
+
+                            ctx.restore();
+                        }
+                    };
+
+                    chartInstance = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Pending', 'In Progress', 'Completed'],
+                            datasets: [
+                                {
+                                    data: values,
+                                    backgroundColor: [gradientPending, gradientInProgress, gradientCompleted],
+                                    borderColor: ['#FCD34D', '#93C5FD', '#6EE7B7'],
+                                    borderWidth: 3,
+                                    hoverOffset: 15
+                                },
+                                {
+                                    data: [total, 0],
+                                    backgroundColor: ['rgba(255,255,255,0.08)', 'transparent'],
+                                    borderWidth: 0
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '80%',
+                            rotation: -90,
+                            circumference: 180,
+                            animation: {
+                                duration: 1000,
+                                easing: 'easeOutCubic'
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    enabled: true,
+                                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                    titleColor: '#111',
+                                    bodyColor: '#333',
+                                    borderColor: '#ccc',
+                                    borderWidth: 1,
+                                    padding: 10,
+                                    cornerRadius: 10,
+                                    displayColors: false,
+                                    callbacks: {
+                                        label: function (context) {
+                                            const label = context.label || '';
+                                            const value = context.parsed || 0;
+                                            const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                                            return `${label}: ${value} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            },
+                            elements: {
+                                arc: {
+                                    borderRadius: 12
+                                }
+                            }
+                        },
+                        plugins: [needlePlugin]
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching maintenance status:', error);
+                });
+        }
+
+
+        function initContractsChart() {
+            const ctx = document.getElementById('contractsChart').getContext('2d');
+            const contractNames = @Html.Raw(Json.Serialize(Model.ExpiringContracts.Select(h => h.Name)));
+            const daysLeft = @Html.Raw(Json.Serialize(Model.ExpiringContracts.Select(h => (h.ContractEndDate - DateTime.Now).GetValueOrDefault().Days)));
+
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, 400, 0);
+            gradient.addColorStop(0, '#EC4899');
+            gradient.addColorStop(1, '#F472B6');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: contractNames,
+                    datasets: [{
+                        label: 'Days Left',
+                        data: daysLeft,
+                        backgroundColor: gradient,
+                        borderColor: 'rgba(236, 72, 153, 1)',
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                        barThickness: 'flex',
+                        maxBarThickness: 40
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'var(--card-bg)',
+                            titleColor: 'var(--text-color)',
+                            bodyColor: 'var(--text-color)',
+                            borderColor: 'var(--border-color)',
+                            borderWidth: 1,
+                            padding: 12,
+                            cornerRadius: 8,
+                            boxPadding: 6,
+                            callbacks: {
+                                label: function(context) {
+                                    return `Days left: ${context.parsed.x}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { 
+                                color: 'var(--border-color)',
+                                drawBorder: false,
+                                lineWidth: 1
+                            },
+                            ticks: { 
+                                color: 'var(--text-color)',
+                                font: { size: 12 },
+                                precision: 0
+                            }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { 
+                                color: 'var(--text-color)',
+                                font: { size: 12 }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeOutQuart',
+                        delay: (context) => context.dataIndex * 100
+                    }
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,78 @@
+﻿@model HModule.Models.HostelAssignment
+@{
+    ViewData["Title"] = "Hostel Assignment Details";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f4f6;
+        }
+
+        .details-container {
+            max-width: 32rem;
+            margin: auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            font-size: 0.9rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: #d1d5db;
+            color: #000;
+        }
+
+            .btn-secondary:hover {
+                background: #9ca3af;
+            }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="details-container">
+        <h2>Hostel Assignment Details</h2>
+        <div>
+            <h4>Hostel Assignment</h4>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-2">Employee</dt>
+                <dd class="col-sm-10">@Model.User?.Name</dd>
+                <dt class="col-sm-2">Hostel</dt>
+                <dd class="col-sm-10">@Model.Hostel?.Name</dd>
+                <dt class="col-sm-2">Start Date</dt>
+                <dd class="col-sm-10">@Model.StartDate.ToShortDateString()</dd>
+                <dt class="col-sm-2">End Date</dt>
+                <dd class="col-sm-10">@(Model.EndDate?.ToShortDateString() ?? "N/A")</dd>
+                <dt class="col-sm-2">Active</dt>
+                <dd class="col-sm-10">@Model.IsActive</dd>
+            </dl>
+        </div>
+        <div class="form-group flex justify-center">
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</body>
+</html>

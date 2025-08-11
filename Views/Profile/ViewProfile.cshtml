@@ -1,0 +1,213 @@
+﻿@model HModule.Controllers.UsersController.UserProfileViewModel
+
+<div class="profile-container">
+    <!-- Skeleton Loader -->
+    <div class="skeleton-loader absolute inset-0 bg-gray-50 animate-pulse">
+        <div class="h-48 bg-gradient-to-r from-gray-100 to-gray-200"></div>
+        <div class="px-6 py-8">
+            <div class="max-w-4xl mx-auto flex gap-8">
+                <div class="w-32 h-32 rounded-full bg-gray-200 -mt-16"></div>
+                <div class="flex-1 space-y-4">
+                    <div class="h-8 bg-gray-200 rounded w-3/4"></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-content opacity-0 transition-opacity duration-300">
+        <!-- Header Section -->
+        <div class="profile-header bg-gradient-to-r from-indigo-600 to-purple-700 relative">
+            <div class="absolute inset-0 backdrop-blur-sm bg-white/5"></div>
+            <div class="max-w-4xl mx-auto px-6 pt-24 pb-8 relative">
+                <div class="flex items-start gap-6">
+                    <!-- Profile Image -->
+                    <div class="profile-image-container">
+                        @if (Model.ProfilePicture != null)
+                        {
+                            <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.ProfilePicture)"
+                                 alt="@Model.Name"
+                                 class="profile-image" />
+                        }
+                        else
+                        {
+                            <div class="profile-icon">
+                                @if (Model.Gender == HModule.Models.Gender.Female)
+                                {
+                                    <i class="fas fa-user-circle"></i>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-user-tie"></i>
+                                }
+                            </div>
+                        }
+                        <div class="status-badge">
+                            @(Model.IsFamilyEmployee ? "Family Employee" : "Normal Employee")
+                        </div>
+                    </div>
+
+                    <!-- Basic Info -->
+                    <div class="flex-1 text-white">
+                        <h1 class="text-3xl font-bold mb-2">@Model.Name</h1>
+                        <p class="text-lg opacity-90">@Model.Designation</p>
+                        <div class="mt-4 flex gap-4 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-id-badge"></i>
+                                <span>@Model.EmployeeId</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-building"></i>
+                                <span>@Model.Department</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="max-w-4xl mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Personal Info Card -->
+                <div class="detail-card">
+                    <h3 class="detail-card-title">
+                        <i class="fas fa-user-circle text-purple-600"></i>
+                        Personal Information
+                    </h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Email</span>
+                            <span class="detail-value">@Model.Email</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Gender</span>
+                            <span class="detail-value">@Model.Gender</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Marital Status</span>
+                            <span class="detail-value">
+                                @(Model.IsMarried.HasValue ? (Model.IsMarried.Value ? "Married" : "Unmarried") : "-")
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Spouse ID</span>
+                            <span class="detail-value">@(Model.SpouseEmployeeId ?? "-")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employment Info Card -->
+                <div class="detail-card">
+                    <h3 class="detail-card-title">
+                        <i class="fas fa-briefcase text-indigo-600"></i>
+                        Employment Details
+                    </h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Department</span>
+                            <span class="detail-value">@Model.Department</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Designation</span>
+                            <span class="detail-value">@Model.Designation</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Employee Type</span>
+                            <span class="detail-value">@(Model.IsFamilyEmployee ? "Family" : "Regular")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-container {
+        @@apply max-w-7xl mx-auto;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .profile-header {
+        @@apply relative overflow-hidden;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-image-container {
+        @@apply -mt-16 relative;
+    }
+
+    .profile-image {
+        @@apply w-32 h-32 rounded-full border-4 border-white object-cover shadow-xl;
+        transition: transform 0.3s ease;
+    }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+    .profile-icon {
+        @@apply w-32 h-32 rounded-full bg-indigo-100 border-4 border-white flex items-center justify-center text-indigo-600 text-5xl shadow-xl;
+    }
+
+    .status-badge {
+        @@apply absolute -bottom-2 left-1/2 -translate-x-1/2 px-4 py-1 bg-white rounded-full text-sm font-medium shadow-md;
+        @@apply text-indigo-600 flex items-center gap-2;
+    }
+
+    .detail-card {
+        @@apply bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-all hover:shadow-md;
+    }
+
+    .detail-card-title {
+        @@apply text-lg font-semibold mb-4 flex items-center gap-3;
+    }
+
+    .detail-grid {
+        @@apply grid grid-cols-1 gap-4;
+    }
+
+    .detail-item {
+        @@apply flex justify-between items-center py-2 border-b border-gray-100 last:border-0;
+    }
+
+    .detail-label {
+        @@apply text-gray-500 text-sm;
+    }
+
+    .detail-value {
+        @@apply text-gray-800 font-medium;
+    }
+
+    .skeleton-loader {
+        @@apply z-10 transition-opacity duration-300;
+    }
+
+    .profile-content {
+        @@apply opacity-0 transition-opacity duration-300;
+    }
+
+    .loaded {
+        @@apply opacity-100;
+    }
+
+    .hidden {
+        @@apply opacity-0 pointer-events-none;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(() => {
+            document.querySelector('.skeleton-loader').classList.add('hidden');
+            document.querySelector('.profile-content').classList.add('loaded');
+        }, 500);
+    });
+</script>

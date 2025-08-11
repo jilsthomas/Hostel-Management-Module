@@ -1,0 +1,344 @@
+﻿@inject Microsoft.AspNetCore.Identity.UserManager<HModule.Models.User> UserManager
+<!DOCTYPE html>
+<html lang="en" style="font-size: 80%;">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=0.8" />
+    <title>404 - Page Not Found - Hostel Management</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .error-code {
+            font-family: 'Manrope', sans-serif;
+            font-size: 6rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .error-code span {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+        .error-message {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--light);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+            .home-button:hover {
+                background: var(--primary-light);
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+            }
+
+            .home-button i {
+                margin-right: 8px;
+            }
+
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+            .loading-overlay.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+        .loader {
+            display: flex;
+            gap: 12px;
+        }
+
+        .loader-dot {
+            width: 18px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 0.8s infinite alternate;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+            .loader-dot:nth-child(1) {
+                animation-delay: 0s;
+            }
+
+            .loader-dot:nth-child(2) {
+                animation-delay: 0.2s;
+                background: var(--primary-light);
+            }
+
+            .loader-dot:nth-child(3) {
+                animation-delay: 0.4s;
+                background: var(--primary-dark);
+            }
+
+        @@keyframes bounce {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-20px) scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        /* Ripple effect */
+        .home-button.ripple:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.5s, opacity 1s;
+        }
+
+        .home-button.ripple:active:after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        /* Responsive styles */
+        @@media (max-width: 576px) {
+            .error-code {
+                font-size: 4rem;
+            }
+
+            .error-message {
+                font-size: 1.2rem;
+            }
+
+            .home-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @@media (max-width: 992px) {
+            .error-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+        </div>
+    </div>
+
+    <div class="background-shapes">
+        <div class="shape" style="width: 100px; height: 100px; top: 10%; left: 15%;"></div>
+        <div class="shape" style="width: 150px; height: 150px; top: 70%; left: 80%;"></div>
+        <div class="shape" style="width: 80px; height: 80px; top: 40%; left: 5%;"></div>
+        <div class="shape" style="width: 120px; height: 120px; top: 20%; left: 70%;"></div>
+    </div>
+
+    <div class="error-container">
+        <div class="error-code">
+            <span>4</span><span>0</span><span>4</span>
+        </div>
+        <div class="error-message">
+            Oops! Looks like you're lost in space. Let's get you back home.
+        </div>
+        @{
+            string homeUrl = "/";
+            if (User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Admin"))
+                {
+                    homeUrl = "/AdminDashboard";
+                }
+                else if (User.IsInRole("Employee"))
+                {
+                    homeUrl = "/EmployeeDashboard";
+                }
+                else if (User.IsInRole("FamilyEmployee"))
+                {
+                    homeUrl = "/FamilyEmployeeDashboard";
+                }
+            }
+        }
+        <a href="@homeUrl" class="home-button ripple">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Hide loading overlay
+            setTimeout(() => {
+                const overlay = document.getElementById('loadingOverlay');
+                overlay.classList.add('hidden');
+            }, 1000);
+
+            // Animate error code
+            anime({
+                targets: '.error-code span',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                easing: 'easeOutElastic',
+                duration: 800,
+                delay: anime.stagger(200, { start: 1200 })
+            });
+
+            // Animate error message
+            anime({
+                targets: '.error-message',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                easing: 'easeOutExpo',
+                duration: 800,
+                delay: 1800
+            });
+
+            // Animate home button
+            anime({
+                targets: '.home-button',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                easing: 'easeOutExpo',
+                duration: 800,
+                delay: 2000
+            });
+
+            // Animate background shapes
+            anime({
+                targets: '.shape',
+                opacity: [0, 0.3],
+                translateY: [
+                    { value: -50, duration: 3000 },
+                    { value: 50, duration: 3000 }
+                ],
+                easing: 'easeInOutSine',
+                loop: true,
+                direction: 'alternate',
+                delay: anime.stagger(500)
+            });
+
+            // Ripple effect
+            document.querySelectorAll('.ripple').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple-effect';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

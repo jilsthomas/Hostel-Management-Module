@@ -1,0 +1,1096 @@
+﻿@inject Microsoft.AspNetCore.Identity.UserManager<HModule.Models.User> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hostel Management</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --secondary-dark: #0d9488;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --lighter: #f1f5f9;
+            --gray: #94a3b8;
+            --gray-light: #e2e8f0;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: #334155;
+        }
+
+        .main-sidebar {
+            width: 224px;
+            background: var(--dark);
+            color: #e4e6eb;
+            position: fixed;
+            height: 100%;
+            z-index: 1000;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            transition: all 0.24s ease;
+            box-shadow: 3.2px 0 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-content {
+            padding: 16px;
+            padding-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .module-header {
+            font-size: 0.56rem;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gray);
+            margin: 20px 0 12px 12px;
+            padding-left: 6.4px;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-8px);
+        }
+
+            .module-header::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: -4px;
+                width: 24px;
+                height: 1.6px;
+                background: linear-gradient(90deg, var(--primary), transparent);
+                border-radius: 1.6px;
+            }
+
+        .employee-profile {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            border-radius: 12.8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(16px);
+            box-shadow: 0 8px 12px -2.4px rgba(0, 0, 0, 0.1), 0 3.2px 4.8px -3.2px rgba(0, 0, 0, 0.1);
+            transition: all 0.32s ease;
+            border: 0.8px solid rgba(255, 255, 255, 0.05);
+        }
+
+            .employee-profile:hover {
+                transform: translateY(-2.4px);
+                box-shadow: 0 16px 20px -4px rgba(0, 0, 0, 0.1), 0 8px 8px -4px rgba(0, 0, 0, 0.04);
+            }
+
+            .employee-profile::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+                transform: rotate(30deg);
+            }
+
+        .profile-avatar-container {
+            position: relative;
+            margin: 0 auto 12px;
+            width: 56px;
+            height: 56px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2.4px solid var(--primary);
+            color: var(--primary);
+            font-size: 1.2rem;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            box-shadow: 0 3.2px 12px rgba(79, 70, 229, 0.3);
+            transition: all 0.24s ease;
+            z-index: 2;
+        }
+
+            .profile-avatar img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+        .avatar-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1.6px dashed rgba(99, 102, 241, 0.4);
+            animation: spin 16s linear infinite;
+            z-index: 1;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .employee-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            letter-spacing: 0.016em;
+        }
+
+        .employee-detail {
+            font-size: 0.64rem;
+            color: var(--gray);
+            margin: 3.2px 0;
+            font-weight: 400;
+        }
+
+            .employee-detail i {
+                margin-right: 4.8px;
+                color: var(--primary-light);
+                font-size: 0.72rem;
+            }
+
+        .nav-link {
+            color: #e4e6eb;
+            padding: 9.6px 14.4px;
+            margin: 4px 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            position: relative;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(-8px);
+            font-weight: 500;
+            font-size: 0.76rem;
+            border: 0.8px solid transparent;
+        }
+
+            .nav-link i {
+                width: 19.2px;
+                margin-right: 9.6px;
+                font-size: 0.88rem;
+                transition: all 0.24s ease;
+                text-align: center;
+            }
+
+            .nav-link:hover:not(.active) {
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(255, 255, 255, 0.1);
+                transform: translateX(4px);
+            }
+
+            .nav-link.active {
+                background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+                color: white !important;
+                box-shadow: 0 3.2px 4.8px rgba(79, 70, 229, 0.3);
+                transform: translateX(0);
+                font-weight: 600;
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+
+                .nav-link.active::before {
+                    content: "";
+                    position: absolute;
+                    right: -6.4px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 12.8px;
+                    height: 12.8px;
+                    background: var(--primary);
+                    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+                    filter: drop-shadow(1.6px 0 1.6px rgba(0, 0, 0, 0.1));
+                }
+
+        .sub-menu {
+            padding-left: 12px;
+            display: none;
+            box-sizing: border-box;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+            .sub-menu.show {
+                display: block;
+            }
+
+            .sub-menu .nav-link {
+                font-size: 0.72rem;
+                padding: 8px 12px;
+                margin: 2.4px 0;
+                background: rgba(2, 6, 23, 0.4);
+                border-left: 1.6px solid rgba(99, 102, 241, 0.3);
+            }
+
+                .sub-menu .nav-link:hover:not(.active) {
+                    background: rgba(2, 6, 23, 0.6);
+                    border-left-color: var(--primary-light);
+                }
+
+                .sub-menu .nav-link.active {
+                    background: linear-gradient(90deg, rgba(79, 70, 229, 0.3), var(--primary-dark));
+                    border-left-color: var(--primary);
+                }
+
+        .nav-link.toggle::after {
+            content: "\f078";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            margin-left: auto;
+            transition: all 0.24s ease;
+            font-size: 0.64rem;
+            color: var(--gray);
+        }
+
+        .nav-link.toggle[aria-expanded="true"]::after {
+            transform: rotate(180deg);
+            color: var(--primary-light);
+        }
+
+        .notification-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 0.56rem;
+            padding: 2.4px 4.8px;
+            border-radius: 8px;
+            margin-left: auto;
+            font-weight: 600;
+            animation: pulse 1.6s infinite;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 4.8px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .logout-button {
+            color: #e4e6eb;
+            padding: 9.6px 14.4px;
+            margin: 8px 0 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            transition: all 0.24s ease;
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(-8px);
+            font-weight: 500;
+            font-size: 0.76rem;
+            border: 0.8px solid rgba(239, 68, 68, 0.2);
+        }
+
+            .logout-button i {
+                width: 19.2px;
+                margin-right: 9.6px;
+                font-size: 0.88rem;
+            }
+
+            .logout-button:hover {
+                background: rgba(239, 68, 68, 0.2);
+                transform: translateX(4px);
+                border-color: rgba(239, 68, 68, 0.3);
+            }
+
+        .module-indicator {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3.2px;
+            background: var(--primary);
+            border-radius: 3.2px 0 0 3.2px;
+            opacity: 0;
+            transition: opacity 0.24s ease;
+        }
+
+        .hostel-module .module-indicator {
+            background: var(--primary);
+        }
+
+        .family-module .module-indicator {
+            background: var(--secondary);
+        }
+
+        .hostel-module .nav-link.active {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+        }
+
+        .family-module .nav-link.active {
+            background: linear-gradient(90deg, var(--secondary-dark), var(--secondary));
+        }
+
+            .family-module .nav-link.active::before {
+                background: var(--secondary);
+            }
+
+        .main-content {
+            margin-left: 224px;
+            padding: 24px;
+            min-height: 100vh;
+            background: var(--light);
+            transition: margin 0.24s, opacity 0.24s ease;
+            box-sizing: border-box;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.24s ease;
+            backdrop-filter: blur(4px);
+        }
+
+            .loading-overlay.active {
+                display: flex;
+                opacity: 1;
+            }
+
+        .loader {
+            display: flex;
+            gap: 9.6px;
+        }
+
+        .loader-dot {
+            width: 14.4px;
+            height: 14.4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 0.64s infinite alternate;
+            box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+        }
+
+            .loader-dot:nth-child(1) {
+                animation-delay: 0s;
+            }
+
+            .loader-dot:nth-child(2) {
+                animation-delay: 0.16s;
+                background: var(--primary-light);
+            }
+
+            .loader-dot:nth-child(3) {
+                animation-delay: 0.32s;
+                background: var(--primary-dark);
+            }
+
+        @@keyframes bounce {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-16px) scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        @@media (max-width: 793.6px) {
+            .main-sidebar {
+                width: 192px;
+                transform: translateX(-100%);
+                transition: transform 0.24s ease;
+            }
+
+                .main-sidebar.mobile-show {
+                    transform: translateX(0);
+                    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+                }
+
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+            }
+
+            .mobile-menu-toggle {
+                display: block !important;
+                position: fixed;
+                top: 12px;
+                left: 12px;
+                z-index: 1050;
+                background: var(--primary);
+                color: white;
+                border: none;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.96rem;
+                box-shadow: 0 3.2px 8px rgba(79, 70, 229, 0.3);
+                cursor: pointer;
+            }
+
+            .nav-link.active::before {
+                display: none;
+            }
+        }
+
+        @@media (max-width: 460.8px) {
+            .main-content {
+                padding: 12px;
+            }
+
+            .employee-profile {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+
+            .profile-avatar-container {
+                width: 48px;
+                height: 48px;
+            }
+
+            .profile-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2.4px solid var(--primary);
+                color: var(--primary);
+                font-size: 1.2rem;
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                box-shadow: 0 3.2px 12px rgba(79, 70, 229, 0.3);
+                transition: all 0.24s ease;
+                z-index: 2;
+            }
+
+                .profile-avatar img {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    object-fit: cover;
+                }
+
+            .avatar-ring {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        .animate-in {
+            animation: fadeInRight 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @@keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .delay-1 {
+            animation-delay: 0.08s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.16s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.24s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.32s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-6 {
+            animation-delay: 0.48s;
+        }
+
+        .delay-7 {
+            animation-delay: 0.56s;
+        }
+
+        .delay-8 {
+            animation-delay: 0.64s;
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .ripple:after {
+                content: "";
+                display: block;
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+                background-repeat: no-repeat;
+                background-position: 50%;
+                transform: scale(10, 10);
+                opacity: 0;
+                transition: transform .4s, opacity .8s;
+            }
+
+            .ripple:active:after {
+                transform: scale(0, 0);
+                opacity: 0.3;
+                transition: 0s;
+            }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <div class="loading-overlay">
+        <div class="loader">
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+            <div class="loader-dot"></div>
+        </div>
+    </div>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" style="display: none;">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="main-sidebar" id="mainSidebar">
+            <div class="sidebar-content">
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="employee-profile" id="employeeProfile">
+                        <div class="profile-avatar-container">
+                            <div class="avatar-ring"></div>
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+                        <div class="employee-name">Admin Portal</div>
+                        <div class="employee-detail"><i class="fas fa-crown"></i> Administrator</div>
+                    </div>
+
+                    <a asp-controller="AdminDashboard" asp-action="Index" class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "AdminDashboard" ? "active" : "")">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+
+                    <a class="nav-link toggle animate-in delay-1" href="#userManagement" aria-expanded="false" data-target="userManagement">
+                        <i class="fas fa-users-cog"></i>
+                        User Management
+                    </a>
+                    <div class="sub-menu" id="userManagement">
+                        <a asp-controller="Users" asp-action="Index" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Users" ? "active" : "")">
+                            <i class="fas fa-user"></i>
+                            Manage Users
+                        </a>
+                        <a asp-controller="Account" asp-action="AdminChangePassword" class="nav-link animate-in delay-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "AdminChangePassword" ? "active" : "")">
+                            <i class="fas fa-key"></i>
+                            Manage Passwords
+                        </a>
+                    </div>
+
+                    <div class="module-header hostel-module">Hostel Module</div>
+
+                    <a class="nav-link toggle animate-in delay-4" href="#hostelManagement" aria-expanded="false" data-target="hostelManagement">
+                        <i class="fas fa-building"></i>
+                        Hostel Management
+                    </a>
+                    <div class="sub-menu" id="hostelManagement">
+                        <a asp-controller="Hostels" asp-action="Index" class="nav-link animate-in delay-1 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Hostels" ? "active" : "")">
+                            <i class="fas fa-home"></i>
+                            Manage Hostels
+                        </a>
+                        <a asp-controller="Hostels" asp-action="Inactive" class="nav-link animate-in delay-8 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Hostels" && ViewContext.RouteData.Values["Action"]?.ToString() == "Inactive" ? "active" : "")">
+                            <i class="fas fa-ban"></i>
+                            Inactive Hostels
+                        </a>
+                        <a asp-controller="HostelAssignments" asp-action="Index" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "HostelAssignments" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                            <i class="fas fa-bed"></i>
+                            Assignments
+                        </a>
+                        <a asp-controller="HostelAssignments" asp-action="History" class="nav-link animate-in delay-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "HostelAssignments" && ViewContext.RouteData.Values["Action"]?.ToString() == "History" ? "active" : "")">
+                            <i class="fas fa-history"></i>
+                            Assignment History
+                        </a>
+                    </div>
+
+                    <a class="nav-link toggle animate-in delay-5" href="#reports" aria-expanded="false" data-target="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </a>
+                    <div class="sub-menu" id="reports">
+                        <a asp-controller="Reports" asp-action="HostelOccupancy" class="nav-link animate-in delay-1 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Reports" ? "active" : "")">
+                            <i class="fas fa-chart-pie"></i>
+                            Occupancy Report
+                        </a>
+                    </div>
+
+                    <a class="nav-link toggle animate-in delay-6" href="#statusManagement" aria-expanded="false" data-target="statusManagement">
+                        <i class="fas fa-calendar-alt"></i>
+                        Status Management
+                    </a>
+                    <div class="sub-menu" id="statusManagement">
+                        <a asp-controller="MonthlyStatus" asp-action="Index" class="nav-link animate-in delay-1 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MonthlyStatus" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                            <i class="fas fa-calendar-check"></i>
+                            Monthly Status
+                        </a>
+                        <a asp-controller="MonthlyStatus" asp-action="Overdue" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MonthlyStatus" && ViewContext.RouteData.Values["Action"]?.ToString() == "Overdue" ? "active" : "")">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Overdue Status
+                        </a>
+                    </div>
+
+                    <a asp-controller="MaintenanceRequests" asp-action="Index" class="nav-link animate-in delay-7 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MaintenanceRequests" ? "active" : "")">
+                        <i class="fas fa-tools"></i>
+                        Maintenance
+                    </a>
+                    
+
+                    <div class="module-header family-module">Family Hostel Module</div>
+
+                    <a class="nav-link toggle animate-in delay-1" href="#familyHostelManagement" aria-expanded="false" data-target="familyHostelManagement">
+                        <i class="fas fa-home"></i>
+                        Family Hostel Management
+                    </a>
+                    <div class="sub-menu" id="familyHostelManagement">
+                        <a asp-controller="FamilyHostels" asp-action="Index" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyHostels" ? "active" : "")">
+                            <i class="fas fa-home"></i>
+                            Manage Family Hostels
+                        </a>
+                        <a asp-controller="FamilyHostelAssignments" asp-action="Index" class="nav-link animate-in delay-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyHostelAssignments" ? "active" : "")">
+                            <i class="fas fa-bed"></i>
+                            Assignments
+                        </a>
+                        <a asp-controller="FamilyHostelReports" asp-action="Index" class="nav-link animate-in delay-4 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyHostelReports" ? "active" : "")">
+                            <i class="fas fa-chart-bar"></i>
+                            Reports
+                        </a>
+                        
+                    </div>
+
+                    <a asp-controller="DesignationChangeRequest" asp-action="Index" class="nav-link animate-in delay-5 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "DesignationChangeRequest" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                        <i class="fas fa-user-tag"></i>
+                        Designation Requests
+                    </a>
+                    <a class="nav-link toggle animate-in delay-7" href="#familyStatusManagement" aria-expanded="false" data-target="familyStatusManagement">
+                        <i class="fas fa-calendar-alt"></i>
+                        Family Status
+                    </a>
+                    <div class="sub-menu" id="familyStatusManagement">
+                        <a asp-controller="FamilyMonthlyStatus" asp-action="Index" class="nav-link animate-in delay-1 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyMonthlyStatus" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                            <i class="fas fa-calendar-check"></i>
+                            Monthly Status
+                        </a>
+                        <a asp-controller="FamilyMonthlyStatus" asp-action="Overdue" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyMonthlyStatus" && ViewContext.RouteData.Values["Action"]?.ToString() == "Overdue" ? "active" : "")">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Overdue Status
+                        </a>
+                       
+                    </div>
+                    <a asp-controller="FamilyHostelReports" asp-action="Index" class="nav-link animate-in delay-4 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyHostelReports" ? "active" : "")">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </a>
+                }
+                else if (User.IsInRole("Employee") || User.IsInRole("FamilyEmployee"))
+                {
+                    var user = await UserManager.GetUserAsync(User);
+
+                    <div class="employee-profile" id="employeeProfile">
+                        <div class="profile-avatar-container">
+                            <div class="avatar-ring"></div>
+                            <div class="profile-avatar">
+                                @if (user?.ProfilePicture != null)
+                                {
+                                    <img src="data:image/jpeg;base64,@Convert.ToBase64String(user.ProfilePicture)" alt="Profile Picture" />
+                                }
+                                else
+                                {
+                                    @if (user?.Gender == HModule.Models.Gender.Female)
+                                    {
+                                        <i class="fas fa-user-circle"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-user-tie"></i>
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <div class="employee-name">@(user?.Name ?? "N/A")</div>
+                        <div class="employee-detail"><i class="fas fa-id-badge"></i> @(user?.EmployeeId ?? "N/A")</div>
+                    </div>
+
+                    @if (User.IsInRole("Employee"))
+                    {
+                        <div class="module-header hostel-module">Hostel Module</div>
+
+                        <a asp-controller="EmployeeDashboard" asp-action="Index" class="nav-link animate-in delay-1 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "EmployeeDashboard" ? "active" : "")">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+
+                        <a asp-controller="Profile" asp-action="Index" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Profile" ? "active" : "")">
+                            <i class="fas fa-user-circle"></i>
+                            My Profile
+                        </a>
+                        <a asp-controller="MonthlyStatus" asp-action="Index" class="nav-link animate-in delay-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MonthlyStatus" ? "active" : "")">
+                            <i class="fas fa-calendar-check"></i>
+                            My Status
+                        </a>
+                        <a asp-controller="MaintenanceRequests" asp-action="Index" class="nav-link animate-in delay-4 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "MaintenanceRequests" ? "active" : "")">
+                            <i class="fas fa-tools"></i>
+                            Maintenance
+                        </a>
+                        <a asp-controller="Notifications" asp-action="Index" class="nav-link animate-in delay-5 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Notifications" ? "active" : "")">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                            @if (ViewBag?.UnreadNotificationCount != null && ViewBag.UnreadNotificationCount != "0")
+                            {
+                                <span class="notification-badge">@ViewBag.UnreadNotificationCount</span>
+                            }
+                        </a>
+                    }
+
+                    @if (User.IsInRole("FamilyEmployee"))
+                    {
+                        <div class="module-header family-module">Family Hostel Module</div>
+
+                        <a asp-controller="FamilyEmployeeDashboard" asp-action="Index" class="nav-link animate-in delay-1 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyEmployeeDashboard" ? "active" : "")">
+                            <i class="fas fa-home"></i>
+                            Dashboard
+                        </a>
+                        <a asp-controller="Profile" asp-action="Index" class="nav-link animate-in delay-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Profile" ? "active" : "")">
+                            <i class="fas fa-user-circle"></i>
+                            My Profile
+                        </a>
+
+                        <a asp-controller="FamilyMonthlyStatus" asp-action="Index" class="nav-link animate-in delay-3 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyMonthlyStatus" ? "active" : "")">
+                            <i class="fas fa-calendar-check"></i>
+                            My Family Status
+                        </a>
+                        <a asp-controller="DesignationChangeRequest" asp-action="MyRequests" class="nav-link animate-in delay-4 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "DesignationChangeRequest" && ViewContext.RouteData.Values["Action"]?.ToString() == "MyRequests" ? "active" : "")">
+                            <i class="fas fa-user-tag"></i>
+                            Designation
+                        </a>
+
+                        <a asp-controller="FamilyNotifications" asp-action="Index" class="nav-link animate-in delay-7 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "FamilyNotifications" ? "active" : "")">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                            @{
+                                int unreadCount = 0;
+                                if (ViewBag?.UnreadNotificationCount != null)
+                                {
+                                    int.TryParse(ViewBag.UnreadNotificationCount.ToString(), out unreadCount);
+                                }
+                            }
+                            @if (unreadCount > 0)
+                            {
+                                <span class="badge badge-pill badge-primary">@unreadCount</span>
+                            }
+                        </a>
+                    }
+                }
+
+                <div class="mt-auto">
+                    <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="logout-button animate-in delay-6">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+        <main class="main-content">
+            @RenderBody()
+        </main>
+    }
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize animations
+            initAnimations();
+
+            // Initialize mobile menu toggle
+            initMobileMenu();
+
+            // Initialize submenu toggles
+            initSubMenus();
+
+            // Initialize ripple effects
+            initRippleEffects();
+
+            // Show loading overlay during page transitions
+            initPageTransitions();
+
+            // Expand active submenu
+            expandActiveSubMenu();
+        });
+
+        function initAnimations() {
+            anime({
+                targets: '#employeeProfile',
+                opacity: [0, 1],
+                translateY: [24, 0],
+                easing: 'easeOutExpo',
+                duration: 800,
+                delay: 160
+            });
+
+            anime({
+                targets: '.module-header',
+                opacity: [0, 1],
+                translateX: [-12, 0],
+                easing: 'easeOutExpo',
+                duration: 640,
+                delay: anime.stagger(80)
+            });
+
+            anime({
+                targets: '.nav-link',
+                opacity: [0, 1],
+                translateX: [-12, 0],
+                easing: 'easeOutExpo',
+                duration: 640,
+                delay: anime.stagger(40, { start: 240 })
+            });
+
+            anime({
+                targets: '.logout-button',
+                opacity: [0, 1],
+                translateX: [-12, 0],
+                easing: 'easeOutExpo',
+                duration: 640,
+                delay: 720
+            });
+
+            anime({
+                targets: '.profile-avatar',
+                scale: [0.9, 1],
+                duration: 800,
+                easing: 'easeOutElastic',
+                delay: 240
+            });
+        }
+
+        function initMobileMenu() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mainSidebar = document.getElementById('mainSidebar');
+
+            if (mobileMenuToggle && mainSidebar) {
+                mobileMenuToggle.addEventListener('click', function () {
+                    mainSidebar.classList.toggle('mobile-show');
+                    this.innerHTML = mainSidebar.classList.contains('mobile-show') ?
+                        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+
+                function checkScreenSize() {
+                    if (window.innerWidth <= 793.6) {
+                        mobileMenuToggle.style.display = 'flex';
+                    } else {
+                        mobileMenuToggle.style.display = 'none';
+                        mainSidebar.classList.remove('mobile-show');
+                        mobileMenuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+
+                checkScreenSize();
+                window.addEventListener('resize', checkScreenSize);
+            }
+        }
+
+        function initSubMenus() {
+            document.querySelectorAll('.nav-link.toggle').forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = toggle.getAttribute('data-target');
+                    const targetSubMenu = document.getElementById(targetId);
+                    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+
+                    toggle.setAttribute('aria-expanded', !isExpanded);
+
+                    if (isExpanded) {
+                        anime({
+                            targets: targetSubMenu,
+                            opacity: [1, 0],
+                            height: [targetSubMenu.scrollHeight, 0],
+                            duration: 240,
+                            easing: 'easeOutExpo',
+                            complete: () => {
+                                targetSubMenu.style.display = 'none';
+                            }
+                        });
+                    } else {
+                        targetSubMenu.style.display = 'block';
+                        anime({
+                            targets: targetSubMenu,
+                            opacity: [0, 1],
+                            height: [0, targetSubMenu.scrollHeight],
+                            duration: 320,
+                            easing: 'easeOutExpo'
+                        });
+                    }
+                });
+            });
+        }
+
+        function initRippleEffects() {
+            document.querySelectorAll('.ripple').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple-effect';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 800);
+                });
+            });
+        }
+
+        function initPageTransitions() {
+            document.querySelectorAll('a:not([href^="#"]):not([data-target]):not([data-toggle])').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    if (this.href && !this.classList.contains('no-loading')) {
+                        const loadingOverlay = document.querySelector('.loading-overlay');
+                        if (loadingOverlay) {
+                            loadingOverlay.classList.add('active');
+                        }
+                    }
+                });
+            });
+        }
+
+        function expandActiveSubMenu() {
+            const activeLink = document.querySelector('.main-sidebar .nav-link.active');
+            if (activeLink && activeLink.closest('.sub-menu')) {
+                const parentSubMenu = activeLink.closest('.sub-menu');
+                if (parentSubMenu) {
+                    parentSubMenu.style.display = 'block';
+                    const toggleLink = document.querySelector(`a[data-target="${parentSubMenu.id}"]`);
+                    if (toggleLink) {
+                        toggleLink.setAttribute('aria-expanded', 'true');
+                    }
+                }
+            }
+        }
+
+        document.querySelectorAll('.sub-menu .nav-link.active').forEach(activeChild => {
+            const subMenu = activeChild.closest('.sub-menu');
+            if (subMenu) {
+                const toggleLink = document.querySelector(`a[data-target="${subMenu.id}"]`);
+                if (toggleLink) {
+                    toggleLink.classList.add('active-parent');
+                }
+            }
+        });
+
+        window.addEventListener('load', function () {
+            const loadingOverlay = document.querySelector('.loading-overlay');
+            if (loadingOverlay) {
+                setTimeout(() => {
+                    loadingOverlay.classList.remove('active');
+                }, 240);
+            }
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

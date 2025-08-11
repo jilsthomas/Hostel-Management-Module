@@ -1,0 +1,724 @@
+﻿@model HModule.Controllers.ProfileViewModel
+@{
+    ViewData["Title"] = $"{Model.Name} | Employee Profile";
+
+    // Helper method to calculate duration
+    string CalculateDuration(DateTime start, DateTime? end)
+    {
+        if (!end.HasValue) return "N/A";
+        var span = end.Value - start;
+        int years = (int)(span.Days / 365.25);
+        int months = (int)((span.Days % 365.25) / 30.42);
+        var parts = new List<string>();
+        if (years > 0) parts.Add($"{years} yr{(years > 1 ? "s" : "")}");
+        if (months > 0) parts.Add($"{months} mo{(months > 1 ? "s" : "")}");
+        return parts.Any() ? string.Join(", ", parts) : "Less than a month";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #3b82f6;
+            --accent-color: #16a34a;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border: #d1d5db;
+            --shadow: 0 1.6px 6.4px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f1f5f9;
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 11.2px;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1.2rem;
+        }
+
+        .profile-header {
+            background: var(--bg-primary);
+            border-radius: 6.4px;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        .profile-content {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            color: white;
+        }
+
+        .profile-image-container {
+            flex-shrink: 0;
+        }
+
+        .profile-pic {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.4px solid var(--bg-primary);
+            cursor: pointer;
+            transition: transform 0.16s ease;
+        }
+
+            .profile-pic:hover {
+                transform: scale(1.05);
+            }
+
+        .profile-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: white;
+            border: 2.4px solid var(--bg-primary);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-email {
+            font-size: 0.7rem;
+            opacity: 0.9;
+            margin-bottom: 0.4rem;
+            word-break: break-all;
+        }
+
+        .profile-badges {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 7992px;
+            font-size: 0.6rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.2);
+            border: 0.8px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .action-buttons {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4.8px;
+            font-size: 0.6rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.16s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: #15803d;
+            }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+            .btn-danger:hover {
+                background: #b91c1c;
+            }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .card {
+            background: var(--bg-primary);
+            border-radius: 6.4px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-icon {
+            width: 28.8px;
+            height: 28.8px;
+            border-radius: 4.8px;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .info-label {
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .copyable-field {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 3.2px;
+            padding: 0.2rem 0.4rem;
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: background 0.16s ease, transform 0.16s ease;
+        }
+
+            .copy-btn:hover {
+                background: #1e3a8a;
+                transform: translateY(-0.8px);
+            }
+
+            .copy-btn.copied {
+                background: var(--accent-color);
+            }
+
+                .copy-btn.copied::after {
+                    content: 'Copied!';
+                    position: absolute;
+                    background: var(--accent-color);
+                    color: white;
+                    padding: 0.2rem 0.4rem;
+                    border-radius: 3.2px;
+                    font-size: 0.6rem;
+                    top: -1.6rem;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    opacity: 0;
+                    animation: fadeTooltip 1.2s ease;
+                }
+
+        .table-container {
+            border-radius: 4.8px;
+            overflow: hidden;
+            border: 0.8px solid var(--border);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.6rem;
+        }
+
+            .table th {
+                background: var(--bg-secondary);
+                padding: 0.6rem;
+                text-align: left;
+                font-weight: 500;
+                color: var(--text-secondary);
+                font-size: 0.6rem;
+                text-transform: uppercase;
+            }
+
+            .table td {
+                padding: 0.6rem;
+                border-top: 0.8px solid var(--border);
+                color: var(--text-primary);
+            }
+
+        .alert {
+            padding: 0.6rem 0.8rem;
+            border-radius: 4.8px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .alert-success {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 0.8px solid var(--accent-color);
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 0.8px solid #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+            .empty-state i {
+                font-size: 1.6rem;
+                margin-bottom: 0.4rem;
+                opacity: 0.7;
+            }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .image-modal.active {
+                display: flex;
+            }
+
+        .modal-content {
+            position: relative;
+            max-width: 72vw;
+            max-height: 72vh;
+            background: var(--bg-primary);
+            border-radius: 6.4px;
+            overflow: hidden;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 72vh;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.16s ease;
+        }
+
+            .close-modal:hover {
+                background: rgba(0, 0, 0, 0.9);
+            }
+
+        @@keyframes fadeTooltip {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(4px);
+            }
+
+            10% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            90% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(4px);
+            }
+        }
+
+        @@media (max-width: 614.4px) {
+            .container {
+                padding: 0.8rem;
+            }
+
+            .profile-header {
+                padding: 1rem;
+            }
+
+            .profile-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+
+            .profile-pic, .profile-icon {
+                width: 56px;
+                height: 56px;
+            }
+
+            .profile-name {
+                font-size: 1rem;
+            }
+
+            .profile-email {
+                font-size: 0.6rem;
+            }
+
+            .action-buttons {
+                position: static;
+                justify-content: center;
+                margin-top: 0.8rem;
+                flex-wrap: wrap;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table th, .table td {
+                padding: 0.4rem;
+            }
+        }
+
+        @@media (max-width: 384px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .copyable-field {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Alerts -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="action-buttons">
+                <a asp-action="EditProfilePicture" class="btn btn-primary">
+                    <i class="fas fa-camera"></i> Update Photo
+                </a>
+                @if (Model.ProfilePicture != null)
+                {
+                    <form asp-action="DeleteProfilePicture" method="post" onsubmit="return confirm('Are you sure you want to remove your profile picture?');">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> Remove
+                        </button>
+                    </form>
+                }
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-image-container">
+                    <div onclick="@(Model.ProfilePicture != null ? "openImageModal('data:image/jpeg;base64," + Convert.ToBase64String(Model.ProfilePicture) + "')" : "")">
+                        @if (Model.ProfilePicture != null)
+                        {
+                            <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.ProfilePicture)"
+                                 alt="@Model.Name"
+                                 class="profile-pic" />
+                        }
+                        else
+                        {
+                            <div class="profile-icon">
+                                @if (Model.Gender.ToString().ToLower() == "female")
+                                {
+                                    <i class="fas fa-user-graduate"></i>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-user-tie"></i>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <h1 class="profile-name">@Model.Name</h1>
+                    <p class="profile-email">@Model.Email</p>
+                    <div class="profile-badges">
+                        <span class="badge">@Model.Department</span>
+                        <span class="badge">ID: @Model.EmployeeId</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Employee Information Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="card-title">Employee Information</h3>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Employee ID</span>
+                        <div class="copyable-field">
+                            <span class="info-value">@Model.EmployeeId</span>
+                            <button class="copy-btn" onclick="copyToClipboard('@Model.EmployeeId', this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Gender</span>
+                        <span class="info-value">@Model.Gender</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Department</span>
+                        <span class="info-value">@(Model.Department ?? "Not specified")</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <div class="copyable-field">
+                            <span class="info-value">@Model.Email</span>
+                            <button class="copy-btn" onclick="copyToClipboard('@Model.Email', this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Hostel Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="card-title">Current Accommodation</h3>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Current Hostel</span>
+                        <span class="info-value">@(Model.HostelName ?? "Not assigned")</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Start Date</span>
+                        <span class="info-value">@(Model.CurrentHostelStartDate?.ToString("dd MMM yyyy") ?? "N/A")</span>
+                    </div>
+                    @if (Model.CurrentHostelStartDate.HasValue)
+                    {
+                        <div class="info-item">
+                            <span class="info-label">Duration</span>
+                            <span class="info-value">@CalculateDuration(Model.CurrentHostelStartDate.Value, DateTime.Now)</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Past Hostel Assignments -->
+        <div class="card" style="margin-top: 1.2rem;">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3 class="card-title">Past Hostel Assignments</h3>
+            </div>
+            @if (!Model.PastHostelAssignments.Any())
+            {
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No past hostel assignments</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Hostel Name</th>
+                                <th>Type</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var assignment in Model.PastHostelAssignments)
+                            {
+                                <tr>
+                                    <td><strong>@assignment.HostelName</strong></td>
+                                    <td>@assignment.Type</td>
+                                    <td>@assignment.StartDate.ToString("dd MMM yyyy")</td>
+                                    <td>@assignment.EndDate?.ToString("dd MMM yyyy")</td>
+                                    <td>@CalculateDuration(assignment.StartDate, assignment.EndDate)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeImageModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" class="modal-image" src="" alt="Profile Image">
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                }, 1200);
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                }, 1200);
+            });
+        }
+
+        function openImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageSrc;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageModal();
+            }
+        });
+    </script>
+</body>
+</html>

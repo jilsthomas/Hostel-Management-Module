@@ -1,0 +1,449 @@
+﻿@model IEnumerable<HModule.Controllers.UsersController.UserProfileViewModel>
+@{
+    ViewData["Title"] = "User Management";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #5b21b6;
+            --primary-hover: #4c1d95;
+            --secondary: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --success: #10b981;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: var(--dark);
+        }
+
+        .card-container {
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), #a855f7);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .user-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 1.25rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+            .user-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+        .profile-pic {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .profile-pic:hover {
+                transform: scale(1.08);
+            }
+
+        .profile-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e9d5ff, #c4b5fd);
+            color: var(--primary);
+            font-size: 1.75rem;
+            transition: transform 0.3s ease;
+        }
+
+            .profile-icon:hover {
+                transform: scale(1.08);
+            }
+
+        .status-badge {
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+            color: #6b21a8;
+        }
+
+        .employee-id-badge {
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e0f2fe;
+            color: #1e40af;
+        }
+
+        .btn-action {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+            .btn-action:hover {
+                background: var(--primary);
+                color: #ffffff;
+                transform: translateY(-2px);
+                border-color: var(--primary);
+            }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(91, 33, 182, 0.2);
+        }
+
+            .btn-primary:hover {
+                background: var(--primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(91, 33, 182, 0.3);
+            }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+            .btn-secondary:hover {
+                background: #e2e8f0;
+                transform: translateY(-2px);
+            }
+
+        .filter-input {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+            .filter-input:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+                outline: none;
+            }
+
+        .empty-state {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px dashed var(--border);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+            .fab:hover {
+                transform: translateY(-4px) scale(1.1);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            }
+
+        .quick-search {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-radius: 8px;
+        }
+
+            .quick-search::placeholder {
+                color: rgba(255, 255, 255, 0.7);
+            }
+
+            .quick-search:focus {
+                background: rgba(255, 255, 255, 0.25);
+                outline: none;
+                border-color: #ffffff;
+            }
+
+        .user-card-content {
+            width: 100%;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+            .user-card-content p, .user-card-content span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+        .filter-container {
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Floating Action Button -->
+    <a asp-action="Create" class="fab">
+        <i class="fas fa-user-plus text-2xl"></i>
+    </a>
+
+    <div class="page-content" style="zoom: 80%;">
+        <div class="container mx-auto px-4 py-10 max-w-7xl">
+            <div class="card-container">
+                <div class="card-header">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-white text-primary rounded-full p-2.5">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-bold text-white">User Management</h2>
+                                <p class="text-sm text-white opacity-80">Manage all registered users</p>
+                            </div>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <input type="text" id="quickSearch" placeholder="Search users..."
+                                   class="quick-search w-full pl-10 pr-4 py-2 text-sm text-white rounded-lg focus:ring-2 focus:ring-white focus:ring-opacity-50">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-white text-opacity-70"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <!-- Status Messages -->
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="mb-6 p-4 bg-green-50 text-green-800 rounded-xl flex items-center border border-green-100">
+                            <i class="fas fa-check-circle mr-3 text-green-600 text-lg"></i>
+                            <div>
+                                <p class="font-semibold">Success!</p>
+                                <p class="text-sm">@TempData["Success"]</p>
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Advanced Filters -->
+                    <div class="mb-6 filter-container p-4">
+                        <form method="get" asp-action="Index" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-600 mb-1.5">Search</label>
+                                <input type="text" name="search" value="@ViewBag.Search"
+                                       placeholder="ID, Name, Email..."
+                                       class="filter-input w-full" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-600 mb-1.5">Gender</label>
+                                <select name="gender" class="filter-input w-full">
+                                    <option value="">All Genders</option>
+                                    <option value="Male" selected="@(ViewBag.Gender == "Male")">Male</option>
+                                    <option value="Female" selected="@(ViewBag.Gender == "Female")">Female</option>
+                                    <option value="Other" selected="@(ViewBag.Gender == "Other")">Other</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-600 mb-1.5">Department</label>
+                                <select name="department" class="filter-input w-full">
+                                    <option value="">All Departments</option>
+                                    @foreach (var dept in ViewBag.Departments ?? new List<string>())
+                                    {
+                                        <option value="@dept" selected="@(ViewBag.Department == dept)">@dept</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-600 mb-1.5">Role</label>
+                                <select name="role" class="filter-input w-full">
+                                    <option value="">All Roles</option>
+                                    @foreach (var role in ViewBag.Roles ?? new List<string>())
+                                    {
+                                        <option value="@role" selected="@(ViewBag.Role == role)">@role</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="flex justify-start sm:justify-end gap-3 pt-3 col-span-1 lg:col-span-5">
+                                <button type="submit" class="btn-primary flex items-center gap-2">
+                                    <i class="fas fa-filter"></i>
+                                    Apply Filters
+                                </button>
+                                <a href="@Url.Action("Index")" class="btn-secondary flex items-center gap-2">
+                                    <i class="fas fa-times"></i>
+                                    Reset
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- User Cards -->
+                    @if (!Model.Any())
+                    {
+                        <div class="empty-state">
+                            <div class="empty-state-icon text-4xl text-gray-400 mb-3">
+                                <i class="fas fa-user-slash"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">No users found</h3>
+                            <p class="text-gray-500 mb-4">Try adjusting your search or filter to find what you're looking for.</p>
+                            <a asp-action="Create" class="btn-primary inline-flex items-center gap-2">
+                                <i class="fas fa-user-plus"></i>
+                                Create New User
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                            @foreach (var user in Model)
+                            {
+                                <div class="user-card">
+                                    <a href="@Url.Action("ViewProfile", new { id = user.Id })" title="View Profile" class="w-full">
+                                        <div class="user-card-content">
+                                            @if (user.ProfilePicture != null)
+                                            {
+                                                <img src="data:image/jpeg;base64,@Convert.ToBase64String(user.ProfilePicture)"
+                                                     alt="@user.Name" class="profile-pic mx-auto" />
+                                            }
+                                            else
+                                            {
+                                                <div class="profile-icon mx-auto">
+                                                    @if (user.Gender == HModule.Models.Gender.Female)
+                                                    {
+                                                        <i class="fas fa-user-circle"></i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="fas fa-user-tie"></i>
+                                                    }
+                                                </div>
+                                            }
+                                            <h3 class="mt-3 text-base font-bold text-gray-900 truncate">@user.Name</h3>
+                                            <p class="text-sm text-gray-500 truncate">@(user.Designation ?? "No designation")</p>
+                                            <p class="mt-2 text-sm font-medium text-gray-800 truncate">@user.Email</p>
+                                            <div class="mt-1.5 text-xs text-gray-500 flex items-center justify-center gap-2">
+                                                <span class="truncate">@user.Gender</span>
+                                                <span class="text-gray-300">•</span>
+                                                <span class="flex items-center gap-1 truncate">
+                                                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                                                    @(user.Department ?? "No department")
+                                                </span>
+                                            </div>
+                                            <span class="status-badge mt-2">
+                                                <i class="fas @(user.IsFamilyEmployee ? "fa-users" : "fa-user")"></i>
+                                                @(user.IsFamilyEmployee ? "Family Employee" : "Normal Employee")
+                                            </span>
+                                            <span class="employee-id-badge mt-2 block">
+                                                @user.EmployeeId
+                                            </span>
+                                        </div>
+                                    </a>
+                                    <div class="user-card-actions mt-3 flex justify-center gap-2">
+                                        <a asp-action="Edit" asp-route-id="@user.Id"
+                                           class="btn-action"
+                                           title="Edit User">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </a>
+                                        <a asp-action="ManageRoles" asp-route-id="@user.Id"
+                                           class="btn-action"
+                                           title="Manage Roles">
+                                            <i class="fas fa-user-shield"></i>
+                                        </a>
+                                        <a asp-action="ViewProfile" asp-route-id="@user.Id"
+                                           class="btn-action"
+                                           title="View Profile">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quick search functionality
+        document.getElementById('quickSearch').addEventListener('input', function (e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.user-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+﻿@model IEnumerable<HModule.FamilyNotification>
+@{
+    ViewData["Title"] = "Family Notifications";
+    var unreadNotifications = Model.Where(n => !n.IsRead).ToList();
+    var readNotifications = Model.Where(n => n.IsRead).ToList();
+}
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Section -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Family Notifications</h1>
+                    <p class="mt-2 text-sm text-gray-600">Stay updated with your family's important messages</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-white px-4 py-2 rounded-full shadow-sm border">
+                        <span class="text-sm font-medium text-gray-700">Total: </span>
+                        <span class="text-sm font-bold text-blue-600">@Model.Count()</span>
+                    </div>
+                    @if (unreadNotifications.Any())
+                    {
+                        <div class="bg-red-500 text-white px-4 py-2 rounded-full shadow-sm">
+                            <span class="text-sm font-medium">@unreadNotifications.Count unread</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="mb-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg shadow-sm">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-red-700 font-medium">@TempData["ErrorMessage"]</p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <!-- Empty State -->
+            <div class="text-center py-12">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 max-w-md mx-auto">
+                    <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 mb-6">
+                        <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM9 7H4l5-5v5zm0 10v-5h6v5H9z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">No notifications yet</h3>
+                    <p class="text-gray-500">You're all caught up! New family notifications will appear here.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- Tabs Navigation -->
+            <div class="bg-white rounded-t-2xl shadow-sm border-b border-gray-200">
+                <nav class="flex space-x-8 px-6" aria-label="Tabs">
+                    <button class="tab-button active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm focus:outline-none transition-colors duration-200"
+                            data-tab="unread">
+                        <div class="flex items-center space-x-2">
+                            <span>Unread</span>
+                            @if (unreadNotifications.Any())
+                            {
+                                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">@unreadNotifications.Count</span>
+                            }
+                        </div>
+                    </button>
+                    <button class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm focus:outline-none transition-colors duration-200"
+                            data-tab="read">
+                        <div class="flex items-center space-x-2">
+                            <span>Read</span>
+                            @if (readNotifications.Any())
+                            {
+                                <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">@readNotifications.Count</span>
+                            }
+                        </div>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="bg-white rounded-b-2xl shadow-sm">
+                <!-- Unread Notifications Tab -->
+                <div id="unread-tab" class="tab-content">
+                    @if (!unreadNotifications.Any())
+                    {
+                        <div class="text-center py-12 px-6">
+                            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                                <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">All caught up!</h3>
+                            <p class="text-gray-500">No unread notifications at the moment.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="divide-y divide-gray-100">
+                            @foreach (var notification in unreadNotifications)
+                            {
+                                <div class="notification-item p-6 hover:bg-blue-50 transition-colors duration-150" data-id="@notification.NotificationId">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center space-x-3 mb-2">
+                                                <div class="h-2 w-2 bg-blue-500 rounded-full flex-shrink-0"></div>
+                                                <span class="text-xs font-medium text-blue-600 uppercase tracking-wide">New</span>
+                                            </div>
+                                            <p class="text-gray-900 text-sm leading-relaxed mb-3">@notification.Message</p>
+                                            <div class="flex items-center text-xs text-gray-500 space-x-4">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                    </svg>
+                                                    <span>@notification.CreatedDate.ToString("MMM dd, yyyy")</span>
+                                                </div>
+                                                <span>@notification.CreatedDate.ToString("HH:mm")</span>
+                                            </div>
+                                        </div>
+                                        <div class="ml-4 flex-shrink-0">
+                                            <button class="mark-read-btn inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+                                                    data-id="@notification.NotificationId">
+                                                <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                                Mark as Read
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <!-- Read Notifications Tab -->
+                <div id="read-tab" class="tab-content hidden">
+                    @if (!readNotifications.Any())
+                    {
+                        <div class="text-center py-12 px-6">
+                            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-gray-100 mb-4">
+                                <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2">No read notifications</h3>
+                            <p class="text-gray-500">Notifications you mark as read will appear here.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="divide-y divide-gray-100">
+                            @foreach (var notification in readNotifications)
+                            {
+                                <div class="p-6 hover:bg-gray-50 transition-colors duration-150">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="flex-shrink-0">
+                                            <div class="h-8 w-8 bg-gray-100 rounded-full flex items-center justify-center">
+                                                <svg class="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-gray-700 text-sm leading-relaxed mb-3">@notification.Message</p>
+                                            <div class="flex items-center text-xs text-gray-400 space-x-4">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                    </svg>
+                                                    <span>@notification.CreatedDate.ToString("MMM dd, yyyy")</span>
+                                                </div>
+                                                <span>@notification.CreatedDate.ToString("HH:mm")</span>
+                                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                                    Read
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Tab switching functionality
+            $('.tab-button').on('click', function () {
+                const tabName = $(this).data('tab');
+
+                // Update active tab button
+                $('.tab-button').removeClass('active border-blue-500 text-blue-600')
+                    .addClass('border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300');
+                $(this).removeClass('border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300')
+                    .addClass('active border-blue-500 text-blue-600');
+
+                // Show/hide tab content
+                $('.tab-content').addClass('hidden');
+                $(`#${tabName}-tab`).removeClass('hidden');
+            });
+
+            // Mark as read functionality
+            $('.mark-read-btn').on('click', function (e) {
+                e.preventDefault();
+                const button = $(this);
+                const id = button.data('id');
+                const token = $('input[name="__RequestVerificationToken"]').val();
+
+                // Disable button and show loading state
+                button.prop('disabled', true)
+                    .html(`
+                                <svg class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Processing...
+                            `);
+
+                $.ajax({
+                    url: '/FamilyNotifications/MarkAsRead',
+                    type: 'POST',
+                    data: { id: id, __RequestVerificationToken: token },
+                    success: function (response) {
+                        if (response.success) {
+                            // Add success animation
+                            const notificationItem = button.closest('.notification-item');
+                            notificationItem.addClass('bg-green-50 border-green-200')
+                                .find('.mark-read-btn')
+                                .html(`
+                                            <svg class="h-4 w-4 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            Marked as Read
+                                        `)
+                                .removeClass('bg-blue-600 hover:bg-blue-700')
+                                .addClass('bg-green-600 cursor-not-allowed');
+
+                            // Reload after animation
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1000);
+                        } else {
+                            button.prop('disabled', false)
+                                .html(`
+                                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                            </svg>
+                                            Mark as Read
+                                        `);
+                            alert('Error: ' + response.message);
+                        }
+                    },
+                    error: function () {
+                        button.prop('disabled', false)
+                            .html(`
+                                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Mark as Read
+                                    `);
+                        alert('Error marking notification as read.');
+                    }
+                });
+            });
+        });
+    </script>
+}

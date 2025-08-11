@@ -1,0 +1,466 @@
+﻿@model IEnumerable<HModule.Models.User>
+
+@{
+    ViewData["Title"] = "Overdue Monthly Status";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --header-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            --row-hover: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-primary);
+        }
+
+        .overdue-status-container {
+            zoom: 80%;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+            .card:hover {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            background-color: #f8fafc;
+        }
+
+        .table-header {
+            background: var(--header-gradient);
+        }
+
+        .table th {
+            font-weight: 500;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+        }
+
+        .table tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .table tr:not(:last-child) {
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .table tr:hover {
+                background-color: var(--row-hover);
+            }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .badge-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .search-input {
+            transition: all 0.2s ease;
+        }
+
+            .search-input:focus {
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .profile-pic {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .profile-pic:hover {
+                transform: scale(1.08);
+            }
+
+        .profile-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 0.875rem;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .profile-icon:hover {
+                transform: scale(1.08);
+            }
+
+        .skeleton {
+            background: #e5e7eb;
+            border-radius: 4px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .skeleton-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .skeleton-text {
+            height: 0.75rem;
+            width: 100px;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+
+        .table-row.loading .content {
+            visibility: hidden;
+        }
+
+        .table-row.loading .skeleton {
+            display: inline-block;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="dashboard-container mx-auto px-4 py-8 overdue-status-container">
+        <div class="flex flex-col space-y-6">
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                        <i class="fas fa-calendar-times text-primary-600"></i>
+                        Overdue Monthly Status
+                    </h1>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Employees who haven't submitted status for <span class="font-medium text-primary-700">@DateTime.Now.ToString("MMMM yyyy")</span>
+                    </p>
+                </div>
+                <div>
+                    <a asp-action="Index" class="inline-flex items-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors shadow-sm">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Status
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="card animate-fade-in" style="animation-delay: 0.1s">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Total Employees</p>
+                                <p class="mt-1 text-2xl font-semibold text-gray-900">@ViewBag.TotalEmployees</p>
+                            </div>
+                            <div class="p-3 rounded-full bg-primary-50 text-primary-600">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-fade-in" style="animation-delay: 0.2s">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Submitted</p>
+                                <p class="mt-1 text-2xl font-semibold text-gray-900">@ViewBag.SubmittedCount</p>
+                            </div>
+                            <div class="p-3 rounded-full bg-green-50 text-green-600">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-fade-in" style="animation-delay: 0.3s">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Overdue</p>
+                                <p class="mt-1 text-2xl font-semibold text-gray-900">@Model.Count()</p>
+                            </div>
+                            <div class="p-3 rounded-full bg-amber-50 text-amber-600">
+                                <i class="fas fa-exclamation-triangle text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Card -->
+            <div class="card animate-fade-in" style="animation-delay: 0.4s">
+                <div class="card-header px-6 py-4">
+                    <h3 class="text-base font-medium text-gray-900 flex items-center gap-2">
+                        <i class="fas fa-filter text-primary-500"></i>
+                        Filter Employees
+                    </h3>
+                </div>
+                <div class="p-6 pt-0">
+                    <form method="get" asp-action="Overdue">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="md:col-span-2">
+                                <label for="searchString" class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-search text-gray-400"></i>
+                                    </div>
+                                    <input type="text" name="searchString" value="@ViewBag.CurrentFilter" placeholder="Name, ID or Email"
+                                           class="search-input block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500 sm:text-sm" />
+                                </div>
+                            </div>
+                            <div>
+                                <label for="department" class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                                <select name="department" class="block w-full pl-3 pr-10 py-2 text-base border border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-lg">
+                                    <option value="">All Departments</option>
+                                    @foreach (var dept in ViewBag.Departments ?? new List<string>())
+                                    {
+                                        <option value="@dept" selected="@(ViewBag.Department == dept)">@dept</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="flex items-end space-x-2">
+                                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                    <i class="fas fa-filter mr-2"></i>
+                                    Apply Filters
+                                </button>
+                                <a href="@Url.Action("Overdue")" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                    <i class="fas fa-times mr-2"></i>
+                                    Clear
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="card animate-fade-in" style="animation-delay: 0.5s">
+                <div class="card-header px-6 py-4">
+                    <h3 class="text-base font-medium text-gray-900 flex items-center gap-2">
+                        <i class="fas fa-list-ul text-primary-500"></i>
+                        Overdue Employees
+                    </h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="table-header text-white">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-id-card"></i>
+                                        Employee ID
+                                    </div>
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-user"></i>
+                                        Name
+                                    </div>
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-envelope"></i>
+                                        Email
+                                    </div>
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-building"></i>
+                                        Department
+                                    </div>
+                                </th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-clock"></i>
+                                        Status
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="5" class="px-6 py-8 text-center">
+                                        <div class="flex flex-col items-center justify-center text-gray-500">
+                                            <i class="fas fa-check-circle text-green-500 text-4xl mb-3"></i>
+                                            <p class="text-lg font-medium">All employees have submitted their status!</p>
+                                            <p class="text-sm mt-1">No overdue submissions for @DateTime.Now.ToString("MMMM yyyy")</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var user in Model)
+                                {
+                                    <tr class="hover:bg-gray-50 table-row loading">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            <span class="content">@user.EmployeeId</span>
+                                            <span class="skeleton skeleton-text" style="display: none;"></span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                            <div class="flex items-center gap-3">
+                                                <div class="flex-shrink-0">
+                                                    @if (user.ProfilePicture != null)
+                                                    {
+                                                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(user.ProfilePicture)"
+                                                             alt="@user.Name's profile picture" class="profile-pic" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="profile-icon" aria-label="@user.Name's profile icon">
+                                                            @if (user.Gender.ToString().ToLower() == "female")
+                                                            {
+                                                                <i class="fas fa-user-circle"></i>
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fas fa-user-tie"></i>
+                                                            }
+                                                        </div>
+                                                    }
+                                                    <span class="skeleton skeleton-circle" style="display: none;"></span>
+                                                </div>
+                                                <div class="content">@user.Name</div>
+                                                <span class="skeleton skeleton-text" style="display: none;"></span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                            <a href="mailto:@user.Email" class="text-primary-600 hover:text-primary-800 content">@user.Email</a>
+                                            <span class="skeleton skeleton-text" style="display: none;"></span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                                            <span class="content">@user.Department</span>
+                                            <span class="skeleton skeleton-text" style="display: none;"></span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                            <span class="badge badge-warning inline-flex items-center gap-1 content">
+                                                <i class="fas fa-clock"></i>
+                                                Overdue
+                                            </span>
+                                            <span class="skeleton skeleton-text" style="width: 60px; display: none;"></span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rows = document.querySelectorAll('.table-row');
+
+            // Ensure skeleton is visible initially
+            rows.forEach(row => {
+                const skeletons = row.querySelectorAll('.skeleton');
+                skeletons.forEach(s => s.style.display = 'inline-block');
+            });
+
+            // Remove loading state after delay
+            setTimeout(() => {
+                rows.forEach(row => {
+                    row.classList.remove('loading');
+                    const skeletons = row.querySelectorAll('.skeleton');
+                    skeletons.forEach(s => s.style.display = 'none');
+                    const contents = row.querySelectorAll('.content');
+                    contents.forEach(c => c.style.visibility = 'visible');
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

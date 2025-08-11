@@ -1,0 +1,315 @@
+﻿@model HModule.Models.HostelAssignment
+@{
+    ViewData["Title"] = "Edit Hostel Assignment";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f4f6;
+        }
+
+        .form-container {
+            max-width: 32rem;
+            margin: auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
+            min-height: 2.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+            display: block;
+            appearance: none;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #6b7280;
+                box-shadow: 0 0 0 4px rgba(107, 114, 128, 0.2);
+                background: #ffffff;
+            }
+
+        /* Custom Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+
+            .toggle-switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            border-radius: 12px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+            .toggle-slider:before {
+                content: '';
+                position: absolute;
+                height: 18px;
+                width: 18px;
+                left: 3px;
+                bottom: 3px;
+                background-color: #ffffff;
+                border-radius: 50%;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #4f46e5;
+        }
+
+            .toggle-switch input:checked + .toggle-slider:before {
+                transform: translateX(24px);
+                box-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
+            }
+
+        .toggle-switch input:focus + .toggle-slider {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .toggle-label {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-left: 12px;
+            vertical-align: middle;
+        }
+
+        .btn {
+            font-size: 0.9rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #4f46e5, #3b82f6);
+            color: #ffffff;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(to right, #4338ca, #2563eb);
+            }
+
+        .btn-secondary {
+            background: #d1d5db;
+            color: #000;
+        }
+
+            .btn-secondary:hover {
+                background: #9ca3af;
+            }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid #dc2626;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Animation Keyframes */
+        @@keyframes togglePulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            animation: togglePulse 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-content" style="zoom: 80%;">
+        <div class="form-container">
+            <h2>Edit Hostel Assignment</h2>
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="AssignmentId" />
+                <div class="form-group mb-5">
+                    <label for="EmployeeId">Employee</label>
+                    <select asp-for="EmployeeId" class="form-control" required onchange="filterHostels()">
+                        <option value="">Select Employee</option>
+                        @foreach (var user in ViewBag.Users)
+                        {
+                            <option value="@user.Id" data-gender="@user.Gender" selected="@(user.Id == Model.EmployeeId)">@user.Name (@user.EmployeeId)</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group mb-5">
+                    <label for="HostelId">Hostel</label>
+                    <select asp-for="HostelId" class="form-control" required id="hostelSelect">
+                        <option value="">Select Hostel</option>
+                        @foreach (var hostel in ViewBag.Hostels)
+                        {
+                            <option value="@hostel.HostelId" data-gender="@hostel.Gender" selected="@(hostel.HostelId == Model.HostelId)">@hostel.Name (Capacity: @hostel.TotalBeds)</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group mb-5">
+                    <label for="StartDate">Start Date</label>
+                    <input asp-for="StartDate" class="form-control" type="date" required />
+                </div>
+                <div class="form-group mb-5">
+                    <label for="EndDate">End Date</label>
+                    <input asp-for="EndDate" class="form-control" type="date" id="endDateInput" />
+                </div>
+                <div class="form-group mb-5">
+                    <label for="IsActive">Active</label>
+                    <label class="toggle-switch">
+                        <input asp-for="IsActive" type="checkbox" id="isActiveToggle" />
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="toggleLabel">@(Model.IsActive ? "Active" : "Inactive")</span>
+                </div>
+                <div class="form-group flex justify-center space-x-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function filterHostels() {
+            const employeeSelect = document.getElementById('EmployeeId');
+            const hostelSelect = document.getElementById('hostelSelect');
+            const selectedEmployeeOption = employeeSelect.options[employeeSelect.selectedIndex];
+            const selectedGender = selectedEmployeeOption?.dataset.gender;
+
+            // Store original hostel options if not already stored
+            if (!window.originalHostelOptions) {
+                window.originalHostelOptions = Array.from(hostelSelect.querySelectorAll('option[data-gender]'));
+            }
+
+            // Clear existing options except the default
+            hostelSelect.innerHTML = '<option value="">Select Hostel</option>';
+
+            if (!selectedGender) return;
+
+            // Filter and add matching hostels
+            window.originalHostelOptions.forEach(option => {
+                if (option.dataset.gender === selectedGender) {
+                    hostelSelect.appendChild(option.cloneNode(true));
+                }
+            });
+
+            // If editing, restore the selected hostel if it matches gender
+        @if (ViewContext.RouteData.Values["action"].ToString() == "Edit")
+        {
+            @:if ('@Model.HostelId' && hostelSelect.querySelector('option[value="@Model.HostelId"]')) {
+            @:hostelSelect.value = '@Model.HostelId';
+            @:}
+        }
+                }
+
+        // Update toggle label based on checkbox state
+        function updateToggleLabel() {
+            const toggleCheckbox = document.getElementById('isActiveToggle');
+            const toggleLabel = document.getElementById('toggleLabel');
+            toggleLabel.textContent = toggleCheckbox.checked ? 'Active' : 'Inactive';
+        }
+
+        // Update EndDate based on IsActive toggle state
+        function updateEndDate() {
+            const toggleCheckbox = document.getElementById('isActiveToggle');
+            const endDateInput = document.getElementById('endDateInput');
+            if (!toggleCheckbox.checked) {
+                // Set EndDate to current date if inactive
+                const today = new Date();
+                const formattedDate = today.toISOString().split('T')[0]; // Format as yyyy-MM-dd
+                endDateInput.value = formattedDate;
+            } else {
+                // Clear EndDate if active
+                endDateInput.value = '';
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add event listener for employee dropdown change
+            document.getElementById('EmployeeId').addEventListener('change', filterHostels);
+
+            // Add event listener for toggle switch change
+            const toggleCheckbox = document.getElementById('isActiveToggle');
+            toggleCheckbox.addEventListener('change', () => {
+                updateToggleLabel();
+                updateEndDate();
+            });
+
+            // Initial filter and updates
+            filterHostels();
+            updateToggleLabel();
+            updateEndDate();
+        });
+
+        @if (TempData["ShowAlert"]?.ToString() == "true")
+        {
+            @:alert("This employee was previously assigned to another hostel. The previous assignment has been marked as vacated, and a new assignment has been created.");
+        }
+    </script>
+</body>
+</html>

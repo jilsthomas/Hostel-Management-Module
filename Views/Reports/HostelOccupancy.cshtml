@@ -1,0 +1,850 @@
+﻿@model HModule.HostelOccupancyViewModel
+@{
+    ViewData["Title"] = "Hostel Occupancy Dashboard";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.5.0/countUp.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-light: #c7d2fe;
+            --primary-dark: #3730a3;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --success-light: #d1fae5;
+            --danger-color: #ef4444;
+            --danger-light: #fee2e2;
+            --neutral-50: #fafafa;
+            --neutral-100: #f4f4f5;
+            --neutral-200: #e4e4e7;
+            --neutral-300: #d4d4d8;
+            --neutral-400: #a1a1aa;
+            --neutral-500: #71717a;
+            --neutral-600: #52525b;
+            --neutral-700: #3f3f46;
+            --neutral-800: #27272a;
+            --neutral-900: #18181b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7fb;
+            color: var(--neutral-800);
+            line-height: 1.5;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0;
+            overflow: visible;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--primary-dark);
+        }
+
+        .dashboard-header p {
+            color: var(--neutral-500);
+            font-size: 0.875rem;
+            max-width: 400px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-card {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: visible;
+            min-height: 120px;
+            z-index: 2;
+        }
+
+        .form-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--neutral-700);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .custom-select-container {
+            position: relative;
+            width: 100%;
+            z-index: 3;
+        }
+
+        .custom-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--neutral-200);
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 0.9rem;
+            color: var(--neutral-700);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .custom-select:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+        }
+
+        .custom-select.active {
+            border: 1.5px solid var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+
+        .custom-select-options {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            background: white;
+            border: 1px solid var(--neutral-200);
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: scaleY(0.95);
+            transform-origin: top;
+            visibility: hidden;
+            z-index: 10000;
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .custom-select-options.upward {
+            top: auto;
+            bottom: calc(100% + 8px);
+            transform-origin: bottom;
+        }
+
+        .custom-select-options::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-select-options::-webkit-scrollbar-track {
+            background: var(--neutral-100);
+            border-radius: 3px;
+        }
+
+        .custom-select-options::-webkit-scrollbar-thumb {
+            background: var(--neutral-400);
+            border-radius: 3px;
+        }
+
+        .custom-select-options.open {
+            opacity: 1;
+            transform: scaleY(1);
+            visibility: visible;
+        }
+
+        .custom-select-option {
+            padding: 0.875rem 1rem;
+            font-size: 0.9rem;
+            color: var(--neutral-700);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        .custom-select-option:last-child {
+            border-bottom: none;
+        }
+
+        .custom-select-option:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .custom-select-option.selected::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+            font-size: 0.75rem;
+        }
+
+        .select-icon {
+            transition: transform 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .custom-select.active .select-icon {
+            transform: rotate(180deg);
+        }
+
+        .report-card {
+            padding: 0;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .report-header {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--neutral-100);
+            background: var(--neutral-50);
+        }
+
+        .report-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+            box-shadow: 0 1px 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .report-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--neutral-800);
+            margin: 0;
+        }
+
+        .report-content {
+            padding: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--neutral-100);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 100px;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--neutral-500);
+            font-weight: 500;
+        }
+
+        .progress-container {
+            margin: 0.5rem 0 0.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--neutral-600);
+            font-weight: 500;
+        }
+
+        .progress-percentage {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--neutral-100);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+            width: 0;
+            position: relative;
+            transition: width 0.8s ease;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .occupants-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 0.25rem;
+        }
+
+        .occupants-table th {
+            background: var(--neutral-50);
+            text-align: left;
+            padding: 0.5rem 0.75rem;
+            font-weight: 600;
+            color: var(--neutral-600);
+            border-bottom: 1px solid var(--neutral-200);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .occupants-table th:first-child {
+            border-top-left-radius: 0.5rem;
+        }
+
+        .occupants-table th:last-child {
+            border-top-right-radius: 0.5rem;
+        }
+
+        .occupants-table tr:last-child td:first-child {
+            border-bottom-left-radius: 0.5rem;
+        }
+
+        .occupants-table tr:last-child td:last-child {
+            border-bottom-right-radius: 0.5rem;
+        }
+
+        .occupants-table td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--neutral-100);
+            color: var(--neutral-700);
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .occupants-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .occupants-table tr:nth-child(even) {
+            background: var(--neutral-50);
+        }
+
+        .occupants-table tr:hover {
+            background: var(--primary-light);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge i {
+            margin-right: 0.25rem;
+            font-size: 0.6rem;
+        }
+
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success-color);
+        }
+
+        .badge-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-500);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--neutral-500);
+            z-index: 1;
+        }
+
+        .empty-state svg {
+            width: 2.5rem;
+            height: 2.5rem;
+            opacity: 0.5;
+            margin: 0 auto 0.75rem;
+        }
+
+        .empty-state p {
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .loading-shimmer {
+            position: relative;
+            overflow: hidden;
+            background: var(--neutral-100);
+        }
+
+        .loading-shimmer::after {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            transform: translateX(-100%);
+            background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0.5) 60%, rgba(255,255,255,0));
+            animation: shimmer 2s infinite;
+            content: '';
+        }
+
+        @@keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        @@keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @@keyframes scaleUp {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .animate-scale-up {
+            animation: scaleUp 0.3s ease forwards;
+        }
+
+        .animation-delay-1 { animation-delay: 0.05s; }
+        .animation-delay-2 { animation-delay: 0.1s; }
+        .animation-delay-3 { animation-delay: 0.15s; }
+
+        @@media (max-width: 640px) {
+            .dashboard-container {
+                padding: 0.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .report-card {
+                margin-bottom: 0.5rem;
+            }
+
+            .occupants-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .custom-select-options {
+                max-height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header animate-fade-in">
+            <h1>Hostel Occupancy Dashboard</h1>
+            <p>Real-time accommodation statistics</p>
+        </div>
+
+        <div class="card form-card animate-fade-in animation-delay-1">
+            <form asp-action="HostelOccupancy" method="get">
+                <label class="form-label">Select Hostel</label>
+                <div class="custom-select-container">
+                    <select name="hostelId" class="hidden" id="hostel-select" aria-label="Select Hostel" onchange="this.form.submit()">
+                        <option value="">-- Select Hostel --</option>
+                        @foreach (var hostel in Model.Hostels)
+                        {
+                            <option value="@hostel.HostelId" selected="@(hostel.HostelId == Model.SelectedHostelId)">@hostel.Name</option>
+                        }
+                    </select>
+                    <div class="custom-select" role="button" aria-expanded="false" tabindex="0">
+                        <span class="selected-text">@(Model.Hostels.FirstOrDefault(h => h.HostelId == Model.SelectedHostelId)?.Name ?? "-- Select Hostel --")</span>
+                        <i class="fas fa-angle-down select-icon"></i>
+                    </div>
+                    <div class="custom-select-options" role="listbox">
+                        <div class="custom-select-option" data-value="" role="option">-- Select Hostel --</div>
+                        @foreach (var hostel in Model.Hostels)
+                        {
+                            <div class="custom-select-option @(hostel.HostelId == Model.SelectedHostelId ? "selected" : "")" data-value="@hostel.HostelId" role="option">@hostel.Name</div>
+                        }
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.HostelName))
+        {
+            <div class="card report-card animate-fade-in animation-delay-2">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h2 class="report-title">@Model.HostelName - Summary</h2>
+                </div>
+                <div class="report-content">
+                    <div class="stats-grid">
+                        <div class="stat-card animate-scale-up animation-delay-1">
+                            <div class="stat-value" id="occupied-beds">@Model.OccupiedBeds</div>
+                            <div class="stat-label">Occupied Beds</div>
+                        </div>
+                        <div class="stat-card animate-scale-up animation-delay-1">
+                            <div class="stat-value" id="total-beds">@Model.TotalBeds</div>
+                            <div class="stat-label">Total Beds</div>
+                        </div>
+                        <div class="stat-card animate-scale-up animation-delay-2">
+                            <div class="stat-value" id="occupancy-rate">@(Model.TotalBeds > 0 ? (Model.OccupiedBeds * 100.0 / Model.TotalBeds).ToString("F1") : "0.0")%</div>
+                            <div class="stat-label">Occupancy Rate</div>
+                        </div>
+                        <div class="stat-card animate-scale-up animation-delay-2">
+                            <div class="stat-value" id="available-beds">@(Model.TotalBeds - Model.OccupiedBeds)</div>
+                            <div class="stat-label">Available Beds</div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Occupancy Progress</span>
+                            <span class="progress-percentage" id="progress-percentage">@(Model.TotalBeds > 0 ? (Model.OccupiedBeds * 100.0 / Model.TotalBeds).ToString("F1") : "0.0")%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" data-percentage="@(Model.TotalBeds > 0 ? (Model.OccupiedBeds * 100.0 / Model.TotalBeds) : 0)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card report-card animate-fade-in animation-delay-3">
+                <div class="report-header">
+                    <div class="report-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="report-title">Current Occupants (@Model.CurrentOccupants.Count)</h2>
+                </div>
+                <div class="report-content">
+                    @if (Model.CurrentOccupants.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="occupants-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Employee ID</th>
+                                        <th>Gender</th>
+                                        <th>Assigned</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var occupant in Model.CurrentOccupants)
+                                    {
+                                        <tr>
+                                            <td>@occupant.User?.Name</td>
+                                            <td>@occupant.User?.EmployeeId</td>
+                                            <td>@occupant.User?.Gender</td>
+                                            <td>@occupant.StartDate.ToString("dd-MMM-yyyy")</td>
+                                            <td>@((DateTime.Now - occupant.StartDate).TotalDays.ToString("N0")) days</td>
+                                            <td>
+                                                <span class="badge @(occupant.IsActive ? "badge-success" : "badge-secondary")">
+                                                    <i class="fas fa-circle"></i>
+                                                    @(occupant.IsActive ? "Active" : "Inactive")
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                            </svg>
+                            <p>No occupants found</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card empty-state animate-fade-in animation-delay-2">
+                <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path>
+                </svg>
+                <p class="font-medium">Select a hostel</p>
+                <p class="text-neutral-500">Choose a hostel to view details</p>
+            </div>
+        }
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Custom select functionality
+            const customSelect = document.querySelector('.custom-select');
+            const customOptions = document.querySelector('.custom-select-options');
+            const selectElement = document.querySelector('#hostel-select');
+            const selectedText = document.querySelector('.selected-text');
+            const options = document.querySelectorAll('.custom-select-option');
+            let focusedOptionIndex = -1;
+
+            function toggleDropdown() {
+                const isOpen = customOptions.classList.contains('open');
+                customSelect.classList.toggle('active', !isOpen);
+                customSelect.setAttribute('aria-expanded', !isOpen);
+                customOptions.classList.toggle('open', !isOpen);
+
+                // Check viewport position
+                const rect = customSelect.getBoundingClientRect();
+                const spaceBelow = window.innerHeight - (rect.bottom + 8);
+                const dropdownHeight = Math.min(customOptions.scrollHeight, 300);
+                customOptions.classList.toggle('upward', spaceBelow < dropdownHeight && rect.top > dropdownHeight);
+
+                if (!isOpen) {
+                    focusedOptionIndex = Array.from(options).findIndex(opt => opt.classList.contains('selected'));
+                    if (focusedOptionIndex >= 0) {
+                        options[focusedOptionIndex].focus();
+                    }
+                }
+            }
+
+            customSelect.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleDropdown();
+            });
+
+            customSelect.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleDropdown();
+                } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (!customOptions.classList.contains('open')) {
+                        toggleDropdown();
+                    }
+                    const direction = e.key === 'ArrowDown' ? 1 : -1;
+                    focusedOptionIndex = Math.max(0, Math.min(options.length - 1, focusedOptionIndex + direction));
+                    options[focusedOptionIndex].focus();
+                } else if (e.key === 'Escape') {
+                    customSelect.classList.remove('active');
+                    customSelect.setAttribute('aria-expanded', 'false');
+                    customOptions.classList.remove('open');
+                    customSelect.focus();
+                }
+            });
+
+            options.forEach((option, index) => {
+                option.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const value = option.getAttribute('data-value');
+                    selectedText.textContent = option.textContent;
+                    selectElement.value = value;
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    customSelect.classList.remove('active');
+                    customSelect.setAttribute('aria-expanded', 'false');
+                    customOptions.classList.remove('open');
+                    selectElement.form.submit();
+                });
+
+                option.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        option.click();
+                    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        const direction = e.key === 'ArrowDown' ? 1 : -1;
+                        focusedOptionIndex = Math.max(0, Math.min(options.length - 1, index + direction));
+                        options[focusedOptionIndex].focus();
+                    } else if (e.key === 'Escape') {
+                        customSelect.classList.remove('active');
+                        customSelect.setAttribute('aria-expanded', 'false');
+                        customOptions.classList.remove('open');
+                        customSelect.focus();
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!customSelect.contains(e.target) && !customOptions.contains(e.target)) {
+                    customSelect.classList.remove('active');
+                    customSelect.setAttribute('aria-expanded', 'false');
+                    customOptions.classList.remove('open');
+                }
+            });
+
+            // Handle window resize to reposition dropdown
+            window.addEventListener('resize', () => {
+                if (customOptions.classList.contains('open')) {
+                    const rect = customSelect.getBoundingClientRect();
+                    const spaceBelow = window.innerHeight - (rect.bottom + 8);
+                    const dropdownHeight = Math.min(customOptions.scrollHeight, 300);
+                    customOptions.classList.toggle('upward', spaceBelow < dropdownHeight && rect.top > dropdownHeight);
+                }
+            });
+
+            // Animate progress bar
+            const progressFill = document.getElementById('progress-fill');
+            if (progressFill) {
+                const percentage = progressFill.getAttribute('data-percentage');
+                setTimeout(() => {
+                    progressFill.style.width = `${percentage}%`;
+                }, 200);
+            }
+
+            // CountUp animations
+            const animateElement = (id, endValue, suffix = '', decimals = 0) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    const countUp = new CountUp(id, endValue, {
+                        decimalPlaces: decimals,
+                        suffix: suffix,
+                        duration: 1.5,
+                        useEasing: true
+                    });
+                    if (!countUp.error) {
+                        countUp.start();
+                    }
+                }
+            };
+
+            const occupiedBeds = parseInt(document.getElementById('occupied-beds')?.textContent || '0');
+            const totalBeds = parseInt(document.getElementById('total-beds')?.textContent || '0');
+            const availableBeds = parseInt(document.getElementById('available-beds')?.textContent || '0');
+            const occupancyRate = parseFloat(document.getElementById('occupancy-rate')?.textContent?.replace('%', '') || '0');
+
+            setTimeout(() => {
+                animateElement('occupied-beds', occupiedBeds);
+                animateElement('total-beds', totalBeds);
+                animateElement('available-beds', availableBeds);
+                animateElement('occupancy-rate', occupancyRate, '%', 1);
+                animateElement('progress-percentage', occupancyRate, '%', 1);
+            }, 200);
+
+            // Table hover effects
+            const tableRows = document.querySelectorAll('.occupants-table tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseover', () => {
+                    row.style.boxShadow = '0 0 6px rgba(79, 70, 229, 0.1)';
+                });
+                row.addEventListener('mouseout', () => {
+                    row.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

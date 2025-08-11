@@ -1,0 +1,133 @@
+﻿@model HModule.Models.MonthlyStatus
+@{
+    ViewData["Title"] = "Update Monthly Status";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .card {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .card-header {
+            background: linear-gradient(to right, #1e3a8a, #3b82f6);
+        }
+
+        .btn-primary {
+            background: #1e40af;
+        }
+
+            .btn-primary:hover {
+                background: #1e3a8a;
+            }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+
+            .btn-secondary:hover {
+                background: #4b5563;
+            }
+
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-6 max-w-md">
+        <div class="bg-white rounded-lg card overflow-hidden">
+            <div class="px-4 py-3 card-header">
+                <h2 class="text-base font-medium text-white flex items-center">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Update Monthly Status
+                </h2>
+            </div>
+            <div class="p-4">
+                <form asp-action="Update" method="post">
+                    <input type="hidden" asp-for="StatusId" />
+                    <div class="form-group">
+                        <label asp-for="EmployeeId" class="block text-xs font-medium text-gray-800 mb-1">Employee</label>
+                        <select asp-for="EmployeeId" class="w-full px-2 py-1.5 border border-gray-300 rounded-md text-xs text-gray-600 focus:border-blue-500" required>
+                            <option value="">Select Employee</option>
+                            @foreach (var user in ViewBag.Users)
+                            {
+                                <option value="@user.Id" selected="@(user.Id == Model.EmployeeId)">@user.Display</option>
+                            }
+                        </select>
+                        <span asp-validation-for="EmployeeId" class="text-red-600 text-xs mt-0.5 block"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="HostelId" class="block text-xs font-medium text-gray-800 mb-1">Hostel</label>
+                        <select asp-for="HostelId" class="w-full px-2 py-1.5 border border-gray-300 rounded-md text-xs text-gray-600 focus:border-blue-500" required>
+                            <option value="">Select Hostel</option>
+                            @foreach (var hostel in ViewBag.Hostels)
+                            {
+                                <option value="@hostel.HostelId" selected="@(hostel.HostelId == Model.HostelId)">@hostel.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="HostelId" class="text-red-600 text-xs mt-0.5 block"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="MonthYear" class="block text-xs font-medium text-gray-800 mb-1">Month-Year</label>
+                        <input asp-for="MonthYear" class="w-full px-2 py-1.5 border border-gray-300 rounded-md text-xs text-gray-600 focus:border-blue-500" type="text" required pattern="\d{4}-\d{2}" placeholder="YYYY-MM" />
+                        <span asp-validation-for="MonthYear" class="text-red-600 text-xs mt-0.5 block"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Status" class="block text-xs font-medium text-gray-800 mb-1">Status</label>
+                        <select asp-for="Status" class="w-full px-2 py-1.5 border border-gray-300 rounded-md text-xs text-gray-600 focus:border-blue-500" required>
+                            <option value="Active">Active</option>
+                            <option value="Vacated">Vacated</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-red-600 text-xs mt-0.5 block"></span>
+                    </div>
+                    <div class="flex justify-end gap-2 mt-3">
+                        <a asp-action="Index" class="inline-flex items-center px-3 py-1.5 btn-secondary text-white text-xs font-medium rounded-md transition-colors">
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            Cancel
+                        </a>
+                        <button type="submit" class="inline-flex items-center px-3 py-1.5 btn-primary text-white text-xs font-medium rounded-md transition-colors">
+                            <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Update
+                        </button>
+                    </div>
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="mt-2 p-2 bg-red-50 border border-red-200 rounded-md">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <p class="text-red-600 text-xs">@error.ErrorMessage</p>
+                            }
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>

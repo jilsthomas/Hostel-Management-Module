@@ -1,0 +1,797 @@
+﻿@model IEnumerable<HModule.Models.MaintenanceRequest>
+@{
+    ViewData["Title"] = "Maintenance Requests";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        .maintenance-requests-container {
+            zoom: 80%;
+        }
+
+        .header-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.15s ease-in-out;
+        }
+
+            .card-shadow:hover {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.2s ease-in-out;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+                transform: translateY(-1px);
+            }
+
+        .btn-secondary {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .btn-secondary:hover {
+                background: #f9fafb;
+                border-color: #9ca3af;
+            }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .status-progress {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .status-resolved {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .form-input:focus {
+                outline: none;
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            }
+
+        .divider {
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .text-muted {
+            color: #6b7280;
+        }
+
+        .bg-subtle {
+            background-color: #f1f5f9;
+        }
+
+        .table-row {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background-color 0.15s ease-in-out;
+        }
+
+            .table-row:hover {
+                background-color: #f8fafc;
+            }
+
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s cubic-bezier(0.33, 1, 0.68, 1), visibility 0.4s;
+        }
+
+            .dialog-overlay.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .dialog-content {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.25);
+            transform: translateY(80px) scale(0.9);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.4s ease;
+        }
+
+        .dialog-overlay.show .dialog-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .dialog-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            border-radius: 20px 20px 0 0;
+        }
+
+            .dialog-header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 6px;
+                background: linear-gradient(90deg, #60a5fa, #1e3a8a);
+            }
+
+            .dialog-header h2 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+                .dialog-header h2 i {
+                    font-size: 1rem;
+                    color: #bfdbfe;
+                }
+
+        .dialog-body {
+            padding: 2rem 2rem 1.5rem;
+            max-height: 60vh;
+            overflow-y: auto;
+            background: transparent;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .dialog-footer {
+            padding: 1.25rem 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            border-radius: 0 0 20px 20px;
+            border-top: 1px solid rgba(229, 231, 235, 0.4);
+        }
+
+        .dialog-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, color 0.3s ease;
+            padding: 0.5rem;
+        }
+
+            .dialog-close:hover {
+                color: #dbeafe;
+                transform: rotate(180deg);
+            }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .detail-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            }
+
+        .detail-label {
+            font-weight: 600;
+            color: #1e3a8a;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .detail-label i {
+                color: #3b82f6;
+                font-size: 0.9rem;
+            }
+
+        .detail-value {
+            color: #1f2937;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .detail-full-width {
+            grid-column: span 2;
+        }
+
+        .status-card {
+            grid-column: span 2;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .status-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+            .status-badge:hover {
+                transform: scale(1.05);
+            }
+
+            .status-badge.pending {
+                background: #fef3c7;
+                color: #92400e;
+            }
+
+            .status-badge.progress {
+                background: #dbeafe;
+                color: #1e40af;
+            }
+
+            .status-badge.resolved {
+                background: #d1fae5;
+                color: #065f46;
+            }
+
+            .status-badge.rejected {
+                background: #fee2e2;
+                color: #991b1b;
+            }
+
+        .admin-response-card {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border-left: 4px solid #3b82f6;
+            border-radius: 10px;
+            padding: 1rem;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+            .admin-response-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            }
+
+        .dialog-body::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .dialog-body::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.3);
+            border-radius: 5px;
+        }
+
+        .dialog-body::-webkit-scrollbar-thumb {
+            background: #60a5fa;
+            border-radius: 5px;
+        }
+
+            .dialog-body::-webkit-scrollbar-thumb:hover {
+                background: #2563eb;
+            }
+
+        @@media (max-width: 768px) {
+            .mobile-stack {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .dialog-content {
+                margin: 1.5rem;
+                max-height: 80vh;
+                max-width: 90%;
+                border-radius: 16px;
+            }
+
+            .dialog-body {
+                padding: 1.5rem 1.25rem 1rem;
+                grid-template-columns: 1fr;
+            }
+
+            .detail-full-width, .status-card, .admin-response-card {
+                grid-column: span 1;
+            }
+
+            .dialog-footer {
+                padding: 1rem 1.25rem;
+            }
+
+            .dialog-header {
+                padding: 1rem 1.5rem;
+            }
+
+                .dialog-header h2 {
+                    font-size: 1.1rem;
+                }
+
+            .dialog-close {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="maintenance-requests-container">
+        <!-- Header -->
+        <header class="bg-white header-shadow sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center justify-center w-10 h-10 bg-blue-600 rounded-lg">
+                            <i class="fas fa-tools text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-semibold text-gray-900">Maintenance Requests</h1>
+                            <p class="text-sm text-muted">Manage facility maintenance and repairs</p>
+                        </div>
+                    </div>
+
+                    @if (!User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Create" class="btn-primary inline-flex items-center px-4 py-2 text-sm font-medium text-white rounded-lg shadow-sm">
+                            <i class="fas fa-plus mr-2"></i>
+                            New Request
+                        </a>
+                    }
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Filters Section (Admin Only) -->
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="bg-white rounded-lg card-shadow mb-8">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-medium text-gray-900 flex items-center">
+                            <i class="fas fa-filter mr-2 text-blue-600"></i>
+                            Filter Requests
+                        </h3>
+                    </div>
+
+                    <div class="p-6">
+                        <form method="get" asp-action="Index">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+                                    <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+                                           placeholder="Search requests..."
+                                           class="form-input block w-full px-3 py-2 rounded-md text-sm" />
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Hostel</label>
+                                    <select name="hostel" class="form-input block w-full px-3 py-2 rounded-md text-sm">
+                                        <option value="">All Hostels</option>
+                                        @foreach (var h in ViewBag.Hostels ?? new List<string>())
+                                        {
+                                            <option value="@h" selected="@(ViewBag.Hostel == h)">@h</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                                    <select name="resolutionStatus" class="form-input block w-full px-3 py-2 rounded-md text-sm">
+                                        <option value="">All Statuses</option>
+                                        <option value="Pending" selected="@(ViewBag.ResolutionStatus == "Pending")">Pending</option>
+                                        <option value="In Progress" selected="@(ViewBag.ResolutionStatus == "In Progress")">In Progress</option>
+                                        <option value="Resolved" selected="@(ViewBag.ResolutionStatus == "Resolved")">Resolved</option>
+                                        <option value="Rejected" selected="@(ViewBag.ResolutionStatus == "Rejected")">Rejected</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Issue Type</label>
+                                    <select name="issueType" class="form-input block w-full px-3 py-2 rounded-md text-sm">
+                                        <option value="">All Types</option>
+                                        @foreach (var type in ViewBag.IssueTypes ?? new List<string>())
+                                        {
+                                            <option value="@type" selected="@(ViewBag.IssueType == type)">@type</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="flex items-end space-x-2">
+                                    <button type="submit" class="btn-primary flex-1 px-4 py-2 text-sm font-medium text-white rounded-md">
+                                        Apply
+                                    </button>
+                                    <button type="button" onclick="window.location.href='@Url.Action("Index")'"
+                                            class="btn-secondary px-4 py-2 text-sm font-medium rounded-md">
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+
+            <!-- Content Area -->
+            @if (!Model.Any())
+            {
+                <!-- Empty State -->
+                <div class="bg-white rounded-lg card-shadow">
+                    <div class="px-6 py-16 text-center">
+                        <div class="mx-auto w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-clipboard-list text-2xl text-gray-400"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">No maintenance requests found</h3>
+                        <p class="text-muted mb-6">Get started by creating your first maintenance request.</p>
+                        @if (!User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Create" class="btn-primary inline-flex items-center px-4 py-2 text-sm font-medium text-white rounded-lg">
+                                <i class="fas fa-plus mr-2"></i>
+                                Create First Request
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- Requests Table -->
+                <div class="bg-white rounded-lg card-shadow overflow-hidden">
+                    <!-- Mobile View -->
+                    <div class="block md:hidden">
+                        @foreach (var request in Model)
+                        {
+                            <div class="p-4 border-b border-gray-200">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <span class="text-blue-600 font-medium text-sm">
+                                                @((request.User?.Name ?? "U").Substring(0, 1).ToUpper())
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-900">@(request.User?.Name ?? "Unknown User")</h4>
+                                            <p class="text-sm text-muted">ID: @(request.User?.EmployeeId ?? "N/A")</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 text-xs font-medium rounded-full
+                                        @(request.ResolutionStatus == "Resolved" ? "status-resolved" :
+                                          request.ResolutionStatus == "In Progress" ? "status-progress" :
+                                          request.ResolutionStatus == "Rejected" ? "status-rejected" :
+                                          "status-pending")">
+                                        @request.ResolutionStatus
+                                    </span>
+                                </div>
+
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex items-center text-sm text-muted">
+                                        <i class="fas fa-building mr-2"></i>
+                                        @(request.Hostel?.Name ?? "No Hostel")
+                                    </div>
+                                    <div class="flex items-center text-sm text-muted">
+                                        <i class="fas fa-tag mr-2"></i>
+                                        @request.IssueType
+                                    </div>
+                                    <div class="flex items-center text-sm text-muted">
+                                        <i class="fas fa-calendar mr-2"></i>
+                                        @request.RequestDate.ToString("MMM dd, yyyy")
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <p class="text-sm text-gray-600">@request.Description</p>
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(request.AdminComment))
+                                {
+                                    <div class="bg-blue-50 border border-blue-200 rounded-md p-3 mb-4">
+                                        <div class="flex items-start">
+                                            <i class="fas fa-comment-alt text-blue-500 mt-0.5 mr-2"></i>
+                                            <div>
+                                                <p class="text-sm font-medium text-blue-900">Admin Response</p>
+                                                <p class="text-sm text-blue-700">@request.AdminComment</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="pt-3 border-t border-gray-200 flex space-x-2">
+                                    <button onclick="showDetails(@request.MaintenanceId)" class="btn-secondary inline-flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                                        <i class="fas fa-eye mr-2"></i>
+                                        View Details
+                                    </button>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-action="Action" asp-route-id="@request.MaintenanceId"
+                                           class="btn-primary inline-flex items-center px-3 py-2 text-sm font-medium text-white rounded-md">
+                                            <i class="fas fa-edit mr-2"></i>
+                                            Take Action
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Desktop View -->
+                    <div class="hidden md:block">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Hostel & Issue</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                @foreach (var request in Model)
+                                {
+                                    <tr class="table-row">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                                    <span class="text-blue-600 font-medium text-sm">
+                                                        @((request.User?.Name ?? "U").Substring(0, 1).ToUpper())
+                                                    </span>
+                                                </div>
+                                                <div class="ml-3">
+                                                    <div class="text-sm font-medium text-gray-900">@(request.User?.Name ?? "Unknown User")</div>
+                                                    <div class="text-sm text-muted">ID: @(request.User?.EmployeeId ?? "N/A")</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900">@(request.Hostel?.Name ?? "No Hostel")</div>
+                                            <div class="text-sm text-muted">@request.IssueType</div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="text-sm text-gray-900 max-w-xs truncate" title="@request.Description">
+                                                @request.Description
+                                            </div>
+                                            @if (!string.IsNullOrEmpty(request.AdminComment))
+                                            {
+                                                <div class="mt-2 text-sm text-blue-600 font-medium">
+                                                    <i class="fas fa-comment-alt mr-1"></i>
+                                                    Admin responded
+                                                </div>
+                                            }
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-3 py-1 text-xs font-medium rounded-full
+                                                @(request.ResolutionStatus == "Resolved" ? "status-resolved" :
+                                                  request.ResolutionStatus == "In Progress" ? "status-progress" :
+                                                  request.ResolutionStatus == "Rejected" ? "status-rejected" :
+                                                  "status-pending")">
+                                                @request.ResolutionStatus
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-muted">
+                                            @request.RequestDate.ToString("MMM dd, yyyy")
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <button onclick="showDetails(@request.MaintenanceId)" class="btn-secondary inline-flex items-center px-3 py-2 text-xs font-medium rounded-md mr-2">
+                                                <i class="fas fa-eye mr-1"></i>
+                                                View
+                                            </button>
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <a asp-action="Action" asp-route-id="@request.MaintenanceId"
+                                                   class="btn-primary inline-flex items-center px-3 py-2 text-xs font-medium text-white rounded-md">
+                                                    <i class="fas fa-edit mr-1"></i>
+                                                    Action
+                                                </a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+
+            <!-- Message Display -->
+            @if (ViewBag.Message != null)
+            {
+                <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                        <span class="text-blue-700 text-sm">@ViewBag.Message</span>
+                    </div>
+                </div>
+            }
+
+            <!-- Dialog for Request Details -->
+            <div id="detailsDialog" class="dialog-overlay">
+                <div class="dialog-content">
+                    <div class="dialog-header">
+                        <h2><i class="fas fa-info-circle"></i> Request Details</h2>
+                        <button class="dialog-close" onclick="hideDetails()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="dialog-body" id="dialogContent">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                    <div class="dialog-footer">
+                        <button class="btn-secondary px-4 py-2 text-sm font-medium rounded-md" onclick="hideDetails()">Close</button>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a id="actionButton" class="btn-primary inline-flex items-center px-4 py-2 text-sm font-medium text-white rounded-md" style="display: none;">
+                                <i class="fas fa-edit mr-2"></i>
+                                Take Action
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showDetails(requestId) {
+            const requests = @Html.Raw(Json.Serialize(Model));
+            const request = requests.find(r => r.maintenanceId === requestId);
+            if (!request) return;
+
+            const dialogContent = document.getElementById('dialogContent');
+            dialogContent.innerHTML = `
+                                <div class="detail-card">
+                                    <p class="detail-label"><i class="fas fa-hashtag"></i> Request ID</p>
+                                    <p class="detail-value">${request.maintenanceId}</p>
+                                </div>
+                                <div class="detail-card">
+                                    <p class="detail-label"><i class="fas fa-user"></i> User</p>
+                                    <p class="detail-value">${request.user?.name ?? 'Unknown User'} (ID: ${request.user?.employeeId ?? 'N/A'})</p>
+                                </div>
+                                <div class="detail-card">
+                                    <p class="detail-label"><i class="fas fa-building"></i> Hostel</p>
+                                    <p class="detail-value">${request.hostel?.name ?? 'No Hostel'}</p>
+                                </div>
+                                <div class="detail-card">
+                                    <p class="detail-label"><i class="fas fa-tag"></i> Issue Type</p>
+                                    <p class="detail-value">${request.issueType}</p>
+                                </div>
+                                <div class="detail-card detail-full-width">
+                                    <p class="detail-label"><i class="fas fa-align-left"></i> Description</p>
+                                    <p class="detail-value">${request.description}</p>
+                                </div>
+                                <div class="status-card">
+                                    <p class="detail-label"><i class="fas fa-info-circle"></i> Status</p>
+                                    <span class="status-badge ${request.resolutionStatus === 'Pending' ? 'pending' :
+                    request.resolutionStatus === 'In Progress' ? 'progress' :
+                        request.resolutionStatus === 'Resolved' ? 'resolved' :
+                            'rejected'
+                }">${request.resolutionStatus}</span>
+                                </div>
+                                <div class="detail-card">
+                                    <p class="detail-label"><i class="fas fa-calendar-alt"></i> Request Date</p>
+                                    <p class="detail-value">${new Date(request.requestDate).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</p>
+                                </div>
+                                ${request.resolvedDate ? `
+                                    <div class="detail-card">
+                                        <p class="detail-label"><i class="fas fa-check-circle"></i> Resolved Date</p>
+                                        <p class="detail-value">${new Date(request.resolvedDate).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })}</p>
+                                    </div>
+                                ` : ''}
+                                ${request.adminComment ? `
+                                    <div class="admin-response-card detail-full-width">
+                                        <p class="detail-label"><i class="fas fa-comment-alt"></i> Admin Response</p>
+                                        <p class="detail-value">${request.adminComment}</p>
+                                    </div>
+                                ` : ''}
+                            `;
+
+        @if (User.IsInRole("Admin"))
+        {
+            @:document.getElementById('actionButton').style.display = 'inline-flex';
+            @:document.getElementById('actionButton').href = '@Url.Action("Action")/' + requestId;
+        }
+
+                document.getElementById('detailsDialog').classList.add('show');
+        }
+
+        function hideDetails() {
+            const dialog = document.getElementById('detailsDialog');
+            const content = document.getElementById('dialogContent');
+            dialog.classList.remove('show');
+            setTimeout(() => {
+                content.innerHTML = '';
+        @if (User.IsInRole("Admin"))
+        {
+            @:document.getElementById('actionButton').style.display = 'none';
+        }
+                            }, 400); // Match transition duration
+        }
+
+        // Close dialog when clicking outside
+        document.getElementById('detailsDialog').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('detailsDialog')) {
+                hideDetails();
+            }
+        });
+    </script>
+</body>
+</html>

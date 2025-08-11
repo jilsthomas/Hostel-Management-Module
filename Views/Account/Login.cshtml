@@ -1,0 +1,907 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Splash Screen Styles */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            clip-path: circle(0% at 50% 50%);
+            animation: circularReveal 1.5s ease-out 3s forwards;
+        }
+
+        @@keyframes circularReveal {
+            0% {
+                clip-path: circle(0% at 50% 50%);
+            }
+
+            100% {
+                clip-path: circle(100% at 50% 50%);
+                visibility: hidden;
+            }
+        }
+
+        .splash-logo {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .logo-circle {
+            width: 96px;
+            height: 96px;
+            border: 3.2px solid transparent;
+            border-radius: 50%;
+            position: relative;
+            background: linear-gradient(135deg, #2c5364, #0f2027);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+
+        @@keyframes logoGlow {
+            0% {
+                box-shadow: 0 0 16px rgba(44, 83, 100, 0.5), 0 0 32px rgba(44, 83, 100, 0.3);
+                transform: scale(1);
+            }
+
+            100% {
+                box-shadow: 0 0 24px rgba(44, 83, 100, 0.8), 0 0 48px rgba(44, 83, 100, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            top: -6.4px;
+            left: -6.4px;
+            right: -6.4px;
+            bottom: -6.4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #2c5364, #0f2027, #203a43, #2c5364);
+            animation: logoSpin 3s linear infinite;
+            z-index: -1;
+        }
+
+        @@keyframes logoSpin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .logo-icon {
+            font-size: 38.4px;
+            color: white;
+            animation: logoFloat 2s ease-in-out infinite alternate;
+        }
+
+        @@keyframes logoFloat {
+            0% {
+                transform: translateY(-4px);
+            }
+
+            100% {
+                transform: translateY(4px);
+            }
+        }
+
+        .splash-text {
+            text-align: center;
+            color: white;
+            margin-bottom: 32px;
+        }
+
+        .splash-title {
+            font-size: 25.6px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: textSlideUp 1s 0.5s ease forwards;
+        }
+
+        .splash-subtitle {
+            font-size: 12.8px;
+            font-weight: 300;
+            opacity: 0.8;
+            opacity: 0;
+            animation: textSlideUp 1s 0.8s ease forwards;
+        }
+
+        @@keyframes textSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .splash-loader {
+            position: relative;
+            width: 240px;
+            height: 3.2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1.6px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #2c5364, #ffffff, #2c5364);
+            border-radius: 1.6px;
+            animation: loaderProgress 3s ease-in-out forwards;
+            transform: translateX(-100%);
+        }
+
+        @@keyframes loaderProgress {
+            0% {
+                transform: translateX(-100%);
+                width: 0%;
+            }
+
+            50% {
+                width: 100%;
+            }
+
+            100% {
+                transform: translateX(0%);
+                width: 100%;
+            }
+        }
+
+        .loader-glow {
+            position: absolute;
+            top: -1.6px;
+            left: 0;
+            width: 40px;
+            height: 6.4px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 3.2px;
+            animation: loaderGlow 2s ease-in-out infinite;
+        }
+
+        @@keyframes loaderGlow {
+            0% {
+                left: -40px;
+            }
+
+            100% {
+                left: 240px;
+            }
+        }
+
+        .splash-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .splash-particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+            .splash-particle.burst {
+                animation: particleBurst 1.5s ease-out 3s forwards;
+            }
+
+        @@keyframes particleBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--burst-x), var(--burst-y)) scale(0.5);
+            }
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            opacity: 0;
+            animation: mainContentReveal 1s 3.5s ease forwards;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        @@keyframes mainContentReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+                filter: brightness(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        /* Animated particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @@keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('@Url.Content("~/login-bg.jpeg")');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            z-index: -1;
+            filter: blur(6.4px);
+        }
+
+            .background-image::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(44, 83, 100, 0.2), rgba(15, 32, 39, 0.2));
+            }
+
+        .login-container {
+            max-width: 384px;
+            width: 100%;
+            padding: 32px 28px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 19.2px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.64s ease forwards, float-container 6s ease-in-out infinite alternate;
+            transform: translateY(24px);
+            opacity: 0;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+        }
+
+        @@keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes float-container {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .glass-effect {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+            .login-header h2 {
+                color: #0f2027;
+                font-weight: 600;
+                font-size: 22.4px;
+                letter-spacing: 0.4px;
+                margin-bottom: 4px;
+                animation: slideDown 0.64s ease forwards;
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+        @@keyframes slideDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 11.2px;
+            margin-top: 4px;
+            animation: fadeIn 1s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        .login-header::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2.4px;
+            background: linear-gradient(90deg, #2c5364, #0f2027);
+            border-radius: 1.6px;
+            animation: expandWidth 1s 0.5s ease forwards;
+            width: 0;
+        }
+
+        @@keyframes expandWidth {
+            to {
+                width: 40px;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 17.6px;
+            position: relative;
+            animation: slideUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+            .form-group:nth-child(1) {
+                animation-delay: 0.3s;
+            }
+
+            .form-group:nth-child(2) {
+                animation-delay: 0.5s;
+            }
+
+            .form-group:nth-child(3) {
+                animation-delay: 0.7s;
+            }
+
+            .form-group:nth-child(4) {
+                animation-delay: 0.9s;
+            }
+
+        @@keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group label {
+            font-size: 10.4px;
+            font-weight: 500;
+            color: #2c5364;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+            display: block;
+            transition: all 0.24s ease;
+        }
+
+        .form-group input {
+            padding: 11.2px 40px 11.2px 14.4px;
+            font-size: 12px;
+            border: none;
+            border-radius: 9.6px;
+            background: #f0f4f8;
+            transition: all 0.24s ease;
+            width: 100%;
+            box-shadow: inset 0 1.6px 3.2px rgba(0,0,0,0.05);
+        }
+
+            .form-group input:focus {
+                outline: none;
+                background: #fff;
+                box-shadow: 0 0 0 2.4px rgba(44, 83, 100, 0.1);
+            }
+
+        .form-group i {
+            position: absolute;
+            top: 50%;
+            right: 14.4px;
+            transform: translateY(-50%);
+            color: #2c5364;
+            font-size: 14.4px;
+            transition: all 0.24s ease;
+        }
+
+        .form-group input:focus + i {
+            color: #0f2027;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .input-highlight {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.6px;
+            background: linear-gradient(90deg, #2c5364, #0f2027);
+            transition: width 0.24s ease;
+        }
+
+        .form-group input:focus ~ .input-highlight {
+            width: 100%;
+        }
+
+        .btn-login {
+            padding: 11.2px;
+            font-size: 12.8px;
+            font-weight: 600;
+            border-radius: 9.6px;
+            background: linear-gradient(135deg, #2c5364, #0f2027);
+            border: none;
+            color: white;
+            width: 100%;
+            transition: all 0.24s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 3.2px 12px rgba(44, 83, 100, 0.4);
+        }
+
+            .btn-login:hover {
+                background: linear-gradient(135deg, #203a43, #0c1a20);
+                transform: translateY(-1.6px);
+                box-shadow: 0 6.4px 16px rgba(15, 32, 39, 0.5);
+            }
+
+            .btn-login::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                transition: width 0.48s ease, height 0.48s ease;
+            }
+
+            .btn-login:hover::after {
+                width: 240%;
+                height: 240%;
+            }
+
+            .btn-login .btn-text {
+                position: relative;
+                z-index: 1;
+                transition: all 0.24s ease;
+            }
+
+            .btn-login:hover .btn-text {
+                transform: scale(1.05);
+            }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+            .forgot-password a {
+                color: #2c5364;
+                font-size: 11.2px;
+                text-decoration: none;
+                transition: all 0.24s ease;
+                position: relative;
+            }
+
+                .forgot-password a:hover {
+                    color: #0f2027;
+                }
+
+                .forgot-password a::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -1.6px;
+                    left: 0;
+                    width: 0;
+                    height: 0.8px;
+                    background: #0f2027;
+                    transition: width 0.24s ease;
+                }
+
+                .forgot-password a:hover::after {
+                    width: 100%;
+                }
+
+        .alert-danger {
+            margin-top: 16px;
+            border-radius: 9.6px;
+            padding: 11.2px;
+            font-size: 10.4px;
+            background: #fff0f0;
+            border-left: 3.2px solid #ff3e3e;
+            box-shadow: 0 3.2px 9.6px rgba(255, 62, 62, 0.1);
+            animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @@keyframes shake {
+            10%, 90% {
+                transform: translateX(-0.8px);
+            }
+
+            20%, 80% {
+                transform: translateX(1.6px);
+            }
+
+            30%, 50%, 70% {
+                transform: translateX(-3.2px);
+            }
+
+            40%, 60% {
+                transform: translateX(3.2px);
+            }
+        }
+
+        /* Decorative elements */
+        .deco-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(44, 83, 100, 0.2), rgba(15, 32, 39, 0.2));
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        .deco-1 {
+            width: 240px;
+            height: 240px;
+            top: -120px;
+            left: -120px;
+            animation-delay: 0s;
+        }
+
+        .deco-2 {
+            width: 160px;
+            height: 160px;
+            bottom: -80px;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 614.4px) {
+            .splash-title {
+                font-size: 19.2px;
+            }
+
+            .splash-subtitle {
+                font-size: 11.2px;
+            }
+
+            .logo-circle {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-icon {
+                font-size: 28.8px;
+            }
+
+            .splash-loader {
+                width: 200px;
+            }
+
+            .login-container {
+                max-width: 90%;
+                padding: 24px 20px;
+            }
+        }
+
+        @@media (max-width: 460.8px) {
+            .splash-title {
+                font-size: 16px;
+            }
+
+            .splash-loader {
+                width: 160px;
+            }
+
+            .login-container {
+                margin: 12px;
+                padding: 20px 16px;
+            }
+
+            .login-header h2 {
+                font-size: 19.2px;
+            }
+
+            .form-group input {
+                padding: 9.6px 36px 9.6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-particles" id="splashParticles"></div>
+        <div class="splash-logo">
+            <div class="logo-circle">
+                <i class="fas fa-shield-alt logo-icon"></i>
+            </div>
+        </div>
+        <div class="splash-text">
+            <div class="splash-title">Secure Portal</div>
+            <div class="splash-subtitle">Authenticating your access...</div>
+        </div>
+        <div class="splash-loader">
+            <div class="loader-progress"></div>
+            <div class="loader-glow"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="background-image"></div>
+        <!-- Decorative elements -->
+        <div class="deco-circle deco-1"></div>
+        <div class="deco-circle deco-2"></div>
+        <!-- Animated particles -->
+        <div class="particles" id="particles"></div>
+        <div class="login-container">
+            <div class="glass-effect"></div>
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your account</p>
+            </div>
+            <form asp-action="Login" method="post">
+                <div class="form-group">
+                    <label for="UserName">Employee ID</label>
+                    <input id="UserName" name="UserName" class="form-control" required placeholder="Enter Employee ID" />
+                    <i class="fas fa-id-badge"></i>
+                    <div class="input-highlight"></div>
+                </div>
+                <div class="form-group">
+                    <label for="Password">Password</label>
+                    <input id="Password" name="Password" type="password" class="form-control" required placeholder="Enter Password" />
+                    <i class="fas fa-lock"></i>
+                    <div class="input-highlight"></div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-login">
+                        <span class="btn-text">Sign In</span>
+                    </button>
+                </div>
+                <div class="form-group forgot-password">
+                    <a asp-action="ForgotPassword">
+                        Forgot Password?
+                    </a>
+                </div>
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Create splash screen particles
+            const splashParticlesContainer = document.getElementById('splashParticles');
+            const splashParticleCount = 15;
+
+            for (let i = 0; i < splashParticleCount; i++) {
+                createSplashParticle(splashParticlesContainer);
+            }
+
+            // Trigger particle burst after 3 seconds
+            setTimeout(() => {
+                const particles = document.querySelectorAll('.splash-particle');
+                particles.forEach(particle => {
+                    particle.classList.add('burst');
+                    // Set random burst direction
+                    const angle = Math.random() * 360;
+                    const distance = 160 + Math.random() * 80;
+                    particle.style.setProperty('--burst-x', `${Math.cos(angle) * distance}px`);
+                    particle.style.setProperty('--burst-y', `${Math.sin(angle) * distance}px`);
+                });
+            }, 3000);
+
+            // Create main particles
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                createParticle(particlesContainer);
+            }
+
+            // Focus animation for input fields
+            const inputFields = document.querySelectorAll('input');
+            inputFields.forEach(input => {
+                input.addEventListener('focus', function () {
+                    this.parentElement.querySelector('label').style.color = '#0f2027';
+                });
+
+                input.addEventListener('blur', function () {
+                    this.parentElement.querySelector('label').style.color = '#2c5364';
+                });
+            });
+
+            // Button animation
+            const loginButton = document.querySelector('.btn-login');
+            if (loginButton) {
+                loginButton.addEventListener('mousedown', function () {
+                    this.style.transform = 'scale(0.98) translateY(0)';
+                });
+
+                loginButton.addEventListener('mouseup', function () {
+                    this.style.transform = 'translateY(-1.6px)';
+                });
+
+                loginButton.addEventListener('mouseleave', function () {
+                    this.style.transform = '';
+                });
+            }
+        });
+
+        function createSplashParticle(container) {
+            const particle = document.createElement('div');
+            particle.classList.add('splash-particle');
+
+            const size = Math.random() * 7.2 + 2.4;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+
+            const xPos = 40 + Math.random() * 16;
+            const yPos = 40 + Math.random() * 16;
+            particle.style.left = `${xPos}%`;
+            particle.style.top = `${yPos}%`;
+
+            container.appendChild(particle);
+
+            // Remove particle after burst
+            setTimeout(() => {
+                if (particle && particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 4500);
+        }
+
+        function createParticle(container) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+
+            // Random size between 4px and 20px
+            const size = Math.random() * 16 + 4;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+
+            // Random starting position
+            const xPos = Math.random() * 100;
+            const yPos = Math.random() * 100;
+            particle.style.left = `${xPos}%`;
+            particle.style.bottom = `${-yPos}%`;
+
+            // Random animation duration between 15s and 30s
+            const duration = Math.random() * 15 + 15;
+            particle.style.animationDuration = `${duration}s`;
+
+            // Random delay between 0s and 15s
+            const delay = Math.random() * 15;
+            particle.style.animationDelay = `${delay}s`;
+
+            container.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

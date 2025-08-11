@@ -1,0 +1,570 @@
+﻿@model HModule.Models.Hostel
+@{
+    ViewData["Title"] = "Hostel Details";
+}
+
+<div class="main-container">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="page-title">@Model.Name</h1>
+                <p class="page-subtitle">Hostel Management Details</p>
+            </div>
+            <div class="header-right">
+                <span class="status-badge @(Model.IsActive ? "active" : "inactive")">
+                    <i class="status-icon"></i>
+                    @(Model.IsActive ? "Active" : "Inactive")
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Alert -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-success">
+            <div class="alert-content">
+                <i class="alert-icon">✓</i>
+                <span>@TempData["Success"]</span>
+                <button type="button" class="alert-close" onclick="this.parentElement.parentElement.remove()">×</button>
+            </div>
+        </div>
+    }
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+        <!-- Basic Information Card -->
+        <div class="info-card">
+            <div class="card-header">
+                <h3 class="card-title">Basic Information</h3>
+            </div>
+            <div class="card-content">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label class="info-label">Hostel ID</label>
+                        <div class="info-value">@Model.HostelId</div>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Name</label>
+                        <div class="info-value">@Model.Name</div>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Gender</label>
+                        <div class="info-value">@Model.Gender</div>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Location</label>
+                        <div class="info-value">@Model.Location</div>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Total Beds</label>
+                        <div class="info-value beds-count">@Model.TotalBeds</div>
+                    </div>
+                    <div class="info-item">
+                        <label class="info-label">Contact Number</label>
+                        <div class="info-value">@(Model.OwnerContactNumber ?? "Not provided")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contract Information Card -->
+        <div class="info-card">
+            <div class="card-header">
+                <h3 class="card-title">Contract Information</h3>
+            </div>
+            <div class="card-content">
+                <div class="contract-dates">
+                    <div class="date-item">
+                        <label class="info-label">Start Date</label>
+                        <div class="info-value date-value">
+                            @(Model.ContractStartDate?.ToString("MMM dd, yyyy") ?? "Not set")
+                        </div>
+                    </div>
+                    <div class="date-item">
+                        <label class="info-label">End Date</label>
+                        <div class="info-value date-value">
+                            @(Model.ContractEndDate?.ToString("MMM dd, yyyy") ?? "Not set")
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contract-document">
+                    <label class="info-label">Contract Document</label>
+                    <div class="document-section">
+                        <div class="document-name">
+                            @(Model.ContractDocument != null && !string.IsNullOrEmpty(Model.DocumentName) ? Model.DocumentName : "No document uploaded")
+                        </div>
+                        @if (Model.ContractDocument != null && !string.IsNullOrEmpty(Model.DocumentName))
+                        {
+                            <div class="document-actions">
+                                <a asp-action="ViewContract" asp-route-id="@Model.HostelId" class="btn-secondary">
+                                    <i class="btn-icon">👁</i>
+                                    View
+                                </a>
+                                <a asp-action="DownloadContract" asp-route-id="@Model.HostelId" class="btn-primary">
+                                    <i class="btn-icon">⬇</i>
+                                    Download
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contract History Card -->
+        <div class="info-card full-width">
+            <div class="card-header">
+                <h3 class="card-title">Contract History</h3>
+            </div>
+            <div class="card-content">
+                @if (!Model.ContractHistory.Any())
+                {
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p class="empty-text">No contract history available</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="history-table">
+                        <div class="table-header">
+                            <div class="table-cell">Start Date</div>
+                            <div class="table-cell">End Date</div>
+                            <div class="table-cell">Created At</div>
+                        </div>
+                        @foreach (var history in Model.ContractHistory)
+                        {
+                            <div class="table-row">
+                                <div class="table-cell">@history.StartDate.ToString("MMM dd, yyyy")</div>
+                                <div class="table-cell">@history.EndDate.ToString("MMM dd, yyyy")</div>
+                                <div class="table-cell">@history.CreatedAt.ToString("MMM dd, yyyy HH:mm")</div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-section">
+        <div class="action-buttons">
+            <a asp-action="Index" class="btn-secondary">
+                <i class="btn-icon">←</i>
+                Back to List
+            </a>
+            <a asp-action="Edit" asp-route-id="@Model.HostelId" class="btn-primary">
+                <i class="btn-icon">✏</i>
+                Edit Details
+            </a>
+            <a asp-action="RenewContract" asp-route-id="@Model.HostelId" class="btn-accent">
+                <i class="btn-icon">🔄</i>
+                Renew Contract
+            </a>
+            @if (Model.IsActive)
+            {
+                <form asp-action="MarkInactive" method="post" class="inline-form">
+                    <input type="hidden" name="id" value="@Model.HostelId" />
+                    <button type="submit" class="btn-danger" onclick="return confirm('Are you sure you want to mark this hostel as inactive?')">
+                        <i class="btn-icon">⛔</i>
+                        Mark Inactive
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: #f5f7fa;
+        color: #2d3748;
+        line-height: 1.5;
+        font-size: 14px;
+    }
+
+    .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem;
+    }
+
+    /* Header Section */
+    .page-header {
+        background: white;
+        border-radius: 10px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1a202c;
+        margin-bottom: 0.15rem;
+    }
+
+    .page-subtitle {
+        color: #718096;
+        font-size: 0.85rem;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+    }
+
+        .status-badge.active {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+
+        .status-badge.inactive {
+            background: linear-gradient(135deg, #f56565, #e53e3e);
+            color: white;
+        }
+
+    .status-icon {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* Alert */
+    .alert-success {
+        background: linear-gradient(135deg, #48bb78, #38a169);
+        color: white;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .alert-content {
+        display: flex;
+        align-items: center;
+        padding: 0.6rem 1rem;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .alert-icon {
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .alert-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.1rem;
+        cursor: pointer;
+        margin-left: auto;
+        opacity: 0.8;
+    }
+
+    /* Content Grid */
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+        .info-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.8rem 1rem;
+    }
+
+    .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .card-content {
+        padding: 1rem;
+    }
+
+    /* Info Grid */
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .info-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #718096;
+        text-transform: uppercase;
+    }
+
+    .info-value {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #2d3748;
+        padding: 0.5rem 0.75rem;
+        background: #f7fafc;
+        border-radius: 6px;
+        border-left: 3px solid #667eea;
+    }
+
+    .beds-count {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #667eea;
+        text-align: center;
+    }
+
+    /* Contract Dates */
+    .contract-dates {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .date-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .date-value {
+        font-weight: 500;
+        color: #4a5568;
+    }
+
+    /* Contract Document */
+    .contract-document {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .document-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.6rem;
+        background: #f7fafc;
+        border-radius: 6px;
+        border: 1px dashed #cbd5e0;
+    }
+
+    .document-name {
+        font-weight: 500;
+        color: #4a5568;
+        flex: 1;
+        min-width: 150px;
+        font-size: 0.85rem;
+    }
+
+    .document-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    /* History Table */
+    .history-table {
+        background: #f7fafc;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+    }
+
+    .table-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        background: linear-gradient(135deg, #4a5568, #2d3748);
+        color: white;
+        font-size: 0.75rem;
+    }
+
+    .table-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+    .table-cell {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .table-header .table-cell {
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 1.5rem;
+        color: #718096;
+    }
+
+    .empty-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        opacity: 0.5;
+    }
+
+    .empty-text {
+        font-size: 0.9rem;
+    }
+
+    /* Action Section */
+    .action-section {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .inline-form {
+        display: inline;
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary, .btn-accent, .btn-danger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, #718096, #4a5568);
+        color: white;
+    }
+
+    .btn-accent {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        color: white;
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #f56565, #e53e3e);
+        color: white;
+    }
+
+    .btn-icon {
+        font-size: 0.8rem;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .info-grid, .contract-dates {
+            grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+            justify-content: center;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .page-header, .info-card, .action-section {
+            padding: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.25rem;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Simple fade-in animation
+        document.addEventListener('DOMContentLoaded', function () {
+            const elements = document.querySelectorAll('.page-header, .info-card, .action-section');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.4s ease';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, 100);
+            });
+        });
+    </script>
+}

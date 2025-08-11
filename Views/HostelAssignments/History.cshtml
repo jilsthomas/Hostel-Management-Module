@@ -1,0 +1,241 @@
+﻿@model IEnumerable<HModule.Models.HostelAssignment>
+@{
+    ViewData["Title"] = "Hostel Assignment History";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .hostel-history-container {
+            zoom: 80%;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            }
+
+        .table th, .table td {
+            font-size: 0.9rem;
+            vertical-align: middle;
+            padding: 1rem;
+        }
+
+        .table thead th {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #6b7280;
+            background: #f1f5f9;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .table tbody tr:hover {
+                background-color: #f8fafc;
+            }
+
+        .dataTables_wrapper .dataTables_filter input {
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .dataTables_wrapper .dataTables_length select {
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+        }
+
+        .dataTables_paginate .pagination .page-link {
+            border-radius: 6px;
+            margin: 0 3px;
+            color: #6366f1;
+            font-size: 0.85rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .dataTables_paginate .pagination .page-item.active .page-link {
+            background-color: #6366f1;
+            border-color: #6366f1;
+            color: white;
+        }
+
+        .dataTables_paginate .pagination .page-item.disabled .page-link {
+            color: #d1d5db;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+}
+
+<div class="py-8 px-4 sm:px-6 lg:px-8 hostel-history-container">
+    <div class="max-w-7xl mx-auto">
+        <div class="card fade-in">
+            <div class="card-header bg-white border-b border-gray-200 py-5 px-6 flex items-center justify-between">
+                <h3 class="text-xl font-bold text-gray-900 flex items-center">
+                    <i class="fas fa-history mr-2 text-indigo-600"></i> Hostel Assignment History
+                </h3>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-500">Total: @Model.Count() records</span>
+                    <a id="exportExcelBtn" href="@Url.Action("ExportToExcel", new { searchQuery = ViewBag.SearchQuery, hostelId = ViewBag.HostelId, startDate = ViewBag.StartDate?.ToString("yyyy-MM-dd"), endDate = ViewBag.EndDate?.ToString("yyyy-MM-dd") })" class="bg-green-600 text-white rounded-lg py-2 px-4 text-sm font-medium hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <i class="fas fa-file-excel mr-1"></i> Export to Excel
+                    </a>
+                </div>
+            </div>
+            <div class="card-body bg-gray-50 p-6">
+                <form asp-action="History" method="get" class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">
+                                <i class="fas fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" name="searchQuery" value="@ViewBag.SearchQuery" class="pl-10 w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm" placeholder="Name or ID...">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Hostel</label>
+                        <select name="hostelId" class="w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm" asp-items="@(new SelectList(ViewBag.Hostels, "HostelId", "Name", ViewBag.HostelId))">
+                            <option value="">All Hostels</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">From Date</label>
+                        <input type="date" name="startDate" value="@(ViewBag.StartDate?.ToString("yyyy-MM-dd"))" class="w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">To Date</label>
+                        <input type="date" name="endDate" value="@(ViewBag.EndDate?.ToString("yyyy-MM-dd"))" class="w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                    </div>
+                    <div class="flex items-end space-x-2">
+                        <button type="submit" class="w-full bg-indigo-600 text-white rounded-lg py-2 px-4 text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <i class="fas fa-filter mr-1"></i> Apply
+                        </button>
+                        <a asp-action="History" class="w-full bg-gray-100 text-gray-700 rounded-lg py-2 px-4 text-sm font-medium hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 text-center">
+                            <i class="fas fa-arrow-rotate-left mr-1"></i> Reset
+                        </a>
+                    </div>
+                </form>
+                <div class="table-responsive">
+                    <table class="table table-hover w-full" id="dataTable">
+                        <thead>
+                            <tr>
+                                <th class="text-left"><i class="fas fa-user mr-1 text-indigo-600"></i> Employee</th>
+                                <th class="text-left"><i class="fas fa-id-card mr-1 text-indigo-600"></i> Employee ID</th>
+                                <th class="text-left"><i class="fas fa-building mr-1 text-indigo-600"></i> Hostel</th>
+                                <th class="text-left"><i class="fas fa-calendar-plus mr-1 text-indigo-600"></i> Start Date</th>
+                                <th class="text-left"><i class="fas fa-calendar-minus mr-1 text-indigo-600"></i> End Date</th>
+                                <th class="text-left"><i class="fas fa-toggle-on mr-1 text-indigo-600"></i> Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@(item.User?.Name ?? "N/A")</td>
+                                    <td>@(item.User?.EmployeeId ?? "N/A")</td>
+                                    <td>@(item.Hostel?.Name ?? "N/A")</td>
+                                    <td>@item.StartDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>@(item.EndDate?.ToString("dd-MMM-yyyy") ?? "Current")</td>
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-check-circle mr-1"></i> Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                                <i class="fas fa-times-circle mr-1"></i> Inactive
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var table = $('#dataTable').DataTable({
+                order: [[3, "desc"]],
+                columnDefs: [{ type: "date", targets: [3, 4] }],
+                dom: '<"flex justify-between items-center mb-4"f<"hidden sm:block">l>rt<"flex justify-between items-center mt-4"ip>',
+                language: {
+                    search: "",
+                    searchPlaceholder: "Quick search...",
+                    lengthMenu: "Show _MENU_",
+                    info: "Showing _START_ to _END_ of _TOTAL_ records",
+                    paginate: {
+                        first: '<i class="fas fa-angle-double-left"></i>',
+                        previous: '<i class="fas fa-angle-left"></i>',
+                        next: '<i class="fas fa-angle-right"></i>',
+                        last: '<i class="fas fa-angle-double-right"></i>'
+                    }
+                },
+                pageLength: 15,
+                lengthMenu: [15, 30, 50, 100],
+                responsive: true,
+                stateSave: true,
+                autoWidth: false,
+                drawCallback: function () {
+                    $('.dataTables_paginate > .pagination').addClass('pagination-sm');
+                    $('.dataTables_filter input').addClass('rounded-lg border-gray-300 shadow-sm text-sm');
+                    $('.dataTables_length select').addClass('rounded-lg border-gray-300 shadow-sm text-sm');
+                }
+            });
+            $('#exportExcelBtn').on('click', function (e) {
+                e.preventDefault();
+                var order = table.order()[0];
+                var sortColumn = order[0];
+                var sortDirection = order[1];
+                var baseUrl = $(this).attr('href');
+                var url = new URL(baseUrl, window.location.origin);
+                url.searchParams.set('sortColumn', sortColumn);
+                url.searchParams.set('sortDirection', sortDirection);
+                window.location.href = url.toString();
+            });
+        });
+    </script>
+}

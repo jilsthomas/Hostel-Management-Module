@@ -1,0 +1,803 @@
+﻿@using HModule.Models
+@model HModule.Models.FamilyHostel
+
+@{
+    ViewData["Title"] = "Edit Family Hostel";
+}
+
+<div class="page-container">
+    <div class="form-wrapper">
+        <!-- Loading Skeleton -->
+        <div class="loading-skeleton">
+            <div class="skeleton-section">
+                <div class="skeleton-line skeleton-title"></div>
+                <div class="skeleton-grid">
+                    <div class="skeleton-field"></div>
+                    <div class="skeleton-field"></div>
+                    <div class="skeleton-field"></div>
+                    <div class="skeleton-field"></div>
+                </div>
+            </div>
+            <div class="skeleton-section">
+                <div class="skeleton-line skeleton-title"></div>
+                <div class="skeleton-grid">
+                    <div class="skeleton-field"></div>
+                    <div class="skeleton-field"></div>
+                    <div class="skeleton-field"></div>
+                </div>
+            </div>
+            <div class="skeleton-actions">
+                <div class="skeleton-button"></div>
+                <div class="skeleton-button"></div>
+            </div>
+        </div>
+        <!-- Form Section -->
+        <div class="form-content" style="display: none;">
+            <form asp-action="Edit" enctype="multipart/form-data" class="modern-form" novalidate>
+                <input type="hidden" asp-for="HostelId" />
+                <div asp-validation-summary="ModelOnly" class="error-summary" role="alert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Please fix the errors below</span>
+                </div>
+
+                <!-- Hidden Location Field for Backend -->
+                <input asp-for="Location" type="hidden" id="Location" />
+
+                <!-- Family Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Family Details</h3>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label asp-for="Name" class="form-label">
+                                <i class="fas fa-hotel label-icon"></i>
+                                Hostel Name
+                            </label>
+                            <div class="input-wrapper">
+                                <input asp-for="Name" class="form-input" placeholder="Enter hostel name" />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span asp-validation-for="Name" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="RentAmount" class="form-label">
+                                <i class="fas fa-dollar-sign label-icon"></i>
+                                Monthly Rent
+                            </label>
+                            <div class="input-wrapper">
+                                <input asp-for="RentAmount" class="form-input" type="number" step="0.01" placeholder="Enter monthly rent" />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span asp-validation-for="RentAmount" class="field-error"></span>
+                        </div>
+
+                        <!-- Split Location Fields -->
+                        <div class="form-group">
+                            <label for="Address" class="form-label">
+                                <i class="fas fa-map-marker-alt label-icon"></i>
+                                Street Address
+                            </label>
+                            <div class="input-wrapper">
+                                <input id="Address" class="form-input location-field" placeholder="Enter street address" data-location-part="address" required />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span class="field-error" data-valmsg-for="Location"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="City" class="form-label">
+                                <i class="fas fa-city label-icon"></i>
+                                City
+                            </label>
+                            <div class="input-wrapper">
+                                <input id="City" class="form-input location-field" placeholder="Enter city" data-location-part="city" required />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span class="field-error" data-valmsg-for="Location"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="District" class="form-label">
+                                <i class="fas fa-landmark label-icon"></i>
+                                District
+                            </label>
+                            <div class="input-wrapper">
+                                <input id="District" class="form-input location-field" placeholder="Enter district" data-location-part="district" required />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span class="field-error" data-valmsg-for="Location"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="PostalCode" class="form-label">
+                                <i class="fas fa-mail-bulk label-icon"></i>
+                                Postal Code
+                            </label>
+                            <div class="input-wrapper">
+                                <input id="PostalCode" class="form-input location-field" placeholder="Enter postal code" data-location-part="postalCode" required />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span class="field-error" data-valmsg-for="Location"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="OwnerContactNumber" class="form-label">
+                                <i class="fas fa-phone label-icon"></i>
+                                Owner Contact
+                            </label>
+                            <div class="input-wrapper">
+                                <input asp-for="OwnerContactNumber" class="form-input" placeholder="Enter contact number" />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span asp-validation-for="OwnerContactNumber" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="IsActive" class="form-label">
+                                <i class="fas fa-toggle-on label-icon"></i>
+                                Status
+                            </label>
+                            <div class="input-wrapper">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input asp-for="IsActive" type="checkbox" class="form-checkbox" />
+                                    <span class="ml-2 text-sm text-gray-700">Active</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lease Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Lease Details</h3>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label asp-for="ContractStartDate" class="form-label">
+                                <i class="fas fa-calendar-alt label-icon"></i>
+                                Contract Start Date
+                            </label>
+                            <div class="input-wrapper">
+                                <input asp-for="ContractStartDate" class="form-input" type="date" value="@Model.ContractStartDate.ToString("yyyy-MM-dd")" />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span asp-validation-for="ContractStartDate" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ContractEndDate" class="form-label">
+                                <i class="fas fa-calendar-times label-icon"></i>
+                                Contract End Date
+                            </label>
+                            <div class="input-wrapper">
+                                <input asp-for="ContractEndDate" class="form-input" type="date" value="@Model.ContractEndDate.ToString("yyyy-MM-dd")" />
+                                <div class="input-focus-line"></div>
+                            </div>
+                            <span asp-validation-for="ContractEndDate" class="field-error"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-file-contract label-icon"></i>
+                                Contract Document
+                                <span class="optional-badge">Optional</span>
+                            </label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" name="contractDocument" class="file-input" id="contractDocument" accept=".pdf" />
+                                <label for="contractDocument" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span class="file-text">Choose file or drag here</span>
+                                    <span class="file-subtext">PDF up to 10MB</span>
+                                </label>
+                            </div>
+                            <div class="current-file">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="current-file-display">Upload a new file to replace the existing document, if any.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i>
+                        <span>Update Hostel</span>
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        <span>Go Back</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .page-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+
+    .form-wrapper {
+        width: 100%;
+        max-width: 700px;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+    }
+
+    .form-content {
+        padding: 0.7rem;
+    }
+
+    .error-summary {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        border: 1px solid #fecaca;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.75rem;
+        color: #dc2626;
+        font-weight: 500;
+        font-size: 0.75rem;
+    }
+
+    .error-summary i {
+        font-size: 0.8rem;
+    }
+
+    .form-section {
+        margin-bottom: 0.75rem;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .section-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, #e5e7eb 0%, transparent 100%);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-label {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.3rem;
+    }
+
+    .label-icon {
+        font-size: 0.75rem;
+        color: #4b5563;
+    }
+
+    .optional-badge {
+        background: #f3f4f6;
+        color: #6b7280;
+        font-size: 0.65rem;
+        font-weight: 500;
+        padding: 0.15rem 0.3rem;
+        border-radius: 3px;
+        margin-left: auto;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: #1f2937;
+        background: white;
+        transition: all 0.2s ease;
+        font-family: inherit;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #2dd4bf;
+        box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.1);
+    }
+
+    .input-focus-line {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #2dd4bf;
+        border-radius: 1px;
+        transform: scaleX(0);
+        transition: transform 0.2s ease;
+    }
+
+    .form-input:focus + .input-focus-line {
+        transform: scaleX(1);
+    }
+
+    .form-checkbox {
+        width: 1rem;
+        height: 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .form-checkbox:checked {
+        background: #2dd4bf;
+        border-color: #2dd4bf;
+    }
+
+    .file-upload-wrapper {
+        position: relative;
+    }
+
+    .file-input {
+        opacity: 0;
+        position: absolute;
+        z-index: -1;
+    }
+
+    .file-upload-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        padding: 0.5rem;
+        border: 1px dashed #d1d5db;
+        border-radius: 6px;
+        background: #fafafa;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: center;
+        min-height: 60px;
+    }
+
+    .file-upload-label:hover {
+        border-color: #2dd4bf;
+        background: #f9fafb;
+    }
+
+    .file-upload-label i {
+        font-size: 1.2rem;
+        color: #6b7280;
+    }
+
+    .file-text {
+        font-weight: 500;
+        color: #374151;
+        font-size: 0.8rem;
+    }
+
+    .file-subtext {
+        font-size: 0.7rem;
+        color: #6b7280;
+    }
+
+    .current-file {
+        margin-top: 0.3rem;
+        padding: 0.4rem 0.6rem;
+        background: #f3f4f6;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .current-file i {
+        font-size: 0.8rem;
+        color: #4b5563;
+    }
+
+    .current-file-display {
+        font-size: 0.75rem;
+    }
+
+    .field-error {
+        display: block;
+        color: #dc2626;
+        font-size: 0.7rem;
+        margin-top: 0.2rem;
+        font-weight: bold;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-top: 0.75rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.4s;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary {
+        background: #2dd4bf;
+        color: white;
+        box-shadow: 0 2px 6px rgba(45, 212, 191, 0.2);
+    }
+
+    .btn-primary:hover {
+        background: #26a69a;
+        box-shadow: 0 3px 8px rgba(45, 212, 191, 0.3);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #6b7280;
+        border: 1px solid #d1d5db;
+    }
+
+    .btn-secondary:hover {
+        background: #f9fafb;
+        border-color: #2dd4bf;
+    }
+
+    /* Loading Skeleton */
+    .loading-skeleton {
+        padding: 0.7rem;
+    }
+
+    .skeleton-section {
+        margin-bottom: 1rem;
+    }
+
+    .skeleton-title {
+        width: 150px;
+        height: 1rem;
+        background: #e5e7eb;
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+        animation: shimmer 1.5s infinite;
+    }
+
+    .skeleton-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0.5rem;
+    }
+
+    .skeleton-field {
+        height: 2.5rem;
+        background: #e5e7eb;
+        border-radius: 6px;
+        animation: shimmer 1.5s infinite;
+    }
+
+    .skeleton-actions {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        margin-top: 0.75rem;
+    }
+
+    .skeleton-button {
+        width: 100px;
+        height: 2.5rem;
+        background: #e5e7eb;
+        border-radius: 6px;
+        animation: shimmer 1.5s infinite;
+    }
+
+    @@keyframes shimmer {
+        0% {
+            background-position: -468px 0;
+        }
+        100% {
+            background-position: 468px 0;
+        }
+    }
+
+    .skeleton-line, .skeleton-field, .skeleton-button {
+        background: linear-gradient(to right, #e5e7eb 8%, #d1d5db 18%, #e5e7eb 33%);
+        background-size: 800px 104px;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .page-container {
+            padding: 0.5rem;
+        }
+
+        .form-content {
+            padding: 0.5rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .btn {
+            justify-content: center;
+        }
+
+        .skeleton-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .form-wrapper {
+            max-width: 100%;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+        }
+    }
+
+    /* Animation for form load */
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-wrapper {
+        animation: fadeInUp 0.4s ease-out;
+    }
+
+    .form-section {
+        animation: fadeInUp 0.4s ease-out;
+        animation-fill-mode: both;
+    }
+
+    .form-section:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .form-section:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .form-section:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Show loading skeleton initially
+            const loadingSkeleton = document.querySelector('.loading-skeleton');
+            const formContent = document.querySelector('.form-content');
+
+            setTimeout(() => {
+                loadingSkeleton.style.display = 'none';
+                formContent.style.display = 'block';
+                formContent.style.animation = 'fadeInUp 0.4s ease-out';
+            }, 1500);
+
+            // Pre-populate location fields from Model.Location
+            function populateLocationFields() {
+                const location = '@Html.Raw(Model.Location ?? "")';
+                if (location) {
+                    const parts = location.split(',').map(part => part.trim());
+                    // Assuming format: Address, City, District, PostalCode
+                    if (parts.length >= 1) document.getElementById('Address').value = parts[0] || '';
+                    if (parts.length >= 2) document.getElementById('City').value = parts[1] || '';
+                    if (parts.length >= 3) document.getElementById('District').value = parts[2] || '';
+                    if (parts.length >= 4) document.getElementById('PostalCode').value = parts[3] || '';
+                }
+                updateLocationField(); // Initialize hidden field
+            }
+
+            // Combine location fields into hidden Location input
+            function updateLocationField() {
+                const address = document.getElementById('Address').value.trim();
+                const city = document.getElementById('City').value.trim();
+                const district = document.getElementById('District').value.trim();
+                const postalCode = document.getElementById('PostalCode').value.trim();
+                
+                const locationParts = [address, city, district, postalCode].filter(part => part !== '');
+                const locationString = locationParts.join(', ');
+                document.getElementById('Location').value = locationString;
+            }
+
+            // Add event listeners to location fields
+            const locationFields = document.querySelectorAll('.location-field');
+            locationFields.forEach(field => {
+                field.addEventListener('input', updateLocationField);
+            });
+
+            // Form validation for location fields
+            const form = document.querySelector('.modern-form');
+            form.addEventListener('submit', function (e) {
+                let isValid = true;
+                locationFields.forEach(field => {
+                    if (field.hasAttribute('required') && !field.value.trim()) {
+                        isValid = false;
+                        const errorSpan = field.parentElement.nextElementSibling;
+                        if (errorSpan && errorSpan.classList.contains('field-error')) {
+                            errorSpan.textContent = `${field.previousElementSibling.textContent.trim()} is required.`;
+                        }
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    const errorSummary = document.querySelector('.error-summary');
+                    errorSummary.style.display = 'flex';
+                }
+
+                updateLocationField(); // Ensure location is updated before submission
+            });
+
+            // Clear error messages when user starts typing
+            locationFields.forEach(field => {
+                field.addEventListener('input', function () {
+                    const errorSpan = field.parentElement.nextElementSibling;
+                    if (errorSpan && errorSpan.classList.contains('field-error')) {
+                        errorSpan.textContent = '';
+                    }
+                });
+            });
+
+            // File upload feedback
+            const fileInput = document.getElementById('contractDocument');
+            const fileLabel = document.querySelector('.file-upload-label');
+            const fileText = document.querySelector('.file-text');
+            const originalText = fileText.textContent;
+
+            fileInput.addEventListener('change', function (e) {
+                if (e.target.files.length > 0) {
+                    const fileName = e.target.files[0].name;
+                    fileText.textContent = fileName;
+                    fileLabel.style.borderColor = '#2dd4bf';
+                    fileLabel.style.background = '#f9fafb';
+                } else {
+                    fileText.textContent = originalText;
+                    fileLabel.style.borderColor = '#d1d5db';
+                    fileLabel.style.background = '#fafafa';
+                }
+            });
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileLabel.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileLabel.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileLabel.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight(e) {
+                fileLabel.style.borderColor = '#2dd4bf';
+                fileLabel.style.background = '#f9fafb';
+            }
+
+            function unhighlight(e) {
+                fileLabel.style.borderColor = '#d1d5db';
+                fileLabel.style.background = '#fafafa';
+            }
+
+            fileLabel.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                fileInput.files = files;
+
+                if (files.length > 0) {
+                    fileText.textContent = files[0].name;
+                    fileLabel.style.borderColor = '#2dd4bf';
+                    fileLabel.style.background = '#f9fafb';
+                }
+            }
+
+            // Initialize location fields
+            populateLocationFields();
+        });
+    </script>
+}

@@ -1,0 +1,283 @@
+﻿@model IEnumerable<HModule.Models.HostelAssignment>
+@{
+    ViewData["Title"] = "Hostel Assignments";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .hostel-assignments-container {
+            zoom: 80%;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table th, .table td {
+            font-size: 0.9rem;
+            vertical-align: middle;
+            padding: 1rem;
+        }
+
+        .dataTables_wrapper .dataTables_filter input {
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .dataTables_wrapper .dataTables_length select {
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+        }
+
+        .dataTables_paginate .pagination .page-link {
+            border-radius: 6px;
+            margin: 0 3px;
+            color: #6366f1;
+            font-size: 0.85rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .dataTables_paginate .pagination .page-item.active .page-link {
+            background-color: #6366f1;
+            border-color: #6366f1;
+            color: white;
+        }
+
+        .dataTables_paginate .pagination .page-item.disabled .page-link {
+            color: #d1d5db;
+        }
+
+        /* Redesigned Edit Button Styles */
+        .edit-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid #2563eb;
+        }
+
+            .edit-button i {
+                font-size: 0.9rem;
+                transition: transform 0.2s ease;
+            }
+
+            .edit-button:hover {
+                background-color: #2563eb;
+                color: white;
+                border-color: #1d4ed8;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+                .edit-button:hover i {
+                    transform: scale(1.1);
+                }
+
+            .edit-button:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+        /* Redesigned Status Indicator Styles */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            line-height: 1.2;
+            animation: subtle-pulse 3s infinite ease-in-out;
+        }
+
+        .status-active {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .status-completed {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        .status-indicator i {
+            font-size: 0.65rem;
+        }
+
+        @@keyframes subtle-pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+    </style>
+}
+
+<div class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 min-h-screen hostel-assignments-container">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h1 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                <i class="fas fa-building text-indigo-600 bg-indigo-100 p-3 rounded-full"></i>
+                Hostel Assignments
+            </h1>
+            <div class="flex items-center gap-4">
+                <form method="get" asp-action="Index" class="relative">
+                    <i class="fas fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" name="searchQuery" value="@ViewData["CurrentFilter"]" class="pl-10 pr-4 py-2 w-64 rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-sm" placeholder="Search by name, ID, or hostel..." />
+                </form>
+                <a asp-action="Create" class="bg-indigo-600 text-white rounded-lg py-2 px-4 text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 flex items-center gap-2 transition-all duration-200">
+                    <i class="fas fa-plus"></i> Assign Hostel
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Card -->
+        <div class="bg-white rounded-xl shadow-sm fade-in">
+            <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-900">Current Assignments</h2>
+                <span class="text-sm text-gray-500">Total: @Model.Count() records</span>
+            </div>
+            <div class="p-6">
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-12">
+                        <div class="mx-auto h-24 w-24 text-indigo-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-full w-full">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <h3 class="mt-4 text-lg font-semibold text-gray-900">No Hostel Assignments Found</h3>
+                        <p class="mt-2 text-sm text-gray-500 max-w-md mx-auto">Start by assigning employees to hostels to manage accommodations efficiently.</p>
+                        <a asp-action="Create" class="mt-6 inline-flex items-center bg-indigo-600 text-white rounded-lg py-2 px-4 text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all duration-200">
+                            <i class="fas fa-plus mr-2"></i> Create First Assignment
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="overflow-x-auto">
+                        <table class="table table-hover w-full" id="assignmentsTable">
+                            <thead>
+                                <tr>
+                                    <th class="text-left"><i class="fas fa-user mr-1 text-indigo-600"></i> Employee</th>
+                                    <th class="text-left"><i class="fas fa-building mr-1 text-indigo-600"></i> Hostel</th>
+                                    <th class="text-left"><i class="fas fa-calendar-plus mr-1 text-indigo-600"></i> Start Date</th>
+                                    <th class="text-left"><i class="fas fa-calendar-minus mr-1 text-indigo-600"></i> End Date</th>
+                                    <th class="text-left"><i class="fas fa-toggle-on mr-1 text-indigo-600"></i> Status</th>
+                                    <th class="text-left"><i class="fas fa-cog mr-1 text-indigo-600"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="font-medium text-gray-900">@(item.User?.Name ?? "N/A")</div>
+                                            <u class="text-sm text-gray-500">@(item.User?.EmployeeId ?? "N/A")</u>
+                                        </td>
+                                        <td>@(item.Hostel?.Name ?? "N/A")</td>
+                                        <td>@item.StartDate.ToString("dd-MMM-yyyy")</td>
+                                        <td>@(item.EndDate?.ToString("dd-MMM-yyyy") ?? "Ongoing")</td>
+                                        <td>
+                                            @if (item.EndDate.HasValue && item.EndDate.Value < DateTime.Now)
+                                            {
+                                                <span class="status-indicator status-completed">
+                                                    <i class="fas fa-circle"></i> Completed
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-indicator status-active">
+                                                    <i class="fas fa-circle"></i> Active
+                                                </span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@item.AssignmentId" class="edit-button">
+                                                <i class="fas fa-pencil-alt"></i> 
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBe2zVU3J0o01T+0Y1YdI5ZeM/1txwnzIZiQ2G3aD5D4d58f1b7g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#assignmentsTable').DataTable({
+                order: [[2, "desc"]], // Sort by Start Date descending
+                columnDefs: [{ type: "date", targets: [2, 3] }], // Date sorting for Start/End Date
+                dom: '<"flex justify-between items-center mb-4"f<"hidden sm:block">l>rt<"flex justify-between items-center mt-4"ip>',
+                language: {
+                    search: "",
+                    searchPlaceholder: "Quick search...",
+                    lengthMenu: "Show _MENU_",
+                    info: "Showing _START_ to _END_ of _TOTAL_ assignments",
+                    paginate: {
+                        first: '<i class="fas fa-angle-double-left"></i>',
+                        previous: '<i class="fas fa-angle-left"></i>',
+                        next: '<i class="fas fa-angle-right"></i>',
+                        last: '<i class="fas fa-angle-double-right"></i>'
+                    }
+                },
+                pageLength: 10,
+                lengthMenu: [10, 25, 50, 100],
+                responsive: true,
+                stateSave: true,
+                autoWidth: false,
+                drawCallback: function () {
+                    $('.dataTables_paginate > .pagination').addClass('pagination-sm');
+                    $('.dataTables_filter input').addClass('rounded-lg border-gray-300 shadow-sm text-sm');
+                    $('.dataTables_length select').addClass('rounded-lg border-gray-300 shadow-sm text-sm');
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,308 @@
+﻿@model HModule.Models.FamilyHostelAssignment
+@{
+    ViewData["Title"] = "New Hostel Assignment";
+}
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-enter {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .notification-enter-active {
+            transform: translateX(0);
+            opacity: 1;
+            transition: all 300ms ease-out;
+        }
+
+        .notification-exit {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification-exit-active {
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 300ms ease-out;
+        }
+    </style>
+}
+
+<div class="page-content" style="zoom: 80%;">
+    <div class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 min-h-screen">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-xl shadow-sm fade-in border border-gray-100">
+                <!-- Header -->
+                <div class="p-6 border-b border-gray-200 bg-gradient-to-r from-indigo-600 to-indigo-700">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-building text-white bg-indigo-800 p-2.5 rounded-lg"></i>
+                            <h2 class="text-xl font-bold text-white">New Hostel Assignment</h2>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-800 text-white">
+                            <i class="fas fa-circle text-emerald-400 mr-1.5 text-[8px]"></i> Active Form
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="p-6">
+                    <form asp-action="Create" method="post" id="assignmentForm" class="space-y-6">
+                        <div asp-validation-summary="ModelOnly" class="hidden p-4 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm" id="validationSummary"></div>
+                        <input type="hidden" name="replaceExisting" id="replaceExisting" value="false" />
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Family Member -->
+                            <div>
+                                <label asp-for="UserId" class="block text-sm font-medium text-gray-700 mb-1.5">Family Member</label>
+                                <div class="relative">
+                                    <select asp-for="UserId" class="w-full pl-4 pr-10 py-2.5 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition-all duration-200 shadow-sm">
+                                        <option value="">Select Family Member</option>
+                                        @foreach (var user in ViewData["Users"] as List<HModule.Models.User>)
+                                        {
+                                            <option value="@user.Id">@user.Name (@user.EmployeeId)</option>
+                                        }
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                </div>
+                                <span asp-validation-for="UserId" class="mt-1 text-sm text-red-600"></span>
+                            </div>
+
+                            <!-- Hostel Facility -->
+                            <div>
+                                <label asp-for="HostelId" class="block text-sm font-medium text-gray-700 mb-1.5">Hostel Facility</label>
+                                <div class="relative">
+                                    <select asp-for="HostelId" class="w-full pl-4 pr-10 py-2.5 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition-all duration-200 shadow-sm">
+                                        <option value="">Select Hostel</option>
+                                        @foreach (var hostel in ViewData["Hostels"] as List<HModule.Models.FamilyHostel>)
+                                        {
+                                            <option value="@hostel.HostelId">@hostel.Name</option>
+                                        }
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                </div>
+                                <span asp-validation-for="HostelId" class="mt-1 text-sm text-red-600"></span>
+                            </div>
+
+                            <!-- Monthly Rent -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1.5">Monthly Rent</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">₹</span>
+                                    <input id="rentAmount" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 text-sm text-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 shadow-sm" readonly />
+                                </div>
+                            </div>
+
+                            <!-- Slab Amount -->
+                            <div>
+                                <label asp-for="SlabAmount" class="block text-sm font-medium text-gray-700 mb-1.5">Slab Amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">₹</span>
+                                    <input asp-for="SlabAmount" id="slabAmount" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 text-sm text-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 shadow-sm" readonly />
+                                </div>
+                                <span asp-validation-for="SlabAmount" class="mt-1 text-sm text-red-600"></span>
+                            </div>
+
+                            <!-- Assignment Start -->
+                            <div>
+                                <label asp-for="StartDate" class="block text-sm font-medium text-gray-700 mb-1.5">Assignment Start</label>
+                                <div class="relative">
+                                    <i class="fas fa-calendar-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                    <input asp-for="StartDate" type="date" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition-all duration-200 shadow-sm" />
+                                </div>
+                                <span asp-validation-for="StartDate" class="mt-1 text-sm text-red-600"></span>
+                            </div>
+
+                            <!-- Assignment End -->
+                            <div>
+                                <label asp-for="EndDate" class="block text-sm font-medium text-gray-700 mb-1.5">Assignment End</label>
+                                <div class="relative">
+                                    <i class="fas fa-calendar-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                                    <input asp-for="EndDate" type="date" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm transition-all duration-200 shadow-sm" />
+                                </div>
+                                <span asp-validation-for="EndDate" class="mt-1 text-sm text-red-600"></span>
+                            </div>
+
+                            <!-- Assignment Status -->
+                            <div class="flex items-center gap-4">
+                                <label asp-for="IsActive" class="block text-sm font-medium text-gray-700">Assignment Status</label>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input asp-for="IsActive" type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-10 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                                    <span class="ml-2 text-sm font-medium text-gray-600 peer-checked:text-indigo-600">Active</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex gap-3 pt-6">
+                            <button type="submit" class="flex items-center px-5 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all duration-200">
+                                <i class="fas fa-check mr-2"></i> Create Assignment
+                            </button>
+                            <a asp-action="Index" class="flex items-center px-5 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition-all duration-200">
+                                <i class="fas fa-arrow-left mr-2"></i> View All Assignments
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirmationModal" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
+    <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 shadow-xl fade-in">
+        <div class="flex items-center gap-3 mb-4">
+            <i class="fas fa-exclamation-circle text-red-600 bg-red-100 p-2 rounded-full"></i>
+            <h3 class="text-lg font-semibold text-gray-900">Confirm Hostel Reassignment</h3>
+        </div>
+        <p id="modalMessage" class="text-sm text-gray-600 mb-6"></p>
+        <div class="flex justify-end gap-3">
+            <button id="cancelButton" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm hover:bg-gray-300 transition-all duration-200">Cancel</button>
+            <button id="confirmButton" class="px-4 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700 transition-all duration-200">Confirm</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Show validation summary if errors exist
+            if ($('#validationSummary').children().length > 0) {
+                $('#validationSummary').removeClass('hidden');
+            }
+
+            // Check hostel assignment
+            function checkHostelAssignment(hostelId) {
+                if (hostelId) {
+                    $.ajax({
+                        url: '@Url.Action("CheckHostelAssignment", "FamilyHostelAssignments")',
+                        data: { hostelId: hostelId },
+                        success: function (data) {
+                            if (data.isAssigned) {
+                                $('#modalMessage').text(`This hostel is currently assigned to ${data.currentUser}. Do you want to reassign it to a new employee? The current assignment will be marked inactive.`);
+                                $('#confirmationModal').removeClass('hidden');
+                            }
+                        },
+                        error: function () {
+                            showNotification('Error checking hostel assignment', 'error');
+                        }
+                    });
+                }
+            }
+
+            // Update amounts
+            function updateAmounts() {
+                const userId = $('#UserId').val();
+                const hostelId = $('#HostelId').val();
+                const amountFields = $('#rentAmount, #slabAmount');
+
+                if (userId && hostelId) {
+                    amountFields.addClass('animate-pulse bg-gray-100');
+                    $.ajax({
+                        url: '@Url.Action("GetAssignmentAmounts", "FamilyHostelAssignments")',
+                        data: { userId: userId, hostelId: hostelId },
+                        success: function (data) {
+                            amountFields.removeClass('animate-pulse bg-gray-100');
+                            $('#rentAmount').val(data.rentAmount.toFixed(2)).addClass('bg-indigo-50');
+                            $('#slabAmount').val(data.slabAmount.toFixed(2)).addClass('bg-indigo-50');
+                            setTimeout(() => amountFields.removeClass('bg-indigo-50'), 1000);
+                        },
+                        error: function () {
+                            amountFields.removeClass('animate-pulse bg-gray-100').val('');
+                            showNotification('Error fetching financial data', 'error');
+                        }
+                    });
+                } else {
+                    amountFields.val('');
+                }
+            }
+
+            // Notification system
+            function showNotification(message, type) {
+                const notification = $(`
+                            <div class="fixed bottom-4 right-4 z-50">
+                                <div class="px-4 py-2 rounded-lg shadow-lg text-white text-sm font-medium notification-enter
+                                    ${type === 'error' ? 'bg-red-600' : 'bg-indigo-600'}">
+                                    ${message}
+                                </div>
+                            </div>
+                        `);
+                $('body').append(notification);
+                setTimeout(() => notification.find('div').addClass('notification-enter-active'), 10);
+                setTimeout(() => {
+                    notification.find('div').removeClass('notification-enter-active').addClass('notification-exit-active');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+
+            // Form validation
+            $('#assignmentForm').submit(function (e) {
+                if (!$('#UserId').val() || !$('#HostelId').val()) {
+                    e.preventDefault();
+                    showNotification('Please select both family member and hostel', 'error');
+                    if (!$('#UserId').val()) {
+                        $('#UserId').addClass('border-red-500').effect('shake', { distance: 5 }, 300);
+                    }
+                    if (!$('#HostelId').val()) {
+                        $('#HostelId').addClass('border-red-500').effect('shake', { distance: 5 }, 300);
+                    }
+                }
+            });
+
+            // Modal handlers
+            $('#confirmButton').click(function () {
+                $('#replaceExisting').val('true');
+                $('#assignmentForm').submit();
+                $('#confirmationModal').addClass('hidden');
+            });
+
+            $('#cancelButton').click(function () {
+                $('#HostelId').val('').trigger('change');
+                $('#confirmationModal').addClass('hidden');
+                $('#replaceExisting').val('false');
+            });
+
+            // Event listeners
+            $('#HostelId').change(function () {
+                const hostelId = $(this).val();
+                checkHostelAssignment(hostelId);
+                updateAmounts();
+            });
+
+            $('#UserId').change(updateAmounts);
+
+            $('input, select').on('input change', function () {
+                $(this).removeClass('border-red-500');
+            });
+        });
+    </script>
+}
